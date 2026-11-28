@@ -36,6 +36,15 @@
     "tags": []
   },
   {
+    "name": "inflect-sim-core",
+    "source": "https://github.com/INFLECT-Praenora/inflect-sim-core.git",
+    "ref": "main",
+    "package": "viva_simulation_core",
+    "homepage": "https://github.com/INFLECT-Praenora/inflect-sim-core",
+    "description": "wrap any simulator as a module behind one typed API, compose and orchestrate them into simulations and workflows, and swap engines over shared port contracts.",
+    "tags": []
+  },
+  {
     "name": "mosaic-compose",
     "source": "https://github.com/vivarium-collective/mosaic-compose.git",
     "ref": "main",
@@ -114,6 +123,15 @@
     "package": "viva_biofilm",
     "homepage": "https://github.com/vivarium-collective/viva-biofilm",
     "description": "Rust implementation of individual-based biofilm framework, for vivarium workspaces.",
+    "tags": []
+  },
+  {
+    "name": "viva-biogears",
+    "source": "https://github.com/vivarium-collective/viva-biogears.git",
+    "ref": "main",
+    "package": "viva_biogears",
+    "homepage": "https://github.com/vivarium-collective/viva-biogears",
+    "description": "",
     "tags": []
   },
   {
@@ -222,6 +240,15 @@
     "package": "viva_copasi",
     "homepage": "https://github.com/vivarium-collective/viva-copasi",
     "description": "process-bigraph-compatible COPASI Steps and Processes for SBML simulation",
+    "tags": []
+  },
+  {
+    "name": "viva-core",
+    "source": "https://github.com/vivarium-collective/viva-core.git",
+    "ref": "main",
+    "package": "viva_core",
+    "homepage": "https://github.com/vivarium-collective/viva-core",
+    "description": "General-purpose Rust engine for bigraph-schema + process-bigraph, byte-compatible with the JSON contract; bidirectional Python<->Rust interchangeability",
     "tags": []
   },
   {
@@ -351,6 +378,15 @@
     "package": "viva_iirabm",
     "homepage": "https://github.com/vivarium-collective/viva-iirabm",
     "description": "Process-bigraph wrapper for the An & Cockrell IIRABM; reproduces the 2018 sepsis-controllability paper (PLoS Comput Biol e1005876)",
+    "tags": []
+  },
+  {
+    "name": "viva-impulse",
+    "source": "https://github.com/vivarium-collective/viva-impulse.git",
+    "ref": "main",
+    "package": "viva_impulse",
+    "homepage": "https://github.com/vivarium-collective/viva-impulse",
+    "description": "A vivarium-native hybrid (continuous + discrete-event) simulator: discrete events as first-class process-bigraph constructs",
     "tags": []
   },
   {
@@ -492,6 +528,15 @@
     "tags": []
   },
   {
+    "name": "viva-multiscale-nfkb",
+    "source": "https://github.com/vivarium-collective/viva-multiscale-nfkb.git",
+    "ref": "main",
+    "package": "viva_multiscale_nfkb",
+    "homepage": "https://github.com/vivarium-collective/viva-multiscale-nfkb",
+    "description": "Multiscale process-bigraph composite: Boolean cell fate (MaBoSS), NF-kB kinetics (Lipniacki 2004, Tellurium), extracellular TNF field (viva-pde-particle)",
+    "tags": []
+  },
+  {
     "name": "viva-munk",
     "source": "https://github.com/vivarium-collective/viva-munk.git",
     "ref": "main",
@@ -615,6 +660,15 @@
     "package": "pbg_readdy",
     "homepage": "https://github.com/vivarium-collective/viva-readdy",
     "description": "Process-bigraph wrapper for the ReaDDy particle-based reaction-diffusion simulator",
+    "tags": []
+  },
+  {
+    "name": "viva-sbml-decomposition",
+    "source": "https://github.com/vivarium-collective/viva-sbml-decomposition.git",
+    "ref": "main",
+    "package": "viva_sbml_decomposition",
+    "homepage": "https://github.com/vivarium-collective/viva-sbml-decomposition",
+    "description": "Methods investigation: SBML in Tellurium vs process-bigraph decomposition \u2014 speed x accuracy x composability tradeoffs",
     "tags": []
   },
   {
