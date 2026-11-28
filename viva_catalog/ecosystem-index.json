@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-28T14:44:39+00:00",
-  "n_repos": 78,
-  "n_cloned": 78,
+  "generated_at": "2026-11-28T17:01:24+00:00",
+  "n_repos": 84,
+  "n_cloned": 84,
   "repos": [
     {
       "name": "cdFBA",
@@ -234,6 +234,157 @@
       },
       "kind": "simulator",
       "reuses": [],
+      "simulator_refs": []
+    },
+    {
+      "name": "inflect-sim-core",
+      "repo": "inflect-sim-core",
+      "source": "https://github.com/INFLECT-Praenora/inflect-sim-core",
+      "homepage": "https://github.com/INFLECT-Praenora/inflect-sim-core",
+      "description": "wrap any simulator as a module behind one typed API, compose and orchestrate them into simulations and workflows, and swap engines over shared port contracts.",
+      "tags": [],
+      "package": "viva_simulation_core",
+      "cloned": true,
+      "processes": [
+        {
+          "name": "AntibioticControllerProcess",
+          "kind": "process",
+          "description": "Closed-loop antibiotic controller coupled to the sepsis physiology engine."
+        },
+        {
+          "name": "ApiCallStep",
+          "kind": "process",
+          "description": ""
+        },
+        {
+          "name": "TelluriumImpulseBridge",
+          "kind": "process",
+          "description": "Couple viva-impulse event stores to a Tellurium engine's parameters_in override."
+        },
+        {
+          "name": "VivaCoreTelluriumProcess",
+          "kind": "process",
+          "description": ""
+        },
+        {
+          "name": "VivaCoreTelluriumGeneric",
+          "kind": "process",
+          "description": "Model-agnostic viva-core adapter for any SBML model with floating species."
+        },
+        {
+          "name": "SurrogateProcess",
+          "kind": "process",
+          "description": ""
+        }
+      ],
+      "steps": [
+        {
+          "name": "_StudyCard",
+          "kind": "step",
+          "description": ""
+        }
+      ],
+      "composites": [
+        {
+          "name": "lotka_volterra",
+          "description": "Lotka-Volterra predator-prey (prey X, predator Y) as a portable SBML model, run via Tellurium / roadrunner. A small demo of the model-interchange machinery: the same SBML runs under COPASI and viva-core through the engine-core FullReportUTCStep contract (see viva_simulation_core.analysis.run_engines). Oscillates; nothing like the sepsis model, and has floating species."
+        },
+        {
+          "name": "sepsis_sbml",
+          "description": "The BioGears sepsis core as its SBML/Antimony extraction (Sauro), run via Tellurium / roadrunner. Emits the 9 shared comparison observables (SBP, DBP, MAP, HR, CO, SVR, blood volume, tissue integrity, blood pathogen). Infection is seeded from `severity` at t = infection_start_s. Healthy at severity 0."
+        },
+        {
+          "name": "sepsis_sbml_eventfree_valve",
+          "description": "Event-free (proto_valve) reduction of the BioGears sepsis core: the same SBML model with the per-beat E_beat event and piecewise pulOpen valve replaced by a continuous phase oscillator + per-artery valve gating. Runs via Tellurium / roadrunner, emits the same 9 shared comparison observables (SBP, DBP, MAP, HR, CO, SVR, blood volume, tissue integrity, blood pathogen), and keeps the infection events \u2014 a ~1.3x faster, per-beat-faithful (~0.2 mmHg) arm for the comparison studies. Healthy at severity 0."
+        },
+        {
+          "name": "sepsis_cosim",
+          "description": "Closed-loop sepsis CO-SIMULATION: the Tellurium sepsis physiology engine and an antibiotic-PK controller process exchange state every tick. The controller senses bacteremia (PB), infuses an antibiotic with a one-compartment PK, and writes the drug-killed pathogen (PT/PB) back into the engine via its parameters_in port. treat=False disables the controller for the matched untreated control."
+        },
+        {
+          "name": "sepsis_hybrid",
+          "description": "Hybrid sepsis: the event-free BioGears SBML core (Tellurium) with its discrete events lifted into the vivarium layer as viva-impulse Steps \u2014 a ScheduledEvent for the timed infection (E_infect) and a ThresholdSwitch for the TLR hysteresis (E_tlrOn/Off), coupled via TelluriumImpulseBridge. Emits the 9 shared observables and reproduces the full event-driven model (to the tick-quantization of the infection timing). Healthy at severity 0."
+        }
+      ],
+      "studies": [
+        {
+          "name": "04-performance",
+          "description": "Profile the compute across engines on one matched run: the full-run wall-clock\n(BioGears, Tellurium), the dominant cost (the stiff ODE integration), whether a\nfaster integrator helps, and the surrogate's per-step speedup. A live, reproducible\nmicro-benchmark sits behind the full-run numbers.\n"
+        },
+        {
+          "name": "09-event-architecture",
+          "description": "Take the event-free SBML core (proto_valve with ALL events removed: the per-beat E_beat\nand pulOpen, and now the infection E_infect and the TLR hysteresis E_tlrOn/E_tlrOff) and\nsupply the infection and TLR events from the vivarium layer as general viva-impulse Steps\n\u2014 a ScheduledEvent (timed infection) and a ThresholdSwitch (TLR hysteresis) \u2014 coupled to\nthe engine through a parameters_in bridge. Measure how closely the hybrid reproduces the\nfull event-driven model, and state the cost.\n"
+        },
+        {
+          "name": "00-simulation-core",
+          "description": "Orient the reader. Name the one model, the engines it runs under, and the four\ncapability studies \u2014 so the rest of the investigation reads as a guided tour of\nwhat the simulation core can do.\n"
+        },
+        {
+          "name": "05-fidelity",
+          "description": "Establish where the BioGears C++ engine and the exact SBML extraction agree\n(baseline, inflammation core) and where they diverge (the hemodynamic layer). Map\neach divergence to the BioGears subsystem the extraction omits, so the\n\"same spec, many engines\" claim is shown with its limits stated.\n"
+        },
+        {
+          "name": "01-composition",
+          "description": "Demonstrate the composition pillar: the BioGears sepsis core is ONE spec; each\nengine is a box over the same observable ports, so swapping engines is swapping one\nnode address while the wiring, emitters, and analysis stay unchanged.\n"
+        },
+        {
+          "name": "03-workflows",
+          "description": "Demonstrate the orchestration pillar: build and run a pipeline with the four-verb\nworkflow API (list modules, call one, connect a workflow, run it), where the\nportable biogears_sepsis.ant artifact is handed to the Tellurium engine and the\npipeline composes it with a surrogate tier and a derivation step.\n"
+        },
+        {
+          "name": "07-evidence",
+          "description": "Show the evidence-and-acceptance method end to end. Take the study-05 engine-vs-SBML\ncomparison, declare acceptance criteria with tolerances up front, evaluate them\nagainst the committed evidence, and link each verdict to its artifact \u2014 producing at\nleast one pass, one fail, and one pending criterion.\n"
+        },
+        {
+          "name": "06-cosimulation",
+          "description": "Demonstrate the co-simulation pillar with a clinically meaningful instance: couple\nthe real BioGears-sepsis physiology engine (Tellurium) to a closed-loop antibiotic\ncontroller process in one composite, with a feedback edge, and show the loop acting\non the physiology in flight. Run a matched untreated control from the identical\ncomposite (controller disabled).\n"
+        },
+        {
+          "name": "02-ensembles",
+          "description": "Demonstrate the ensembles pillar: run the sepsis core across severities {0,1,3}\nunder multiple engines and gather one endpoint (minimum tissue integrity) into one\ngrid \u2014 the same batch harness that would run any registered engine.\n"
+        },
+        {
+          "name": "08-reduced-model",
+          "description": "Build an event-free reduced model (continuous ODEs: pathogen -> inflammation ->\nvasodilation + tissue damage -> mean MAP), fit it to the exact severe arm, and\ncompare it to the full pulsatile model on speed (both engines) and fidelity.\n"
+        },
+        {
+          "name": "10-methods-comparison",
+          "description": "Put every method on one speed-vs-fidelity frontier from the committed run data, show the\nper-observable detail (where each agrees and diverges), and grade the comparison with a\nreport-card Test: the exact engines agree, the hybrid reproduces them AND stays physically\nadmissible (the discriminating control the surrogate fails), at a competitive runtime.\n"
+        },
+        {
+          "name": "00-contract",
+          "description": "Demonstrate the simulation-core contract end to end: run several models through the\nsingle simulate() entry point \u2014 an SBML file under Tellurium, the same model\ncross-checked against COPASI, a different engine, and a registered composite \u2014 and show\neach returns results plus a passing structured verification.\n"
+        }
+      ],
+      "investigations": [
+        {
+          "name": "biogears-sbml-sepsis",
+          "description": "Simulation core \u2014 one sepsis model, every engine: composed, ensembled, orchestrated, benchmarked"
+        },
+        {
+          "name": "simulation-core-contract",
+          "description": "The simulation-core contract \u2014 model in, results + verification out"
+        }
+      ],
+      "counts": {
+        "processes": 6,
+        "steps": 1,
+        "composites": 5,
+        "studies": 12,
+        "investigations": 2
+      },
+      "kind": "workspace",
+      "reuses": [
+        "viva-basic-processes",
+        "viva-biogears",
+        "viva-copasi",
+        "viva-core",
+        "viva-emitters",
+        "viva-impulse",
+        "viva-julia-diffeqs",
+        "viva-tellurium",
+        "viva-torch"
+      ],
       "simulator_refs": []
     },
     {
@@ -1470,6 +1621,180 @@
       "simulator_refs": []
     },
     {
+      "name": "viva-biogears",
+      "repo": "viva-biogears",
+      "source": "https://github.com/vivarium-collective/viva-biogears",
+      "homepage": "https://github.com/vivarium-collective/viva-biogears",
+      "description": "",
+      "tags": [],
+      "package": "viva_biogears",
+      "cloned": true,
+      "processes": [
+        {
+          "name": "BioGearsModularProcess",
+          "kind": "process",
+          "description": "Bridge to one real BioGears 8.2.0 engine, exposing the selected modules (every BioGears"
+        },
+        {
+          "name": "BioGearsCircuitProcess",
+          "kind": "process",
+          "description": "Deprecated name of :class:`BioGearsModularProcess` (it runs the whole engine, not"
+        },
+        {
+          "name": "BioGearsProcess",
+          "kind": "process",
+          "description": "Time-stepped bridge to the real BioGears 8.2.0 engine."
+        }
+      ],
+      "steps": [
+        {
+          "name": "MapFluidController",
+          "kind": "step",
+          "description": "Proportional fluid-resuscitation controller on mean arterial pressure."
+        },
+        {
+          "name": "TreatmentController",
+          "kind": "step",
+          "description": "McDaniel et al. 2019's sepsis treatment protocols (``viva_biogears.protocols``):"
+        },
+        {
+          "name": "TimestepHemorrhage",
+          "kind": "visualization",
+          "description": "MAP, heart rate and blood volume of one hemorrhage at three BioGears time steps."
+        },
+        {
+          "name": "TimestepSepsis",
+          "kind": "visualization",
+          "description": "MAP, lactate and blood volume of the severe infection at three BioGears time steps."
+        },
+        {
+          "name": "CohortBloodLoss",
+          "kind": "visualization",
+          "description": "Scatter of starting blood volume vs percent lost; hover shows the loss and MAP change."
+        },
+        {
+          "name": "SepsisProgression",
+          "kind": "visualization",
+          "description": "Inflammation and clinical signs over 48 h for the uninfected control and the three"
+        },
+        {
+          "name": "SepsisTreatmentResponse",
+          "kind": "visualization",
+          "description": "Pressure, urine output, pathogen and saline given for the treatment arms of the"
+        },
+        {
+          "name": "HemorrhageSeverityResponse",
+          "kind": "visualization",
+          "description": "Small multiples of final blood loss, heart rate and MAP vs initial bleed rate, and MAP vs time."
+        },
+        {
+          "name": "FluidResuscitationResponse",
+          "kind": "visualization",
+          "description": "MAP, blood volume and commanded infusion over time, untreated vs the two"
+        }
+      ],
+      "composites": [
+        {
+          "name": "biogears_cardiovascular",
+          "description": "The BioGears cardiovascular circuit (with its renal, cerebral and tissue branches) in the real engine: hemodynamics plus per-compartment pressures, volumes and flows, driven by a hemorrhage and an IV infusion. Optional point, substance and tissue readings."
+        },
+        {
+          "name": "biogears_respiratory",
+          "description": "The BioGears respiratory (airway) circuit coupled to the whole body: breathing mechanics plus per-compartment airway, lung and pleural pressures, volumes and flows, driven by intubation."
+        },
+        {
+          "name": "biogears_mechanical_ventilation",
+          "description": "A patient on BioGears' anesthesia-machine ventilator (pressure control) in the real engine: the respiratory circuit combined with the ventilator circuit, emitting breathing mechanics, airway and lung compartments and the ventilator's settings and circuit. Defaults: intubated, tube, 12 cmH2O / PEEP 1, 12 bpm, I:E 1:2, FiO2 0.21."
+        },
+        {
+          "name": "biogears_thermal",
+          "description": "The BioGears temperature circuit (core and skin segments joined to clothing, enclosure and ambient air) in the real engine: core and skin temperatures, sweat, metabolic rate, heat-loss rates and per-compartment temperatures and heat flows, driven by the environment and by active heating, cooling or an applied temperature."
+        },
+        {
+          "name": "biogears_supplemental_oxygen",
+          "description": "Oxygen by nasal cannula in the real BioGears engine: the cannula circuit combined with the respiratory circuit, emitting breathing mechanics, airway and lung compartments and arterial blood gases."
+        },
+        {
+          "name": "biogears_whole_body",
+          "description": "Every module with setpoints on one real BioGears engine (cardiovascular, respiratory, mechanical ventilator, thermal, supplemental oxygen) plus lymph and tissue fluid, so effects that cross circuits appear in one run. Setpoints start at their baselines; the ventilator and cannula start disconnected, and only one of them can be connected at a time. Optional point, substance and tissue readings."
+        },
+        {
+          "name": "biogears_sepsis",
+          "description": "An infection in the real BioGears 8.2.0 engine (McDaniel et al. 2019): the acute inflammatory response, its clinical signs, the endothelial leak and lymph it drives, with BioGears' own meal and water schedule; emits every simulated minute by default."
+        },
+        {
+          "name": "biogears_hemorrhage",
+          "description": "Untreated hemorrhage in the real BioGears 8.2.0 engine; emits vital signs every second."
+        },
+        {
+          "name": "biogears_resuscitation",
+          "description": "Hemorrhage in the real BioGears engine with a closed-loop MAP-targeted IV fluid controller."
+        },
+        {
+          "name": "biogears_lymph",
+          "description": "Lymph formation, pool and return, and tissue-fluid exchange in the real BioGears 8.2.0 engine, at rest or under a saline (or other compound) infusion, from the equilibrated StandardMale; emits every circuit reading each second."
+        }
+      ],
+      "studies": [
+        {
+          "name": "fluid-resuscitation",
+          "description": "Run the untreated bleed (biogears_hemorrhage, RightLeg, 200 mL/min initial rate, StandardMale@0s, 600 s) against biogears_resuscitation with Saline and with Blood_ONegative (MapFluidController: target 90 mmHg, gain 25 mL/min per mmHg, cap 250 mL/min).\n"
+        },
+        {
+          "name": "timestep-hemorrhage",
+          "description": "Run biogears_hemorrhage (StandardMale@0s, RightLeg, 200 mL/min initial rate, 600 s at 1 s updates) at time_step_s 0.02, 0.04 and 0.08, and compare each with the 0.02 s run.\n"
+        },
+        {
+          "name": "mcdaniel-2019-treatment",
+          "description": "Starting from the severe infection's state saved at 44 h, run biogears_sepsis (60 s updates) to 52 h untreated, with treatment fluid_challenge (2 x 500 mL saline at 50 mL/min at 44 and 44.5 h) and with treatment antibiotic (the challenge, then 20 mL PiperacillinTazobactam over 30 min at 46 h).\n"
+        },
+        {
+          "name": "hemorrhage-severity-sweep",
+          "description": "Run biogears_hemorrhage for 600 s at initial rates 0, 50, 100, 150, 200 and 250 mL/min (RightLeg, StandardMale@0s) and compare the final vitals across the grid.\n"
+        },
+        {
+          "name": "patient-cohort",
+          "description": "Run biogears_hemorrhage (RightLeg, 200 mL/min initial rate, 600 s) from each shipped <name>@0s.xml state (the DefaultTemplate states excluded).\n"
+        },
+        {
+          "name": "timestep-sepsis",
+          "description": "Run biogears_sepsis (severe, StandardMale@0s, InfectionModerate water and meal schedule, 6 h at 60 s updates) at time_step_s 0.02, 0.04 and 0.08, and compare each with the 0.02 s run.\n"
+        },
+        {
+          "name": "mcdaniel-2019-sepsis",
+          "description": "Run biogears_sepsis for 48 h at 60 s updates (StandardMale@0s, Skin infection, MIC 16 mg/L, BioGears' InfectionModerate water and meal schedule) with no infection and with mild, moderate and severe infection, and compare the inflammatory and clinical readings.\n"
+        },
+        {
+          "name": "mcdaniel-2019-refresh",
+          "description": "Starting from the severe infection's state saved at 44 h, run biogears_sepsis (60 s updates) with treatment refresh_control and refresh_experimental (challenge at 44 h, antibiotic and protocol from 46 to 52 h), and refresh_control delayed by 12 h (challenge at 56 h, protocol from 58 to 64 h).\n"
+        }
+      ],
+      "investigations": [
+        {
+          "name": "biogears-timestep",
+          "description": "BioGears' solver time step - accuracy and speed"
+        },
+        {
+          "name": "biogears-hemorrhage",
+          "description": "Hemorrhage and resuscitation in the BioGears engine"
+        },
+        {
+          "name": "mcdaniel-2019",
+          "description": "Replicating McDaniel et al. 2019 (sepsis in BioGears) on BioGears 8.2.0"
+        }
+      ],
+      "counts": {
+        "processes": 3,
+        "steps": 9,
+        "composites": 10,
+        "studies": 8,
+        "investigations": 3
+      },
+      "kind": "workspace",
+      "reuses": [],
+      "simulator_refs": []
+    },
+    {
       "name": "viva-biomodels",
       "repo": "viva-biomodels",
       "source": "https://github.com/vivarium-collective/viva-biomodels",
@@ -2257,6 +2582,128 @@
       "reuses": [
         "engine-core"
       ],
+      "simulator_refs": []
+    },
+    {
+      "name": "viva-core",
+      "repo": "viva-core",
+      "source": "https://github.com/vivarium-collective/viva-core",
+      "homepage": "https://github.com/vivarium-collective/viva-core",
+      "description": "General-purpose Rust engine for bigraph-schema + process-bigraph, byte-compatible with the JSON contract; bidirectional Python<->Rust interchangeability",
+      "tags": [],
+      "package": "viva_core",
+      "cloned": true,
+      "processes": [
+        {
+          "name": "RustGrow",
+          "kind": "process",
+          "description": ""
+        },
+        {
+          "name": "BenchScalarProcess",
+          "kind": "process",
+          "description": "A fixed-timestep SCALAR evolver for the benchmark: no structured array"
+        },
+        {
+          "name": "TickTrigger",
+          "kind": "process",
+          "description": "Fixed-timestep driver that re-writes `timestep` (same value) every tick,"
+        },
+        {
+          "name": "BenchBulkProcess",
+          "kind": "process",
+          "description": "A fixed-timestep bulk evolver for the day-one benchmark: it runs EVERY"
+        },
+        {
+          "name": "BenchUniqueProcess",
+          "kind": "process",
+          "description": "A fixed-timestep UNIQUE evolver for the M2 Task-2 benchmark: it runs"
+        },
+        {
+          "name": "BulkProcess",
+          "kind": "process",
+          "description": "A v2ecoli-shaped *Process* (evolver) that reads `bulk[\"count\"]` across the"
+        },
+        {
+          "name": "SubArrayUpdater",
+          "kind": "process",
+          "description": "Drives the two unique stores that carry per-row SUB-ARRAY fields \u2014"
+        },
+        {
+          "name": "ViewProbeProcess",
+          "kind": "process",
+          "description": "Records, each tick, whether the bulk view it receives is the SAME memory"
+        },
+        {
+          "name": "SubArrayViewProbe",
+          "kind": "process",
+          "description": "Sub-array realloc-safety probe. Tick 0: STASH the view handed to it and a"
+        },
+        {
+          "name": "UniqueViewProbe",
+          "kind": "process",
+          "description": "Records, each tick, facts about the UNIQUE view it is handed: whether it"
+        },
+        {
+          "name": "UniqueReallocProbe",
+          "kind": "process",
+          "description": "Realloc-safety probe. Tick 0: STASH the view handed to it and a copy of"
+        },
+        {
+          "name": "QuantityCycler",
+          "kind": "process",
+          "description": "Fixed-timestep process that each tick READS four quantity stores (as an"
+        }
+      ],
+      "steps": [
+        {
+          "name": "BulkStepper",
+          "kind": "step",
+          "description": "Reads `bulk[\"count\"]` across the boundary and returns a vectorized"
+        },
+        {
+          "name": "BulkScalarStepper",
+          "kind": "step",
+          "description": "Same intent as :class:`BulkStepper` but emits a *list of scalar*"
+        },
+        {
+          "name": "IntAccumulator",
+          "kind": "step",
+          "description": "Minimal integer-delta step (exercises `apply(integer)` across the"
+        },
+        {
+          "name": "FloatAccumulator",
+          "kind": "step",
+          "description": "Minimal float-delta step (exercises `apply(float)` across the boundary):"
+        },
+        {
+          "name": "HandleRequester",
+          "kind": "step",
+          "description": "Layer-0 step (fired by `global_time`). Reads the live `process` object,"
+        },
+        {
+          "name": "HandleAllocator",
+          "kind": "step",
+          "description": "Layer-1 step (after the Requester via the `request` store). Reads the live"
+        },
+        {
+          "name": "HandleEvolver",
+          "kind": "step",
+          "description": "Layer-2 step (after the Allocator via the `allocate` store). Reads the"
+        }
+      ],
+      "composites": [],
+      "studies": [],
+      "investigations": [],
+      "counts": {
+        "processes": 12,
+        "steps": 7,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "kind": "simulator",
+      "reuses": [],
       "simulator_refs": []
     },
     {
@@ -5024,6 +5471,76 @@
       "simulator_refs": []
     },
     {
+      "name": "viva-impulse",
+      "repo": "viva-impulse",
+      "source": "https://github.com/vivarium-collective/viva-impulse",
+      "homepage": "https://github.com/vivarium-collective/viva-impulse",
+      "description": "A vivarium-native hybrid (continuous + discrete-event) simulator: discrete events as first-class process-bigraph constructs",
+      "tags": [],
+      "package": "viva_impulse",
+      "cloned": true,
+      "processes": [
+        {
+          "name": "ExplicitODEProcess",
+          "kind": "process",
+          "description": "Small explicit (RK4 or forward-Euler) integrator for a non-stiff ODE system."
+        }
+      ],
+      "steps": [
+        {
+          "name": "_ImpulseStep",
+          "kind": "step",
+          "description": "Base for discrete events. Subclasses decide WHEN to fire; this class decides"
+        },
+        {
+          "name": "GuardedEvent",
+          "kind": "step",
+          "description": "Fire ``actions`` on each ``false -> true`` edge of a boolean ``guard`` expression."
+        },
+        {
+          "name": "ScheduledEvent",
+          "kind": "step",
+          "description": "One-shot: apply ``actions`` the first time ``global_time >= time``."
+        },
+        {
+          "name": "ThresholdSwitch",
+          "kind": "step",
+          "description": "Hysteresis mode toggle on a watched variable."
+        },
+        {
+          "name": "PeriodicEvent",
+          "kind": "step",
+          "description": "Recurring: apply ``actions`` every ``period``, starting at ``phase``."
+        }
+      ],
+      "composites": [
+        {
+          "name": "bouncing_ball",
+          "description": "Canonical hybrid system: a free-fall ODE core plus a GuardedEvent floor bounce (velocity reversal scaled by restitution). Shows an event impulse jumping the continuous state at a state-triggered condition."
+        },
+        {
+          "name": "thermostat",
+          "description": "Newtonian cooling ODE plus a ThresholdSwitch thermostat: a hysteresis band toggles the heater on below (target-band) and off above (target+band). Shows a two-threshold hysteresis mode-switch driving a continuous process."
+        },
+        {
+          "name": "harvested_logistic",
+          "description": "Logistic-growth ODE plus a PeriodicEvent harvest: every period a fixed fraction of the population is removed. Shows a recurring (clock-driven) impulse \u2014 sawtooth dynamics on a continuous growth core."
+        }
+      ],
+      "studies": [],
+      "investigations": [],
+      "counts": {
+        "processes": 1,
+        "steps": 5,
+        "composites": 3,
+        "studies": 0,
+        "investigations": 0
+      },
+      "kind": "simulator",
+      "reuses": [],
+      "simulator_refs": []
+    },
+    {
       "name": "viva-island-biogeography",
       "repo": "viva-island-biogeography",
       "source": "https://github.com/vivarium-collective/viva-island-biogeography",
@@ -6495,6 +7012,54 @@
       "simulator_refs": []
     },
     {
+      "name": "viva-multiscale-nfkb",
+      "repo": "viva-multiscale-nfkb",
+      "source": "https://github.com/vivarium-collective/viva-multiscale-nfkb",
+      "homepage": "https://github.com/vivarium-collective/viva-multiscale-nfkb",
+      "description": "Multiscale process-bigraph composite: Boolean cell fate (MaBoSS), NF-kB kinetics (Lipniacki 2004, Tellurium), extracellular TNF field (viva-pde-particle)",
+      "tags": [],
+      "package": "viva_multiscale_nfkb",
+      "cloned": true,
+      "processes": [],
+      "steps": [],
+      "composites": [],
+      "studies": [
+        {
+          "name": "s0-coupling-calibration",
+          "description": "Simulate Lipniacki's NF-kB kinetics coupled to Calzone's cell-fate network under TNF, across the Boolean NF-kB node's switching speed kappa and the death-machinery clock k_time, and measure the fraction of cells reaching each fate after 24 h (each cell counted once, by the first fate it reaches), to decide which kappa the composite uses and whether the plausible death clocks leave room for TNF's dose and timing to change fate.\n"
+        },
+        {
+          "name": "s2-dose",
+          "description": "Run Study 1's population (Study 0's builder: one Lipniacki model shared by the fate networks, absorbing death, coupling every 30 s, 24 h) in 8 held baths (receptor occupancy 0.005 to 1, denser below 0.2) and 9 fading baths c0 exp(-lambda t), one per distance-study cell (100, 300 and 1000 um) and bolus size (1, 10 and 100 uM um^2), at 30, 60 and 120 min per unit, NF-kB intact and knocked out: 102 points of 1,890 cells each (7 batches of 270, seeds 1 to 1,890), every TNF node off at t = 0.\n"
+        },
+        {
+          "name": "s1-survival-validation",
+          "description": "Phase A: run Calzone's network alone, NF-kB intact and knocked out, (a) with the protective genes' induction speed swept far past MaBoSS's example, and (b) at the composite's own settings for each death clock, as the like-for-like comparator. Phase B: run the composite at six death clocks, NF-kB intact and knocked out, on Study 0's 200 seeds, and measure how many cells NF-kB itself saves.\n"
+        }
+      ],
+      "investigations": [
+        {
+          "name": "tnf-fate-in-space",
+          "description": "TNF fate in space"
+        }
+      ],
+      "counts": {
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
+        "studies": 3,
+        "investigations": 1
+      },
+      "kind": "workspace",
+      "reuses": [
+        "viva-basic-processes",
+        "viva-maboss",
+        "viva-pde-particle",
+        "viva-tellurium"
+      ],
+      "simulator_refs": []
+    },
+    {
       "name": "viva-munk",
       "repo": "viva-munk",
       "source": "https://github.com/vivarium-collective/viva-munk",
@@ -7473,6 +8038,327 @@
       },
       "kind": "simulator",
       "reuses": [],
+      "simulator_refs": []
+    },
+    {
+      "name": "viva-sbml-decomposition",
+      "repo": "viva-sbml-decomposition",
+      "source": "https://github.com/vivarium-collective/viva-sbml-decomposition",
+      "homepage": "https://github.com/vivarium-collective/viva-sbml-decomposition",
+      "description": "Methods investigation: SBML in Tellurium vs process-bigraph decomposition \u2014 speed x accuracy x composability tradeoffs",
+      "tags": [],
+      "package": "viva_sbml_decomposition",
+      "cloned": true,
+      "processes": [
+        {
+          "name": "PredatorPreyABMProcess",
+          "kind": "process",
+          "description": "Stochastic Lotka-Volterra ABM as one process-bigraph process."
+        },
+        {
+          "name": "NativeGlycolysisProcess",
+          "kind": "process",
+          "description": "Fully native glycolysis ODE network as a single bigraph process."
+        },
+        {
+          "name": "NativeSubmodelProcess",
+          "kind": "process",
+          "description": "One native-pbg reaction SUBMODEL as a bigraph process node (arm 6)."
+        },
+        {
+          "name": "CopasiProcess",
+          "kind": "process",
+          "description": "Integrate an SBML model (or a reaction subset of it) with COPASI/basico."
+        },
+        {
+          "name": "SubmodelProcess",
+          "kind": "process",
+          "description": "One biological submodel as a standalone bigraph process node."
+        },
+        {
+          "name": "OrganProcess",
+          "kind": "process",
+          "description": "One organ as a standalone bigraph process node, coupled via the blood store."
+        }
+      ],
+      "steps": [
+        {
+          "name": "SyntheticTargetGenerator",
+          "kind": "step",
+          "description": "Ground-truth model -> synthetic target trajectories."
+        },
+        {
+          "name": "TrajectoryComparator",
+          "kind": "step",
+          "description": "Score candidate trajectories against a target."
+        },
+        {
+          "name": "StructuralScorer",
+          "kind": "step",
+          "description": "Grade a recovered flat-SBML model against the ground-truth oracle."
+        },
+        {
+          "name": "RateLawFitter",
+          "kind": "step",
+          "description": "Fit a candidate flat-SBML model's rate constants to the target (the \"fit\" step)."
+        },
+        {
+          "name": "ReactionProposer",
+          "kind": "step",
+          "description": "Propose a candidate flat-SBML reaction network."
+        },
+        {
+          "name": "NonRecoverabilityDetector",
+          "kind": "step",
+          "description": "Decide when a target is NOT recoverable as a flat SBML reaction network."
+        },
+        {
+          "name": "EnergyStep",
+          "kind": "step",
+          "description": "Assignment-rule node: re-derive ATP/ADP/AMP from the reconciled pool."
+        },
+        {
+          "name": "EnsembleScaling",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "CalibrationPosterior",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "RuntimeComparison",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "ScalingBenchmarks",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "TradeoffMap",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "MultirateScaling",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "SpeciesDynamics",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "ABMMeanField",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "PlotlyVisualization",
+          "kind": "visualization",
+          "description": "Subclasses implement figure(state) -> {\"data\", \"layout\"}; update wraps it as html."
+        },
+        {
+          "name": "RustEngineFrontier",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "DecisionTable",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "MultiorganScaling",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "AccuracyDivergence",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "CrossEngineAgreement",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "NonRecoverabilityEvidence",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "ConvergenceCurves",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "OverheadBreakdown",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "SensitivityIndices",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "ComposabilityScorecard",
+          "kind": "visualization",
+          "description": ""
+        },
+        {
+          "name": "ABMExtinction",
+          "kind": "visualization",
+          "description": "Extinction fractions (predator / total / prey) at large vs small population,"
+        }
+      ],
+      "composites": [
+        {
+          "name": "engine_monolithic",
+          "description": "Generic monolith: a whole SBML/Antimony model (registry id or raw Antimony) in ONE process node of the chosen engine \u2014 tellurium (libroadrunner/CVODE, bulk species), copasi (COPASI/basico LSODA, overwrite coupling) or native (glycolysis-only hand-ported RHS). config.model carries the Antimony for every engine."
+        },
+        {
+          "name": "native_composite",
+          "description": "The fully-native pbg reference: the glycolysis ODE network as a hand-ported NativeGlycolysisProcess (scalar map[float] leaf, scipy LSODA, no simulator at runtime). The engine='native' monolith; glycolysis-specific."
+        },
+        {
+          "name": "predator_prey_abm",
+          "description": "Agent-based model: a well-mixed stochastic Lotka-Volterra predator-prey model as a population of DISCRETE individuals with stochastic birth/predation/death events, advanced by the exact Gillespie SSA in a native process-bigraph process. Integer-count state, one stochastic trajectory per run. This is the model that is NOT an SBML/ODE model \u2014 the adversarial case for the 'any model is an SBML model' claim."
+        },
+        {
+          "name": "predator_prey_meanfield",
+          "description": "Mean-field reduction: the deterministic Lotka-Volterra ODE as Antimony integrated by libroadrunner/CVODE in a TelluriumProcess \u2014 the SBML reduction of the stochastic ABM. Faithful only in the large-population, well-mixed, deterministic limit; it structurally cannot represent the ABM's stochasticity, discreteness, or extinction."
+        },
+        {
+          "name": "ensemble",
+          "description": "Generic ensemble: N independent whole-model instances of any registry model/engine. intervals=None is the same-rate ensemble (Ray-parallel runner, optional per-instance parameter draws); intervals='geometric' (or a list) is the multi-rate case, one node per instance on its own interval, driven by process-bigraph #270's event-heap scheduler. config.model carries the Antimony."
+        },
+        {
+          "name": "reaction_split",
+          "description": "Generic reaction split: a model's reactions partitioned by `seam` (aldolase | mechanical | explicit upper/lower lists) into two process nodes, each in its own engine (tellurium | copasi | native), coupled only through ONE shared additive species store (per-interval deltas sum). config.model carries the Antimony."
+        },
+        {
+          "name": "recover_candidate",
+          "description": "Generic candidate-model run for any recovery-ladder study: integrates the candidate flat-SBML monolithically in tellurium and emits its species trajectories. `target` selects the ground-truth oracle (recover-mass-action | recover-enzyme-kinetics | recover-gene-switch | recover-oscillator); `candidate_model` (optional raw Antimony) overrides it with a proposed model. Default (empty candidate_model) = the oracle itself, the identity baseline. Target generation, comparison and structural scoring are applied around the run by the recovery capabilities."
+        }
+      ],
+      "studies": [
+        {
+          "name": "ensemble-and-multirate",
+          "description": "Fan the monolith out into same-rate and multi-rate ensembles and measure the real Ray speedup and the heap-vs-scan scheduler advantage."
+        },
+        {
+          "name": "sensitivity-uq",
+          "description": "Run a seeded Morris elementary-effects screen (r trajectories, \u00b120% around each\nnominal Vmax) over the glycolysis Vmax parameters on the Ray ensemble, with\nsteady-state ATP as the quantity of interest; report mu* (importance) and sigma\n(interaction / nonlinearity) and the ranking; grade that the ranking discriminates.\n"
+        },
+        {
+          "name": "rust-engine-frontier",
+          "description": "Attempt, best-effort, to run the one portable arm (the native glycolysis\ncomposite) through viva-core's engine; record either the measured ODE speedup or\nthe honest \"requires a Rust-side process port\" finding; and situate it against\nviva-core's cited ~1.27x scalar-dispatch benchmark and viva-hybrid's ~2x negative\nresult. Grade the honest characterization, not a Rust win.\n"
+        },
+        {
+          "name": "cross-engine-validation",
+          "description": "Measure, per engine, the max relative error of its monolithic glycolysis run\nagainst the tellurium reference, graded against a tolerance; and report the\ndecomposition additive-split error as a first-class metric alongside it, so the\ntwo sources of error (engine vs split) are directly comparable.\n"
+        },
+        {
+          "name": "sbml-in-tellurium",
+          "description": "Run the whole model monolithically and establish it as the speed + accuracy reference."
+        },
+        {
+          "name": "bigger-models-and-abm-limit",
+          "description": "Measure the honest end-to-end strain curve of the monolith at scale and quantify the large-vs-small population divergence between an ABM and its mean-field SBML reduction."
+        },
+        {
+          "name": "scaling-benchmarks",
+          "description": "Run a bounded systematic sweep \u2014 monolithic vs decomposed wall-clock vs species\ncount (multiorgan_scaling) and ensemble serial-vs-parallel speedup vs instance\ncount (ensemble_speedup) \u2014 record it as a machine-tagged baseline, and grade the\nrobust, machine-independent properties.\n"
+        },
+        {
+          "name": "biological-modular-seam",
+          "description": "Decompose the model along a biological seam into coupled process nodes and verify genuine composability."
+        },
+        {
+          "name": "cross-engine-coupling",
+          "description": "Demonstrate cross-engine composition impossible for a monolith, and that engines are swappable at a seam - the existence proof for the composability axis."
+        },
+        {
+          "name": "decomposition-synthesis",
+          "description": "Aggregate every arm's runtime, accuracy, overhead and composability into one cross-arm comparison and a decision guide."
+        },
+        {
+          "name": "fully-native-pbg",
+          "description": "Reimplement the network natively (the far pole of composability) and test leaf-representation sensitivity."
+        },
+        {
+          "name": "mechanical-split-cost",
+          "description": "Split the model mechanically and measure the error-vs-interval tradeoff. (additive coupling, not a sequential Lie split)."
+        },
+        {
+          "name": "recover-oscillator-data-richness",
+          "description": "Acquire ensemble data + develop weak-form SINDy (resolution_route: acquire_data + develop_method), spawned by recover-oscillator."
+        },
+        {
+          "name": "recoverability-frontier",
+          "description": "Synthesize the rungs into the recoverability-frontier concept (builds-on all member studies); the emergent, reframed claim of the investigation."
+        },
+        {
+          "name": "bayesian-calibration",
+          "description": "Generate noisy synthetic data from the known mass-action model, evaluate the\nGaussian likelihood on a grid over the three rate constants (an exact posterior,\nno MCMC), and report the marginal posteriors, MAP, 95% credible intervals, and a\nposterior-predictive check \u2014 graded on coverage and informativeness.\n"
+        },
+        {
+          "name": "recover-gene-switch",
+          "description": "Recover a flat SBML for a bistable Hill switch from synthetic targets spanning\nboth stable states, and verify the recovered model reproduces the switch\nqualitatively, not just a single trajectory.\n"
+        },
+        {
+          "name": "recover-enzyme-moiety-aware",
+          "description": "Develop + test moiety-aware regression (resolution_route: develop_method), spawned by the refuted-method finding of recover-enzyme-kinetics."
+        },
+        {
+          "name": "recover-oscillator",
+          "description": "Recover a flat SBML for a limit-cycle oscillator from synthetic targets and\nverify it sustains oscillation with period/amplitude matching the ground truth.\n"
+        },
+        {
+          "name": "recover-stochastic-abm",
+          "description": "Run the non-recoverability detector on a single stochastic trajectory of the\nmass-action network and verify it is correctly flagged as not recoverable as a\ndeterministic flat SBML.\n"
+        },
+        {
+          "name": "recover-mass-action",
+          "description": "Generate a ground-truth mass-action SBML, simulate it to synthetic targets, hide\nthe model, and run the build -> simulate -> compare -> refine loop to recover a\nflat SBML. Score trajectory fidelity, structural recovery, and parsimony.\n"
+        },
+        {
+          "name": "recover-gene-switch-rational-laws",
+          "description": "Develop a rational-rate-law recovery path and/or request an expert pointer (resolution_route: develop_method | request_expert), spawned by the REFUTATION in recover-gene-switch."
+        },
+        {
+          "name": "recover-enzyme-kinetics",
+          "description": "Recover a flat SBML for Michaelis-Menten kinetics from synthetic targets and\ndetermine, via structural scoring + parsimony, which rate-law form the data\njustify.\n"
+        }
+      ],
+      "investigations": [
+        {
+          "name": "sbml-decomposition",
+          "description": "Decomposition Tradeoffs \u2014 When to Split an SBML Model"
+        },
+        {
+          "name": "discovery-sbml-recovery",
+          "description": "Model Recovery from Data \u2014 The Recoverability Frontier"
+        }
+      ],
+      "counts": {
+        "processes": 6,
+        "steps": 27,
+        "composites": 7,
+        "studies": 22,
+        "investigations": 2
+      },
+      "kind": "workspace",
+      "reuses": [
+        "viva-tellurium"
+      ],
       "simulator_refs": []
     },
     {
