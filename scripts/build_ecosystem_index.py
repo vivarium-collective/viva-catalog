@@ -249,21 +249,39 @@ def _scan_specs(root: Path, kind: str, spec_name: str, desc_keys) -> list:
     return out
 
 
-def derive_kind(counts: dict) -> str:
-    """Classify a repo from its scanned artifact counts, so consumers can group
-    the ledger without re-deriving it:
+# Reactive Step-derived edges that are ecosystem *tooling* (emitters, viz,
+# viewers, analyses), not simulation. A repo whose only artifacts are these is
+# general infrastructure (e.g. viva-emitters), classified ``other`` — not a
+# simulator — so the map keeps it out of the domain graph and the catalog lists
+# it under "Other modules" (general tools).
+_INFRA_EDGE_KINDS = frozenset({"emitter", "visualization", "viewer", "analysis"})
+
+
+def derive_kind(counts: dict, steps: list | None = None) -> str:
+    """Classify a repo from its scanned artifacts, so consumers can group the
+    ledger without re-deriving it:
 
       - ``workspace``  — carries its own studies / investigations (a research
         program: a simulator, or a pinned one, plus the questions asked of it).
-      - ``simulator``  — ships processes / steps / composites but no studies
-        (a simulator wrapped as Processes, or a reusable composite / library).
-      - ``other``      — neither (emitters, utilities, infrastructure).
+      - ``simulator``  — ships simulation processes / steps / composites but no
+        studies (a simulator wrapped as Processes, or a reusable composite).
+      - ``other``      — general tools / infrastructure with no simulation
+        artifacts and no studies: emitters, visualizations, viewers, analyses,
+        utilities (e.g. viva-emitters).
+
+    ``steps`` (the scanned step entries, each tagged with its edge ``kind``) is
+    optional; when given, reactive infra edges are excluded from the
+    simulator signal so an emitter/viz-only library reads as ``other`` rather
+    than ``simulator``. Without it, behaviour is the count-only heuristic.
     """
     studies = (counts.get("studies", 0) or 0) + (counts.get("investigations", 0) or 0)
-    sim = ((counts.get("processes", 0) or 0) + (counts.get("steps", 0) or 0)
-           + (counts.get("composites", 0) or 0))
     if studies > 0:
         return "workspace"
+    n_steps = counts.get("steps", 0) or 0
+    if steps is not None:
+        n_steps = sum(1 for s in steps
+                      if (s.get("kind") or "step") not in _INFRA_EDGE_KINDS)
+    sim = (counts.get("processes", 0) or 0) + n_steps + (counts.get("composites", 0) or 0)
     if sim > 0:
         return "simulator"
     return "other"
@@ -432,7 +450,7 @@ def harvest_repo(module: dict, timeout: float) -> dict:
             entry["_sim_refs"] = _scan_study_sim_refs(dest)
     entry["counts"] = {k: len(entry[k]) for k in
                        ("processes", "steps", "composites", "studies", "investigations")}
-    entry["kind"] = derive_kind(entry["counts"])
+    entry["kind"] = derive_kind(entry["counts"], entry.get("steps"))
     return entry
 
 
