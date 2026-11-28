@@ -1,7 +1,299 @@
 {
-  "generated_at": "2026-11-28T20:02:58+00:00",
+  "generated_at": "2026-11-28T21:50:39+00:00",
   "n_repos": 84,
   "n_cloned": 84,
+  "method_axes": {
+    "formalism": {
+      "order": [
+        "ode",
+        "pde",
+        "fba",
+        "ssa",
+        "rule",
+        "boolean",
+        "particle_rd",
+        "md",
+        "mechanical",
+        "cpm",
+        "abm",
+        "cfd",
+        "hybrid_de",
+        "thermo",
+        "inverse",
+        "uq",
+        "surrogate",
+        "structural",
+        "quantum_ml"
+      ],
+      "labels": {
+        "ode": "ODE / DAE kinetics",
+        "pde": "PDE / continuum",
+        "fba": "Constraint-based (FBA)",
+        "ssa": "Stochastic kinetics (SSA)",
+        "rule": "Rule-based networks",
+        "boolean": "Boolean / logical",
+        "particle_rd": "Particle reaction\u2013diffusion",
+        "md": "Molecular dynamics",
+        "mechanical": "Vertex / membrane mechanics",
+        "cpm": "Cellular Potts",
+        "abm": "Agent-based / off-lattice",
+        "cfd": "CFD / fluid dynamics",
+        "hybrid_de": "Hybrid / discrete-event",
+        "thermo": "Thermodynamic / geochemical",
+        "inverse": "Inverse / estimation",
+        "uq": "Uncertainty quantification",
+        "surrogate": "Surrogate / ML",
+        "structural": "Structural",
+        "quantum_ml": "Quantum ML"
+      }
+    },
+    "scale": {
+      "order": [
+        "molecular",
+        "network",
+        "cell",
+        "tissue",
+        "population",
+        "physiological"
+      ],
+      "labels": {
+        "molecular": "Molecular / structural",
+        "network": "Reaction network",
+        "cell": "Single cell",
+        "tissue": "Multicellular / tissue",
+        "population": "Population / ecosystem",
+        "physiological": "Physiological / organ"
+      }
+    },
+    "space": {
+      "order": [
+        "none",
+        "compartmental",
+        "mesh",
+        "lattice",
+        "offlattice",
+        "molecular"
+      ],
+      "labels": {
+        "none": "Non-spatial (0D)",
+        "compartmental": "Compartmental",
+        "mesh": "Continuum mesh",
+        "lattice": "Lattice / grid",
+        "offlattice": "Off-lattice",
+        "molecular": "Molecular coords"
+      }
+    },
+    "stoch": {
+      "order": [
+        "det",
+        "stoch",
+        "hybrid"
+      ],
+      "labels": {
+        "det": "Deterministic",
+        "stoch": "Stochastic",
+        "hybrid": "Hybrid"
+      }
+    }
+  },
+  "method_gaps": {
+    "landscape": [
+      {
+        "name": "Mesoscopic spatial stochastic (RDME)",
+        "severity": "missing",
+        "note": "Particle-level reaction\u2013diffusion is covered (Smoldyn, ReaDDy) but there is no lattice/mesoscopic reaction\u2013diffusion master-equation engine \u2014 the efficient regime for spatial, low-copy stochastic signalling.",
+        "candidates": [
+          "STEPS",
+          "MesoRD",
+          "Lattice Microbes",
+          "URDME"
+        ]
+      },
+      {
+        "name": "Bayesian inference \u2014 MCMC / ABC / SMC",
+        "severity": "missing",
+        "note": "Only deterministic point estimation (ketchup) is catalogued, plus forward UQ outside the marketplace (viva-uq). No posterior-sampling engine, so no calibration with uncertainty, which nearly every data-fitting study wants.",
+        "candidates": [
+          "PyMC",
+          "emcee",
+          "pyABC",
+          "sbi"
+        ]
+      },
+      {
+        "name": "Population genetics / evolutionary dynamics",
+        "severity": "missing",
+        "note": "island-biogeography is community Lotka\u2013Volterra, not allele/genotype dynamics. No Wright\u2013Fisher / Moran / coalescent engine to model selection and fixation.",
+        "candidates": [
+          "SLiM",
+          "msprime",
+          "fwdpy11"
+        ]
+      },
+      {
+        "name": "Electrophysiology \u2014 cable & excitable media",
+        "severity": "missing",
+        "note": "CellML models can be hosted via OpenCOR, but there is no dedicated cable-equation / compartmental-neuron or monodomain engine.",
+        "candidates": [
+          "NEURON",
+          "Arbor",
+          "Myokit"
+        ]
+      },
+      {
+        "name": "CFD / free-fluid hydrodynamics",
+        "severity": "thin",
+        "note": "Fluid appears only inside the BiRD bioreactor wrapper. No general Navier\u2013Stokes / lattice-Boltzmann engine for flow, mixing, or microfluidics.",
+        "candidates": [
+          "OpenFOAM",
+          "Basilisk",
+          "Palabos (LBM)"
+        ]
+      },
+      {
+        "name": "PBPK / whole-body pharmacology",
+        "severity": "thin",
+        "note": "BioGears (in a workspace) and CellML host physiology, but there is no first-class PBPK/PK-PD engine \u2014 a gap for the sepsis / INFLECT programs.",
+        "candidates": [
+          "OSP PK-Sim",
+          "PKPDsim"
+        ]
+      },
+      {
+        "name": "Vertex / tissue mechanics as a wrapped engine",
+        "severity": "partial",
+        "note": "Tyssue is a real vertex-mechanics primitive but lives inside a workspace, and Mem3DG covers membranes, not epithelia. Promote tissue mechanics to a first-class engine.",
+        "candidates": [
+          "Tyssue (split out)",
+          "Chaste vertex"
+        ]
+      },
+      {
+        "name": "Standalone SSA / tau-leaping",
+        "severity": "partial",
+        "note": "Gillespie-class stochastic kinetics is reachable inside Tellurium, COPASI and NFSim, but there is no dedicated well-mixed stochastic-simulation engine to compose directly.",
+        "candidates": [
+          "GillesPy2",
+          "StochKit",
+          "Cayenne"
+        ]
+      },
+      {
+        "name": "Executable qualitative / Petri-net networks",
+        "severity": "partial",
+        "note": "MaBoSS (Boolean) and the bigraphical reactive system cover part of the logical space; no Petri-net / SBGN-PD executable or multi-valued logical engine.",
+        "candidates": [
+          "GINsim",
+          "Snoopy"
+        ]
+      },
+      {
+        "name": "Mesoscale hydrodynamics (DPD / LBM)",
+        "severity": "missing",
+        "note": "No dissipative-particle-dynamics or lattice-Boltzmann engine for coarse-grained fluids, membranes under flow, or colloidal suspensions.",
+        "candidates": [
+          "ESPResSo (DPD)",
+          "waLBerla"
+        ]
+      }
+    ],
+    "science": [
+      {
+        "name": "Tissue-scale morphogenesis & mechanics",
+        "severity": "thin",
+        "note": "Multicellularity, human-atlas and lumenoid all reach for epithelial folding, vertex mechanics and growth-driven shape \u2014 but vertex mechanics (Tyssue) is not a wrapped engine and CPM only approximates mechanics. Biggest science-blocking gap.",
+        "candidates": [
+          "Split out Tyssue",
+          "harden viva-cpm mechanics"
+        ]
+      },
+      {
+        "name": "Spatial stochastic signalling for origins-of-life",
+        "severity": "missing",
+        "note": "viva-genesis needs low-copy, compartmentalised reaction\u2013diffusion (protocell interiors, gradients). Particle RD is heavy here; the missing RDME tier is the right tool.",
+        "candidates": [
+          "RDME engine (see landscape)"
+        ]
+      },
+      {
+        "name": "Evolutionary & selection dynamics",
+        "severity": "missing",
+        "note": "Origins-of-life and multicellular-transition questions (selection of contact-seeking phenotypes, fixation of cooperation) need population-genetic / evolutionary-dynamics machinery that does not exist yet.",
+        "candidates": [
+          "pop-gen engine (see landscape)"
+        ]
+      },
+      {
+        "name": "Uncertainty-aware calibration everywhere",
+        "severity": "partial",
+        "note": "Studies increasingly grade against data and want credible intervals, not point fits. Forward UQ exists; the inverse (Bayesian) half is missing, capping rigor across all workspaces.",
+        "candidates": [
+          "MCMC/ABC engine (see landscape)"
+        ]
+      },
+      {
+        "name": "Whole-body PK/PD for sepsis / INFLECT",
+        "severity": "thin",
+        "note": "The sepsis and INFLECT programs need physiological PK-PD coupling; today that leans on BioGears in a workspace rather than a composable engine.",
+        "candidates": [
+          "PBPK engine (see landscape)"
+        ]
+      }
+    ],
+    "reuse": [
+      {
+        "name": "dynamic FBA re-implemented in spatio-flux",
+        "severity": "opportunity",
+        "note": "spatio-flux ships its own DynamicFBA / SpatialDFBA / ShardedDFBA + MonodKinetics instead of composing the wrapped FBA engines \u2014 the single largest duplication in the ecosystem.",
+        "candidates": [
+          "route to viva-cobra / viva-comets / cdFBA"
+        ]
+      },
+      {
+        "name": "diffusion\u2013advection duplicated",
+        "severity": "opportunity",
+        "note": "DiffusionAdvection appears hand-rolled in both spatio-flux and viva-munk while viva-fipy already wraps a genuine finite-volume RAD engine.",
+        "candidates": [
+          "route to viva-fipy"
+        ]
+      },
+      {
+        "name": "particle / Brownian movement duplicated",
+        "severity": "opportunity",
+        "note": "PymunkParticleMovement and BrownianMovement live inside spatio-flux though viva-munk (pymunk) and viva-readdy (Brownian RD) already wrap those kernels.",
+        "candidates": [
+          "route to viva-munk / viva-readdy"
+        ]
+      },
+      {
+        "name": "whole-cell metabolism & ODE re-implemented",
+        "severity": "opportunity",
+        "note": "v2ecoli carries its own FBA Metabolism Step and a JAX Millard ODE rather than the wrapped FBA / ODE engines \u2014 understandable for performance, worth a shared boundary.",
+        "candidates": [
+          "evaluate viva-cobra / a wrapped ODE engine"
+        ]
+      },
+      {
+        "name": "ad-hoc Monod / MM kinetics scattered",
+        "severity": "opportunity",
+        "note": "Monod and Michaelis\u2013Menten uptake are re-declared across composites (spatio-flux, viva-cobra); a shared kinetics primitive would stop the drift.",
+        "candidates": [
+          "promote to viva-basic-processes"
+        ]
+      }
+    ]
+  },
+  "method_non_engines": [
+    "engine-core",
+    "viva-core",
+    "viva-basic-processes",
+    "viva-simularium",
+    "viva-genesis-sim",
+    "viva-island-biogeography-sim",
+    "viva-lumenoid-sim",
+    "viva-multicell-blueprint-sim",
+    "mosaic-compose-sim"
+  ],
   "repos": [
     {
       "name": "cdFBA",
@@ -58,7 +350,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "fba"
+        ],
+        "space": [
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "population"
+        ]
+      }
     },
     {
       "name": "CRM-FBA",
@@ -1035,7 +1342,9 @@
         "investigations": 2
       },
       "kind": "workspace",
-      "reuses": [],
+      "reuses": [
+        "viva-cobra"
+      ],
       "simulator_refs": []
     },
     {
@@ -1260,7 +1569,21 @@
       "reuses": [
         "engine-core"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-artistoo",
@@ -1317,7 +1640,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "cpm"
+        ],
+        "space": [
+          "lattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      }
     },
     {
       "name": "viva-basic-processes",
@@ -1792,7 +2130,22 @@
       },
       "kind": "workspace",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "physiological"
+        ],
+        "home": "workspace"
+      }
     },
     {
       "name": "viva-biomodels",
@@ -2001,7 +2354,23 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "cfd"
+        ],
+        "space": [
+          "mesh",
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "physiological",
+          "population"
+        ]
+      }
     },
     {
       "name": "viva-bioreactordesign-studies",
@@ -2106,7 +2475,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      }
     },
     {
       "name": "viva-chaste",
@@ -2187,7 +2570,25 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "cpm",
+          "mechanical",
+          "abm"
+        ],
+        "space": [
+          "lattice",
+          "offlattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      }
     },
     {
       "name": "viva-chaste-studies",
@@ -2283,7 +2684,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "fba"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-comets",
@@ -2339,7 +2754,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "fba"
+        ],
+        "space": [
+          "lattice"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "population"
+        ]
+      }
     },
     {
       "name": "viva-composite-nfsim-caspule",
@@ -2456,7 +2886,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "cpm"
+        ],
+        "space": [
+          "lattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      }
     },
     {
       "name": "viva-compucell3d-studies",
@@ -2582,7 +3027,22 @@
       "reuses": [
         "engine-core"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-core",
@@ -2757,7 +3217,22 @@
       "reuses": [
         "viva-tellurium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "cpm"
+        ],
+        "space": [
+          "lattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      }
     },
     {
       "name": "viva-cpm-studies",
@@ -3254,7 +3729,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "thermo"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-expressions",
@@ -3499,7 +3988,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "pde"
+        ],
+        "space": [
+          "mesh"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      }
     },
     {
       "name": "viva-fipy",
@@ -3530,7 +4034,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "pde"
+        ],
+        "space": [
+          "mesh"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      }
     },
     {
       "name": "viva-genesis",
@@ -5037,7 +5556,23 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "abm"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      }
     },
     {
       "name": "viva-human-atlas",
@@ -5538,7 +6073,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "hybrid_de"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "hybrid"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      }
     },
     {
       "name": "viva-island-biogeography",
@@ -5734,7 +6284,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-ketchup",
@@ -5783,7 +6348,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "inverse"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-lammps",
@@ -5853,7 +6432,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      }
     },
     {
       "name": "viva-lumenoid",
@@ -6116,7 +6710,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "boolean"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      }
     },
     {
       "name": "viva-martini",
@@ -6181,7 +6790,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      }
     },
     {
       "name": "viva-medyan",
@@ -6232,7 +6855,23 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "offlattice",
+          "molecular"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular",
+          "cell"
+        ]
+      }
     },
     {
       "name": "viva-mem3dg",
@@ -6295,7 +6934,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "mechanical"
+        ],
+        "space": [
+          "mesh"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "molecular",
+          "cell"
+        ]
+      }
     },
     {
       "name": "viva-membrane-actin-composite",
@@ -7198,7 +7852,22 @@
       "reuses": [
         "viva-emitters"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "abm"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      }
     },
     {
       "name": "viva-munk-studies",
@@ -7323,7 +7992,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "rule"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-opencor",
@@ -7379,7 +8062,23 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none",
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "physiological"
+        ]
+      }
     },
     {
       "name": "viva-openmm",
@@ -7416,7 +8115,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "md"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      }
     },
     {
       "name": "viva-oxidizeme",
@@ -7452,7 +8166,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "fba"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-parsimony",
@@ -7493,7 +8221,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "structural"
+        ],
+        "space": [
+          "molecular"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "molecular"
+        ]
+      }
     },
     {
       "name": "viva-pde-particle",
@@ -7760,7 +8502,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "quantum_ml"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-pennylane-data-reuploading",
@@ -7891,7 +8647,23 @@
       "reuses": [
         "engine-core"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "thermo"
+        ],
+        "space": [
+          "none",
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "molecular",
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-pysces",
@@ -7940,7 +8712,21 @@
       "reuses": [
         "engine-core"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-reactive-system",
@@ -7992,7 +8778,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "rule"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-readdy",
@@ -8038,7 +8839,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "particle_rd"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular",
+          "cell"
+        ]
+      }
     },
     {
       "name": "viva-sbml-decomposition",
@@ -8738,7 +9554,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-simularium",
@@ -8853,7 +9683,23 @@
         "viva-emitters",
         "viva-simularium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "particle_rd"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "molecular",
+          "cell"
+        ],
+        "home": "workspace"
+      }
     },
     {
       "name": "viva-tellurium",
@@ -8925,7 +9771,22 @@
       "reuses": [
         "engine-core"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det",
+          "stoch"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-torch",
@@ -8956,7 +9817,22 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "surrogate"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network",
+          "cell"
+        ]
+      }
     },
     {
       "name": "viva-tstmd",
@@ -8994,7 +9870,24 @@
       "reuses": [
         "viva-cpm"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "cpm",
+          "md"
+        ],
+        "space": [
+          "lattice",
+          "molecular"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ]
+      }
     },
     {
       "name": "viva-tumor-tcell",
@@ -9115,7 +10008,23 @@
       "reuses": [
         "viva-munk"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "abm"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "stoch"
+        ],
+        "scale": [
+          "cell",
+          "tissue"
+        ],
+        "home": "workspace"
+      }
     },
     {
       "name": "viva-vcell-fvsolver",
@@ -9175,7 +10084,22 @@
       },
       "kind": "workspace",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "pde"
+        ],
+        "space": [
+          "mesh"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "cell"
+        ],
+        "home": "workspace"
+      }
     },
     {
       "name": "vivarium-tyssue",
@@ -9338,7 +10262,22 @@
         "viva-simbio",
         "viva-tellurium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "mechanical"
+        ],
+        "space": [
+          "offlattice"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "tissue"
+        ],
+        "home": "workspace"
+      }
     }
   ]
 }
