@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T17:01:24+00:00",
+  "generated_at": "2026-11-28T20:02:58+00:00",
   "n_repos": 84,
   "n_cloned": 84,
   "repos": [
@@ -3216,7 +3216,7 @@
         "studies": 0,
         "investigations": 0
       },
-      "kind": "simulator",
+      "kind": "other",
       "reuses": [],
       "simulator_refs": []
     },
