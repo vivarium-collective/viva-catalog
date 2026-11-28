@@ -1,0 +1,208 @@
+# Simulation-method classification for the ecosystem coverage map
+# (published at /catalog/methods on viva-docs).
+#
+# Hand-curated: each wrapped method engine is tagged on five axes. The build
+# (scripts/build_ecosystem_index.py) merges `engines[<repo>]` into that repo's
+# entry in ecosystem-index.json as a `methods` block, and copies `axes` + `gaps`
+# to the top level, so the coverage page renders live from the one ledger URL the
+# ecosystem map already uses. A ledger repo with no entry here renders as
+# "untagged" on the page — the prompt to classify a newly-added engine.
+#
+# Axis values are controlled vocabularies; `axes` below is their single source of
+# truth (the page reads its labels from here). `home: workspace` marks a real
+# primitive engine that still lives inside a workspace repo rather than its own.
+
+axes:
+  formalism:
+    order: [ode, pde, fba, ssa, rule, boolean, particle_rd, md, mechanical, cpm, abm, cfd, hybrid_de, thermo, inverse, uq, surrogate, structural, quantum_ml]
+    labels:
+      ode: "ODE / DAE kinetics"
+      pde: "PDE / continuum"
+      fba: "Constraint-based (FBA)"
+      ssa: "Stochastic kinetics (SSA)"
+      rule: "Rule-based networks"
+      boolean: "Boolean / logical"
+      particle_rd: "Particle reaction–diffusion"
+      md: "Molecular dynamics"
+      mechanical: "Vertex / membrane mechanics"
+      cpm: "Cellular Potts"
+      abm: "Agent-based / off-lattice"
+      cfd: "CFD / fluid dynamics"
+      hybrid_de: "Hybrid / discrete-event"
+      thermo: "Thermodynamic / geochemical"
+      inverse: "Inverse / estimation"
+      uq: "Uncertainty quantification"
+      surrogate: "Surrogate / ML"
+      structural: "Structural"
+      quantum_ml: "Quantum ML"
+  scale:
+    order: [molecular, network, cell, tissue, population, physiological]
+    labels:
+      molecular: "Molecular / structural"
+      network: "Reaction network"
+      cell: "Single cell"
+      tissue: "Multicellular / tissue"
+      population: "Population / ecosystem"
+      physiological: "Physiological / organ"
+  space:
+    order: [none, compartmental, mesh, lattice, offlattice, molecular]
+    labels:
+      none: "Non-spatial (0D)"
+      compartmental: "Compartmental"
+      mesh: "Continuum mesh"
+      lattice: "Lattice / grid"
+      offlattice: "Off-lattice"
+      molecular: "Molecular coords"
+  stoch:
+    order: [det, stoch, hybrid]
+    labels:
+      det: "Deterministic"
+      stoch: "Stochastic"
+      hybrid: "Hybrid"
+
+# Catalogued repos of kind `simulator` that are intentionally NOT method engines:
+# the composition bundles (one program's stitched-together composite) and the
+# shared infrastructure. Listed so the page can render them as a separate layer and
+# NOT flag them for classification — a kind=simulator repo that is neither tagged
+# nor listed here is a genuinely new engine awaiting a method tag.
+non_engines:
+  - engine-core
+  - viva-core
+  - viva-basic-processes
+  - viva-simularium
+  - viva-genesis-sim
+  - viva-island-biogeography-sim
+  - viva-lumenoid-sim
+  - viva-multicell-blueprint-sim
+  - mosaic-compose-sim
+
+engines:
+  viva-tellurium:      {formalism: [ode], space: [none], stoch: [det, stoch], scale: [network]}
+  viva-copasi:         {formalism: [ode], space: [none], stoch: [det, stoch], scale: [network]}
+  viva-amici:          {formalism: [ode], space: [none], stoch: [det], scale: [network]}
+  viva-pysces:         {formalism: [ode], space: [none], stoch: [det], scale: [network]}
+  viva-simbio:         {formalism: [ode], space: [none], stoch: [det], scale: [network]}
+  viva-julia-diffeqs:  {formalism: [ode], space: [none], stoch: [det, stoch], scale: [network]}
+  viva-opencor:        {formalism: [ode], space: [none, compartmental], stoch: [det], scale: [network, physiological]}
+  viva-cobra:          {formalism: [fba], space: [none], stoch: [det], scale: [network]}
+  viva-comets:         {formalism: [fba], space: [lattice], stoch: [det], scale: [network, population]}
+  cdFBA:               {formalism: [fba], space: [compartmental], stoch: [det], scale: [network, population]}
+  viva-oxidizeme:      {formalism: [fba], space: [none], stoch: [det], scale: [network]}
+  viva-equilibrator:   {formalism: [thermo], space: [none], stoch: [det], scale: [network]}
+  viva-phreeqc:        {formalism: [thermo], space: [none, compartmental], stoch: [det], scale: [molecular, network]}
+  viva-fenics:         {formalism: [pde], space: [mesh], stoch: [det], scale: [cell, tissue]}
+  viva-fipy:           {formalism: [pde], space: [mesh], stoch: [det], scale: [network, cell]}
+  viva-vcell-fvsolver: {formalism: [pde], space: [mesh], stoch: [det], scale: [cell], home: workspace}
+  viva-readdy:         {formalism: [particle_rd], space: [offlattice], stoch: [stoch], scale: [molecular, cell]}
+  viva-smoldyn:        {formalism: [particle_rd], space: [offlattice], stoch: [stoch], scale: [molecular, cell], home: workspace}
+  viva-openmm:         {formalism: [md], space: [molecular], stoch: [det, stoch], scale: [molecular]}
+  viva-martini:        {formalism: [md], space: [molecular], stoch: [stoch], scale: [molecular]}
+  viva-lammps:         {formalism: [md], space: [molecular], stoch: [det, stoch], scale: [molecular]}
+  viva-caspule:        {formalism: [md], space: [molecular], stoch: [stoch], scale: [molecular]}
+  viva-medyan:         {formalism: [md], space: [offlattice, molecular], stoch: [stoch], scale: [molecular, cell]}
+  viva-mem3dg:         {formalism: [mechanical], space: [mesh], stoch: [det], scale: [molecular, cell]}
+  vivarium-tyssue:     {formalism: [mechanical], space: [offlattice], stoch: [det], scale: [tissue], home: workspace}
+  viva-cpm:            {formalism: [cpm], space: [lattice], stoch: [stoch], scale: [cell, tissue]}
+  viva-artistoo:       {formalism: [cpm], space: [lattice], stoch: [stoch], scale: [cell, tissue]}
+  viva-compucell3d:    {formalism: [cpm], space: [lattice], stoch: [stoch], scale: [cell, tissue]}
+  viva-chaste:         {formalism: [cpm, mechanical, abm], space: [lattice, offlattice], stoch: [stoch], scale: [cell, tissue]}
+  viva-tstmd:          {formalism: [cpm, md], space: [lattice, molecular], stoch: [stoch], scale: [cell, tissue]}
+  viva-munk:           {formalism: [abm], space: [offlattice], stoch: [det], scale: [cell, tissue]}
+  viva-grammar:        {formalism: [abm], space: [offlattice], stoch: [det, stoch], scale: [cell, tissue]}
+  viva-tumor-tcell:    {formalism: [abm], space: [offlattice], stoch: [stoch], scale: [cell, tissue], home: workspace}
+  viva-maboss:         {formalism: [boolean], space: [none], stoch: [stoch], scale: [network, cell]}
+  viva-nfsim:          {formalism: [rule], space: [none], stoch: [stoch], scale: [network]}
+  viva-reactive-system: {formalism: [rule], space: [none], stoch: [det, stoch], scale: [network]}
+  viva-impulse:        {formalism: [hybrid_de], space: [none], stoch: [hybrid], scale: [network, cell]}
+  viva-biogears:       {formalism: [ode], space: [compartmental], stoch: [det], scale: [physiological], home: workspace}
+  viva-bioreactordesign: {formalism: [cfd], space: [mesh, compartmental], stoch: [det], scale: [physiological, population]}
+  viva-ketchup:        {formalism: [inverse], space: [none], stoch: [det], scale: [network]}
+  viva-torch:          {formalism: [surrogate], space: [none], stoch: [det], scale: [network, cell]}
+  viva-parsimony:      {formalism: [structural], space: [molecular], stoch: [det], scale: [molecular]}
+  viva-pennylane-adversarial: {formalism: [quantum_ml], space: [none], stoch: [stoch], scale: [network]}
+
+# Curated coverage gaps, three lenses. Severity: missing | thin | partial | opportunity.
+gaps:
+  landscape:
+    - name: "Mesoscopic spatial stochastic (RDME)"
+      severity: missing
+      note: "Particle-level reaction–diffusion is covered (Smoldyn, ReaDDy) but there is no lattice/mesoscopic reaction–diffusion master-equation engine — the efficient regime for spatial, low-copy stochastic signalling."
+      candidates: [STEPS, MesoRD, "Lattice Microbes", URDME]
+    - name: "Bayesian inference — MCMC / ABC / SMC"
+      severity: missing
+      note: "Only deterministic point estimation (ketchup) is catalogued, plus forward UQ outside the marketplace (viva-uq). No posterior-sampling engine, so no calibration with uncertainty, which nearly every data-fitting study wants."
+      candidates: [PyMC, emcee, pyABC, sbi]
+    - name: "Population genetics / evolutionary dynamics"
+      severity: missing
+      note: "island-biogeography is community Lotka–Volterra, not allele/genotype dynamics. No Wright–Fisher / Moran / coalescent engine to model selection and fixation."
+      candidates: [SLiM, msprime, fwdpy11]
+    - name: "Electrophysiology — cable & excitable media"
+      severity: missing
+      note: "CellML models can be hosted via OpenCOR, but there is no dedicated cable-equation / compartmental-neuron or monodomain engine."
+      candidates: [NEURON, Arbor, Myokit]
+    - name: "CFD / free-fluid hydrodynamics"
+      severity: thin
+      note: "Fluid appears only inside the BiRD bioreactor wrapper. No general Navier–Stokes / lattice-Boltzmann engine for flow, mixing, or microfluidics."
+      candidates: [OpenFOAM, Basilisk, "Palabos (LBM)"]
+    - name: "PBPK / whole-body pharmacology"
+      severity: thin
+      note: "BioGears (in a workspace) and CellML host physiology, but there is no first-class PBPK/PK-PD engine — a gap for the sepsis / INFLECT programs."
+      candidates: ["OSP PK-Sim", PKPDsim]
+    - name: "Vertex / tissue mechanics as a wrapped engine"
+      severity: partial
+      note: "Tyssue is a real vertex-mechanics primitive but lives inside a workspace, and Mem3DG covers membranes, not epithelia. Promote tissue mechanics to a first-class engine."
+      candidates: ["Tyssue (split out)", "Chaste vertex"]
+    - name: "Standalone SSA / tau-leaping"
+      severity: partial
+      note: "Gillespie-class stochastic kinetics is reachable inside Tellurium, COPASI and NFSim, but there is no dedicated well-mixed stochastic-simulation engine to compose directly."
+      candidates: [GillesPy2, StochKit, Cayenne]
+    - name: "Executable qualitative / Petri-net networks"
+      severity: partial
+      note: "MaBoSS (Boolean) and the bigraphical reactive system cover part of the logical space; no Petri-net / SBGN-PD executable or multi-valued logical engine."
+      candidates: [GINsim, Snoopy]
+    - name: "Mesoscale hydrodynamics (DPD / LBM)"
+      severity: missing
+      note: "No dissipative-particle-dynamics or lattice-Boltzmann engine for coarse-grained fluids, membranes under flow, or colloidal suspensions."
+      candidates: ["ESPResSo (DPD)", waLBerla]
+  science:
+    - name: "Tissue-scale morphogenesis & mechanics"
+      severity: thin
+      note: "Multicellularity, human-atlas and lumenoid all reach for epithelial folding, vertex mechanics and growth-driven shape — but vertex mechanics (Tyssue) is not a wrapped engine and CPM only approximates mechanics. Biggest science-blocking gap."
+      candidates: ["Split out Tyssue", "harden viva-cpm mechanics"]
+    - name: "Spatial stochastic signalling for origins-of-life"
+      severity: missing
+      note: "viva-genesis needs low-copy, compartmentalised reaction–diffusion (protocell interiors, gradients). Particle RD is heavy here; the missing RDME tier is the right tool."
+      candidates: ["RDME engine (see landscape)"]
+    - name: "Evolutionary & selection dynamics"
+      severity: missing
+      note: "Origins-of-life and multicellular-transition questions (selection of contact-seeking phenotypes, fixation of cooperation) need population-genetic / evolutionary-dynamics machinery that does not exist yet."
+      candidates: ["pop-gen engine (see landscape)"]
+    - name: "Uncertainty-aware calibration everywhere"
+      severity: partial
+      note: "Studies increasingly grade against data and want credible intervals, not point fits. Forward UQ exists; the inverse (Bayesian) half is missing, capping rigor across all workspaces."
+      candidates: ["MCMC/ABC engine (see landscape)"]
+    - name: "Whole-body PK/PD for sepsis / INFLECT"
+      severity: thin
+      note: "The sepsis and INFLECT programs need physiological PK-PD coupling; today that leans on BioGears in a workspace rather than a composable engine."
+      candidates: ["PBPK engine (see landscape)"]
+  reuse:
+    - name: "dynamic FBA re-implemented in spatio-flux"
+      severity: opportunity
+      note: "spatio-flux ships its own DynamicFBA / SpatialDFBA / ShardedDFBA + MonodKinetics instead of composing the wrapped FBA engines — the single largest duplication in the ecosystem."
+      candidates: ["route to viva-cobra / viva-comets / cdFBA"]
+    - name: "diffusion–advection duplicated"
+      severity: opportunity
+      note: "DiffusionAdvection appears hand-rolled in both spatio-flux and viva-munk while viva-fipy already wraps a genuine finite-volume RAD engine."
+      candidates: ["route to viva-fipy"]
+    - name: "particle / Brownian movement duplicated"
+      severity: opportunity
+      note: "PymunkParticleMovement and BrownianMovement live inside spatio-flux though viva-munk (pymunk) and viva-readdy (Brownian RD) already wrap those kernels."
+      candidates: ["route to viva-munk / viva-readdy"]
+    - name: "whole-cell metabolism & ODE re-implemented"
+      severity: opportunity
+      note: "v2ecoli carries its own FBA Metabolism Step and a JAX Millard ODE rather than the wrapped FBA / ODE engines — understandable for performance, worth a shared boundary."
+      candidates: ["evaluate viva-cobra / a wrapped ODE engine"]
+    - name: "ad-hoc Monod / MM kinetics scattered"
+      severity: opportunity
+      note: "Monod and Michaelis–Menten uptake are re-declared across composites (spatio-flux, viva-cobra); a shared kinetics primitive would stop the drift."
+      candidates: ["promote to viva-basic-processes"]
