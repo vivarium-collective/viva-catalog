@@ -454,6 +454,23 @@ def harvest_repo(module: dict, timeout: float) -> dict:
     return entry
 
 
+def load_method_tags(path: Path | None = None) -> dict:
+    """Load the curated simulation-method classification (viva_catalog/method_tags.yaml).
+
+    Returns ``{"axes":{...}, "engines":{repo:{...}}, "gaps":{...}}`` or ``{}`` when the
+    file or PyYAML is absent — the index then simply carries no method block, and the
+    coverage page shows every engine as untagged rather than failing.
+    """
+    path = path or (PKG / "method_tags.yaml")
+    if yaml is None or not path.exists():
+        if yaml is None:
+            print("note: PyYAML missing — method tags not merged", file=sys.stderr)
+        return {}
+    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {"axes": data.get("axes") or {}, "engines": data.get("engines") or {},
+            "gaps": data.get("gaps") or {}, "non_engines": data.get("non_engines") or []}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", default=str(PKG / "ecosystem-index.json"))
@@ -526,12 +543,29 @@ def main(argv=None) -> int:
                 resolved.append({"repo": repo, "ref": sr.get("ref", "")})
         r["simulator_refs"] = resolved
 
+    # Merge the curated simulation-method classification: each repo gets a `methods`
+    # block (the coverage page at /catalog/methods renders from these), and the axis
+    # vocabularies + curated gaps ride at the top level so that page reads one source.
+    # A repo absent from the tag file stays untagged (no `methods` key) on purpose —
+    # that is how a newly-added engine surfaces as "untagged" on the page.
+    mt = load_method_tags()
+    tagged = 0
+    for r in repos:
+        m = mt.get("engines", {}).get(r["name"])
+        if m:
+            r["methods"] = m
+            tagged += 1
+
     index = {
         "generated_at": args.stamp or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "n_repos": len(repos),
         "n_cloned": sum(1 for r in repos if r["cloned"]),
+        "method_axes": mt.get("axes", {}),
+        "method_gaps": mt.get("gaps", {}),
+        "method_non_engines": mt.get("non_engines", []),
         "repos": repos,
     }
+    print(f"method tags merged: {tagged} engine(s) tagged", file=sys.stderr)
     Path(args.out).write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {args.out}: {index['n_repos']} repos, {index['n_cloned']} cloned", file=sys.stderr)
 
