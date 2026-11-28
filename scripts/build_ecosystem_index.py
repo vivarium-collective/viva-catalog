@@ -53,27 +53,26 @@ _EDGE_KIND = (("Process", "process"), ("Step", "step"), ("Emitter", "emitter"),
               ("Visualization", "visualization"), ("Viewer", "viewer"), ("Analysis", "analysis"))
 
 # A repo "publishes to the marketplace" by adding this GitHub topic. Membership
-# is discovered from the org (no hand-maintained list) — see discover_modules.
+# is discovered from the orgs below (no hand-maintained list) — see
+# discover_modules.
 MARKETPLACE_TOPIC = "viva-marketplace"
-ORG = "vivarium-collective"
+# Orgs scanned for the marketplace topic. The ecosystem spans more than one
+# GitHub org: ``vivarium-collective`` is the core, and downstream orgs (e.g.
+# ``INFLECT-Praenora``) host workspaces that pin viva engines. A repo in ANY
+# listed org joins the map by adding the ``viva-marketplace`` topic. Extend this
+# tuple to onboard another org — no per-repo list to maintain.
+ORGS = ("vivarium-collective", "INFLECT-Praenora")
+ORG = ORGS[0]  # back-compat default for _org_repo() fallback
 
 
-def discover_modules(timeout: float = 60.0) -> list[dict]:
-    """Discover the marketplace registry from GitHub: every PUBLIC, non-archived
-    ``vivarium-collective`` repo carrying the ``viva-marketplace`` topic.
-
-    This replaces the hand-maintained ``modules.json`` membership list — a repo
-    joins the marketplace by adding the topic (``gh repo edit --add-topic
-    viva-marketplace``), and the daily index build picks it up automatically.
-    Returns registry entries in the same shape modules.json used
-    (name/source/ref/package/homepage/description/tags), sorted by name.
-    """
+def _search_org_topic(org: str, token: str | None, timeout: float) -> list[dict]:
+    """Return registry entries for every PUBLIC, non-archived repo in ``org``
+    carrying the ``viva-marketplace`` topic (paginated GitHub search)."""
     import urllib.parse
     import urllib.request
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    q = f"org:{ORG} topic:{MARKETPLACE_TOPIC} archived:false"
-    modules: list[dict] = []
+    q = f"org:{org} topic:{MARKETPLACE_TOPIC} archived:false"
+    out: list[dict] = []
     page = 1
     while True:
         url = ("https://api.github.com/search/repositories?q="
@@ -88,7 +87,7 @@ def discover_modules(timeout: float = 60.0) -> list[dict]:
             data = json.loads(resp.read())
         items = data.get("items", []) or []
         for it in items:
-            modules.append({
+            out.append({
                 "name": it["name"],
                 "source": it.get("clone_url") or f"{it['html_url']}.git",
                 "ref": it.get("default_branch") or "main",
@@ -99,9 +98,34 @@ def discover_modules(timeout: float = 60.0) -> list[dict]:
                                if t != MARKETPLACE_TOPIC),
             })
         total = int(data.get("total_count") or 0)
-        if len(items) < 100 or len(modules) >= total:
+        if len(items) < 100 or len(out) >= total:
             break
         page += 1
+    return out
+
+
+def discover_modules(timeout: float = 60.0) -> list[dict]:
+    """Discover the marketplace registry from GitHub: every PUBLIC, non-archived
+    repo across ``ORGS`` carrying the ``viva-marketplace`` topic.
+
+    This replaces the hand-maintained ``modules.json`` membership list — a repo
+    joins the marketplace by adding the topic (``gh repo edit --add-topic
+    viva-marketplace``), and the daily index build picks it up automatically.
+    Repos are de-duplicated by their homepage URL (so a transfer/fork that
+    surfaces in two orgs is counted once). Returns registry entries in the same
+    shape modules.json used (name/source/ref/package/homepage/description/tags),
+    sorted by name.
+    """
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    modules: list[dict] = []
+    seen: set[str] = set()
+    for org in ORGS:
+        for m in _search_org_topic(org, token, timeout):
+            key = m.get("homepage") or f"{org}/{m['name']}"
+            if key in seen:
+                continue
+            seen.add(key)
+            modules.append(m)
     modules.sort(key=lambda m: m["name"].lower())
     return modules
 
