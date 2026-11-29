@@ -128,16 +128,14 @@ engines:
   viva-arbor:          {formalism: [electrophysiology], space: [compartmental], stoch: [det], scale: [cell]}
   viva-steps:          {formalism: [ssa], space: [none, lattice], stoch: [stoch], scale: [network, cell]}
   viva-lbmpy:          {formalism: [cfd], space: [lattice], stoch: [det], scale: [tissue, physiological]}
+  viva-pkpdsim:        {formalism: [ode], space: [compartmental], stoch: [det], scale: [physiological]}
 
 # Curated coverage gaps, three lenses. Severity: missing | thin | partial | opportunity.
 gaps:
   landscape:
 
 
-    - name: "PBPK / whole-body pharmacology"
-      severity: thin
-      note: "BioGears (in a workspace) and CellML host physiology, but there is no first-class PBPK/PK-PD engine — a gap for the sepsis / INFLECT programs."
-      candidates: ["OSP PK-Sim", PKPDsim]
+
     - name: "Vertex / tissue mechanics as a wrapped engine"
       severity: partial
       note: "Tyssue is a real vertex-mechanics primitive but lives inside a workspace, and Mem3DG covers membranes, not epithelia. Promote tissue mechanics to a first-class engine."
@@ -156,22 +154,9 @@ gaps:
       severity: thin
       note: "Multicellularity, human-atlas and lumenoid all reach for epithelial folding, vertex mechanics and growth-driven shape — but vertex mechanics (Tyssue) is not a wrapped engine and CPM only approximates mechanics. Biggest science-blocking gap."
       candidates: ["Split out Tyssue", "harden viva-cpm mechanics"]
-    - name: "Spatial stochastic signalling for origins-of-life"
-      severity: missing
-      note: "viva-genesis needs low-copy, compartmentalised reaction–diffusion (protocell interiors, gradients). Particle RD is heavy here; the missing RDME tier is the right tool."
-      candidates: ["RDME engine (see landscape)"]
-    - name: "Evolutionary & selection dynamics"
-      severity: missing
-      note: "Origins-of-life and multicellular-transition questions (selection of contact-seeking phenotypes, fixation of cooperation) need population-genetic / evolutionary-dynamics machinery that does not exist yet."
-      candidates: ["pop-gen engine (see landscape)"]
-    - name: "Uncertainty-aware calibration everywhere"
-      severity: partial
-      note: "Studies increasingly grade against data and want credible intervals, not point fits. Forward UQ exists; the inverse (Bayesian) half is missing, capping rigor across all workspaces."
-      candidates: ["MCMC/ABC engine (see landscape)"]
-    - name: "Whole-body PK/PD for sepsis / INFLECT"
-      severity: thin
-      note: "The sepsis and INFLECT programs need physiological PK-PD coupling; today that leans on BioGears in a workspace rather than a composable engine."
-      candidates: ["PBPK engine (see landscape)"]
+
+
+
   reuse:
     - name: "dynamic FBA re-implemented in spatio-flux"
       severity: opportunity
