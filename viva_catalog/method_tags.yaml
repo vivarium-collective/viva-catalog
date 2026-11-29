@@ -101,7 +101,7 @@ engines:
   viva-caspule:        {formalism: [md], space: [molecular], stoch: [stoch], scale: [molecular]}
   viva-medyan:         {formalism: [md], space: [offlattice, molecular], stoch: [stoch], scale: [molecular, cell]}
   viva-mem3dg:         {formalism: [mechanical], space: [mesh], stoch: [det], scale: [molecular, cell]}
-  vivarium-tyssue:     {formalism: [mechanical], space: [offlattice], stoch: [det], scale: [tissue], home: workspace}
+  vivarium-tyssue:     {formalism: [mechanical], space: [offlattice], stoch: [det], scale: [tissue]}
   viva-cpm:            {formalism: [cpm], space: [lattice], stoch: [stoch], scale: [cell, tissue]}
   viva-artistoo:       {formalism: [cpm], space: [lattice], stoch: [stoch], scale: [cell, tissue]}
   viva-compucell3d:    {formalism: [cpm], space: [lattice], stoch: [stoch], scale: [cell, tissue]}
