@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T01:12:36+00:00",
+  "generated_at": "2026-11-29T01:33:36+00:00",
   "n_repos": 93,
   "n_cloned": 93,
   "method_axes": {
@@ -23,6 +23,7 @@
         "uq",
         "popgen",
         "electrophysiology",
+        "petri",
         "surrogate",
         "structural",
         "quantum_ml"
@@ -46,6 +47,7 @@
         "uq": "Uncertainty quantification",
         "popgen": "Population genetics / evolutionary",
         "electrophysiology": "Electrophysiology / cable",
+        "petri": "Petri nets / qualitative",
         "surrogate": "Surrogate / ML",
         "structural": "Structural",
         "quantum_ml": "Quantum ML"
@@ -102,24 +104,6 @@
   },
   "method_gaps": {
     "landscape": [
-      {
-        "name": "Vertex / tissue mechanics as a wrapped engine",
-        "severity": "partial",
-        "note": "Tyssue is a real vertex-mechanics primitive but lives inside a workspace, and Mem3DG covers membranes, not epithelia. Promote tissue mechanics to a first-class engine.",
-        "candidates": [
-          "Tyssue (split out)",
-          "Chaste vertex"
-        ]
-      },
-      {
-        "name": "Executable qualitative / Petri-net networks",
-        "severity": "partial",
-        "note": "MaBoSS (Boolean) and the bigraphical reactive system cover part of the logical space; no Petri-net / SBGN-PD executable or multi-valued logical engine.",
-        "candidates": [
-          "GINsim",
-          "Snoopy"
-        ]
-      },
       {
         "name": "Dissipative particle dynamics (DPD)",
         "severity": "partial",
@@ -9905,7 +9889,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "petri"
+        ],
+        "space": [
+          "none"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "network"
+        ]
+      }
     },
     {
       "name": "viva-steps",
