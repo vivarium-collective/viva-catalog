@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-29T01:33:36+00:00",
-  "n_repos": 93,
-  "n_cloned": 93,
+  "generated_at": "2026-11-29T14:45:03+00:00",
+  "n_repos": 95,
+  "n_cloned": 95,
   "method_axes": {
     "formalism": {
       "order": [
@@ -546,6 +546,10 @@
         {
           "name": "00-contract",
           "description": "Demonstrate the simulation-core contract end to end: run several models through the\nsingle simulate() entry point \u2014 an SBML file under Tellurium, the same model\ncross-checked against COPASI, a different engine, and a registered composite \u2014 and show\neach returns results plus a passing structured verification.\n"
+        },
+        {
+          "name": "01-curated-models",
+          "description": "Show the whole contract on real curated models: simulate(\"<slug>\", cross_engine=\"copasi\")\nresolves the model from the database, runs it, and returns the results with a\nVerificationReport that includes a reproduces-the-paper card.\n"
         }
       ],
       "investigations": [
@@ -562,11 +566,12 @@
         "processes": 6,
         "steps": 1,
         "composites": 5,
-        "studies": 12,
+        "studies": 13,
         "investigations": 2
       },
       "kind": "workspace",
       "reuses": [
+        "viva-amici",
         "viva-basic-processes",
         "viva-biogears",
         "viva-copasi",
@@ -574,6 +579,7 @@
         "viva-emitters",
         "viva-impulse",
         "viva-julia-diffeqs",
+        "viva-pysces",
         "viva-tellurium",
         "viva-torch"
       ],
@@ -2004,6 +2010,46 @@
           "description": "Lymph formation, pool and return, and tissue-fluid exchange in the real BioGears 8.2.0 engine, at rest or under a saline (or other compound) infusion, from the equilibrated StandardMale; emits every circuit reading each second."
         }
       ],
+      "studies": [],
+      "investigations": [],
+      "counts": {
+        "processes": 3,
+        "steps": 9,
+        "composites": 10,
+        "studies": 0,
+        "investigations": 0
+      },
+      "kind": "simulator",
+      "reuses": [],
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "physiological"
+        ],
+        "home": "workspace"
+      }
+    },
+    {
+      "name": "viva-biogears-studies",
+      "repo": "viva-biogears-studies",
+      "source": "https://github.com/vivarium-collective/viva-biogears-studies",
+      "homepage": "https://github.com/vivarium-collective/viva-biogears-studies",
+      "description": "",
+      "tags": [],
+      "package": "viva_biogears_studies",
+      "cloned": true,
+      "processes": [],
+      "steps": [],
+      "composites": [],
       "studies": [
         {
           "name": "fluid-resuscitation",
@@ -2053,30 +2099,22 @@
         }
       ],
       "counts": {
-        "processes": 3,
-        "steps": 9,
-        "composites": 10,
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
         "studies": 8,
         "investigations": 3
       },
       "kind": "workspace",
-      "reuses": [],
-      "simulator_refs": [],
-      "methods": {
-        "formalism": [
-          "ode"
-        ],
-        "space": [
-          "compartmental"
-        ],
-        "stoch": [
-          "det"
-        ],
-        "scale": [
-          "physiological"
-        ],
-        "home": "workspace"
-      }
+      "reuses": [
+        "viva-biogears"
+      ],
+      "simulator_refs": [
+        {
+          "repo": "viva-biogears",
+          "ref": "0.1.0"
+        }
+      ]
     },
     {
       "name": "viva-biomodels",
@@ -3717,6 +3755,34 @@
           "description": "Lotka-Volterra predator-prey dx/dt = a*x - b*x*y, dy/dt = d*x*y - g*y integrated by OdeProcess; oracle is the first integral V(x,y) = d*x - g*ln(x) + b*y - a*ln(y), conserved exactly along trajectories."
         }
       ],
+      "studies": [],
+      "investigations": [],
+      "counts": {
+        "processes": 1,
+        "steps": 1,
+        "composites": 4,
+        "studies": 0,
+        "investigations": 0
+      },
+      "kind": "simulator",
+      "reuses": [
+        "viva-biomodels",
+        "viva-tellurium"
+      ],
+      "simulator_refs": []
+    },
+    {
+      "name": "viva-expressions-studies",
+      "repo": "viva-expressions-studies",
+      "source": "https://github.com/vivarium-collective/viva-expressions-studies",
+      "homepage": "https://github.com/vivarium-collective/viva-expressions-studies",
+      "description": "Studies and investigations for viva-expressions (expression-defined process-bigraph ODE models); the simulator is pinned per study for reproducibility.",
+      "tags": [],
+      "package": "viva_expressions_studies",
+      "cloned": true,
+      "processes": [],
+      "steps": [],
+      "composites": [],
       "studies": [
         {
           "name": "expression-kinetics-analytic",
@@ -3730,18 +3796,22 @@
         }
       ],
       "counts": {
-        "processes": 1,
-        "steps": 1,
-        "composites": 4,
+        "processes": 0,
+        "steps": 0,
+        "composites": 0,
         "studies": 1,
         "investigations": 1
       },
       "kind": "workspace",
       "reuses": [
-        "viva-biomodels",
-        "viva-tellurium"
+        "viva-expressions"
       ],
-      "simulator_refs": []
+      "simulator_refs": [
+        {
+          "repo": "viva-expressions",
+          "ref": "0.1.0"
+        }
+      ]
     },
     {
       "name": "viva-fenics",

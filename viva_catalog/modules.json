@@ -144,6 +144,15 @@
     "tags": []
   },
   {
+    "name": "viva-biogears-studies",
+    "source": "https://github.com/vivarium-collective/viva-biogears-studies.git",
+    "ref": "main",
+    "package": "viva_biogears_studies",
+    "homepage": "https://github.com/vivarium-collective/viva-biogears-studies",
+    "description": "",
+    "tags": []
+  },
+  {
     "name": "viva-biomodels",
     "source": "https://github.com/vivarium-collective/viva-biomodels.git",
     "ref": "main",
@@ -315,6 +324,15 @@
     "package": "viva_expressions",
     "homepage": "https://github.com/vivarium-collective/viva-expressions",
     "description": "Assemble process-bigraph models of dynamical systems from expected outputs and behavior",
+    "tags": []
+  },
+  {
+    "name": "viva-expressions-studies",
+    "source": "https://github.com/vivarium-collective/viva-expressions-studies.git",
+    "ref": "main",
+    "package": "viva_expressions_studies",
+    "homepage": "https://github.com/vivarium-collective/viva-expressions-studies",
+    "description": "Studies and investigations for viva-expressions (expression-defined process-bigraph ODE models); the simulator is pinned per study for reproducibility.",
     "tags": []
   },
   {
