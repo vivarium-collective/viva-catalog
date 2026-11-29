@@ -14,7 +14,7 @@
 
 axes:
   formalism:
-    order: [ode, pde, fba, ssa, rule, boolean, particle_rd, md, mechanical, cpm, abm, cfd, hybrid_de, thermo, inverse, uq, popgen, electrophysiology, surrogate, structural, quantum_ml]
+    order: [ode, pde, fba, ssa, rule, boolean, particle_rd, md, mechanical, cpm, abm, cfd, hybrid_de, thermo, inverse, uq, popgen, electrophysiology, petri, surrogate, structural, quantum_ml]
     labels:
       ode: "ODE / DAE kinetics"
       pde: "PDE / continuum"
@@ -34,6 +34,7 @@ axes:
       uq: "Uncertainty quantification"
       popgen: "Population genetics / evolutionary"
       electrophysiology: "Electrophysiology / cable"
+      petri: "Petri nets / qualitative"
       surrogate: "Surrogate / ML"
       structural: "Structural"
       quantum_ml: "Quantum ML"
@@ -129,6 +130,7 @@ engines:
   viva-steps:          {formalism: [ssa], space: [none, lattice], stoch: [stoch], scale: [network, cell]}
   viva-lbmpy:          {formalism: [cfd], space: [lattice], stoch: [det], scale: [tissue, physiological]}
   viva-pkpdsim:        {formalism: [ode], space: [compartmental], stoch: [det], scale: [physiological]}
+  viva-snakes:         {formalism: [petri], space: [none], stoch: [det], scale: [network]}
 
 # Curated coverage gaps, three lenses. Severity: missing | thin | partial | opportunity.
 gaps:
@@ -136,15 +138,7 @@ gaps:
 
 
 
-    - name: "Vertex / tissue mechanics as a wrapped engine"
-      severity: partial
-      note: "Tyssue is a real vertex-mechanics primitive but lives inside a workspace, and Mem3DG covers membranes, not epithelia. Promote tissue mechanics to a first-class engine."
-      candidates: ["Tyssue (split out)", "Chaste vertex"]
 
-    - name: "Executable qualitative / Petri-net networks"
-      severity: partial
-      note: "MaBoSS (Boolean) and the bigraphical reactive system cover part of the logical space; no Petri-net / SBGN-PD executable or multi-valued logical engine."
-      candidates: [GINsim, Snoopy]
     - name: "Dissipative particle dynamics (DPD)"
       severity: partial
       note: "Lattice-Boltzmann hydrodynamics is now wrapped (viva-lbmpy); DPD (coarse-grained momentum-conserving particles for membranes under flow / colloidal suspensions) is still uncovered."
