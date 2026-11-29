@@ -90,6 +90,15 @@
     "tags": []
   },
   {
+    "name": "viva-arbor",
+    "source": "https://github.com/vivarium-collective/viva-arbor.git",
+    "ref": "main",
+    "package": "viva_arbor",
+    "homepage": "https://github.com/vivarium-collective/viva-arbor",
+    "description": "Process-bigraph bridge to Arbor \u2014 cable-neuron electrophysiology simulation",
+    "tags": []
+  },
+  {
     "name": "viva-artistoo",
     "source": "https://github.com/vivarium-collective/viva-artistoo.git",
     "ref": "main",
@@ -435,6 +444,15 @@
     "tags": []
   },
   {
+    "name": "viva-lbmpy",
+    "source": "https://github.com/vivarium-collective/viva-lbmpy.git",
+    "ref": "main",
+    "package": "viva_lbmpy",
+    "homepage": "https://github.com/vivarium-collective/viva-lbmpy",
+    "description": "Process-bigraph bridge to lbmpy \u2014 lattice-Boltzmann fluid dynamics (CFD)",
+    "tags": []
+  },
+  {
     "name": "viva-lumenoid",
     "source": "https://github.com/vivarium-collective/viva-lumenoid.git",
     "ref": "main",
@@ -507,6 +525,15 @@
     "package": "viva_mgen",
     "homepage": "https://github.com/vivarium-collective/viva-mgen",
     "description": "Viva-native (process-bigraph) reproduction of the Karr et al. 2012 Mycoplasma genitalium whole-cell model",
+    "tags": []
+  },
+  {
+    "name": "viva-msprime",
+    "source": "https://github.com/vivarium-collective/viva-msprime.git",
+    "ref": "main",
+    "package": "viva_msprime",
+    "homepage": "https://github.com/vivarium-collective/viva-msprime",
+    "description": "Process-bigraph bridge to msprime \u2014 coalescent population-genetic simulation",
     "tags": []
   },
   {
@@ -636,6 +663,15 @@
     "tags": []
   },
   {
+    "name": "viva-pyabc",
+    "source": "https://github.com/vivarium-collective/viva-pyabc.git",
+    "ref": "main",
+    "package": "viva_pyabc",
+    "homepage": "https://github.com/vivarium-collective/viva-pyabc",
+    "description": "Process-bigraph bridge to pyABC \u2014 approximate Bayesian computation (ABC-SMC) for likelihood-free calibration",
+    "tags": []
+  },
+  {
     "name": "viva-pysces",
     "source": "https://github.com/vivarium-collective/viva-pysces.git",
     "ref": "main",
@@ -699,12 +735,30 @@
     "tags": []
   },
   {
+    "name": "viva-slim",
+    "source": "https://github.com/vivarium-collective/viva-slim.git",
+    "ref": "main",
+    "package": "viva_slim",
+    "homepage": "https://github.com/vivarium-collective/viva-slim",
+    "description": "Process-bigraph bridge to SLiM \u2014 forward-time population-genetic simulation (selection)",
+    "tags": []
+  },
+  {
     "name": "viva-smoldyn",
     "source": "https://github.com/vivarium-collective/viva-smoldyn.git",
     "ref": "main",
     "package": "viva_smoldyn",
     "homepage": "https://github.com/vivarium-collective/viva-smoldyn",
     "description": "Process-bigraph wrapper for the Smoldyn particle-based spatial stochastic simulator",
+    "tags": []
+  },
+  {
+    "name": "viva-steps",
+    "source": "https://github.com/vivarium-collective/viva-steps.git",
+    "ref": "main",
+    "package": "viva_steps",
+    "homepage": "https://github.com/vivarium-collective/viva-steps",
+    "description": "Process-bigraph bridge to STEPS \u2014 stochastic reaction simulation (SSA; RDME-capable)",
     "tags": []
   },
   {
@@ -759,6 +813,15 @@
     "package": "vivarium_tyssue",
     "homepage": "https://github.com/vivarium-collective/vivarium-tyssue",
     "description": "Vivarium Implementation of a Tyssue Euler Methods",
+    "tags": []
+  },
+  {
+    "name": "vivarium-tyssue-studies",
+    "source": "https://github.com/vivarium-collective/vivarium-tyssue-studies.git",
+    "ref": "master",
+    "package": "vivarium_tyssue_studies",
+    "homepage": "https://github.com/vivarium-collective/vivarium-tyssue-studies",
+    "description": "Studies and investigations for the vivarium-tyssue vertex-model engine",
     "tags": []
   }
 ]
