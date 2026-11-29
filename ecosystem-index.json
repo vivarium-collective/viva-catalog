@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-29T01:02:24+00:00",
-  "n_repos": 92,
-  "n_cloned": 92,
+  "generated_at": "2026-11-29T01:12:36+00:00",
+  "n_repos": 93,
+  "n_cloned": 93,
   "method_axes": {
     "formalism": {
       "order": [
@@ -103,15 +103,6 @@
   "method_gaps": {
     "landscape": [
       {
-        "name": "PBPK / whole-body pharmacology",
-        "severity": "thin",
-        "note": "BioGears (in a workspace) and CellML host physiology, but there is no first-class PBPK/PK-PD engine \u2014 a gap for the sepsis / INFLECT programs.",
-        "candidates": [
-          "OSP PK-Sim",
-          "PKPDsim"
-        ]
-      },
-      {
         "name": "Vertex / tissue mechanics as a wrapped engine",
         "severity": "partial",
         "note": "Tyssue is a real vertex-mechanics primitive but lives inside a workspace, and Mem3DG covers membranes, not epithelia. Promote tissue mechanics to a first-class engine.",
@@ -147,38 +138,6 @@
         "candidates": [
           "Split out Tyssue",
           "harden viva-cpm mechanics"
-        ]
-      },
-      {
-        "name": "Spatial stochastic signalling for origins-of-life",
-        "severity": "missing",
-        "note": "viva-genesis needs low-copy, compartmentalised reaction\u2013diffusion (protocell interiors, gradients). Particle RD is heavy here; the missing RDME tier is the right tool.",
-        "candidates": [
-          "RDME engine (see landscape)"
-        ]
-      },
-      {
-        "name": "Evolutionary & selection dynamics",
-        "severity": "missing",
-        "note": "Origins-of-life and multicellular-transition questions (selection of contact-seeking phenotypes, fixation of cooperation) need population-genetic / evolutionary-dynamics machinery that does not exist yet.",
-        "candidates": [
-          "pop-gen engine (see landscape)"
-        ]
-      },
-      {
-        "name": "Uncertainty-aware calibration everywhere",
-        "severity": "partial",
-        "note": "Studies increasingly grade against data and want credible intervals, not point fits. Forward UQ exists; the inverse (Bayesian) half is missing, capping rigor across all workspaces.",
-        "candidates": [
-          "MCMC/ABC engine (see landscape)"
-        ]
-      },
-      {
-        "name": "Whole-body PK/PD for sepsis / INFLECT",
-        "severity": "thin",
-        "note": "The sepsis and INFLECT programs need physiological PK-PD coupling; today that leans on BioGears in a workspace rather than a composable engine.",
-        "candidates": [
-          "PBPK engine (see landscape)"
         ]
       }
     ],
@@ -8773,7 +8732,21 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "methods": {
+        "formalism": [
+          "ode"
+        ],
+        "space": [
+          "compartmental"
+        ],
+        "stoch": [
+          "det"
+        ],
+        "scale": [
+          "physiological"
+        ]
+      }
     },
     {
       "name": "viva-pyabc",
@@ -9902,6 +9875,37 @@
         ],
         "home": "workspace"
       }
+    },
+    {
+      "name": "viva-snakes",
+      "repo": "viva-snakes",
+      "source": "https://github.com/vivarium-collective/viva-snakes",
+      "homepage": "https://github.com/vivarium-collective/viva-snakes",
+      "description": "Process-bigraph bridge to SNAKES \u2014 Petri-net simulation (qualitative / concurrent systems)",
+      "tags": [],
+      "package": "viva_snakes",
+      "cloned": true,
+      "processes": [
+        {
+          "name": "PetriNetProcess",
+          "kind": "process",
+          "description": "Place/transition Petri net via SNAKES (black-token semantics)."
+        }
+      ],
+      "steps": [],
+      "composites": [],
+      "studies": [],
+      "investigations": [],
+      "counts": {
+        "processes": 1,
+        "steps": 0,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "kind": "simulator",
+      "reuses": [],
+      "simulator_refs": []
     },
     {
       "name": "viva-steps",

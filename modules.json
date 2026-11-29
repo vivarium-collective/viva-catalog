@@ -762,6 +762,15 @@
     "tags": []
   },
   {
+    "name": "viva-snakes",
+    "source": "https://github.com/vivarium-collective/viva-snakes.git",
+    "ref": "main",
+    "package": "viva_snakes",
+    "homepage": "https://github.com/vivarium-collective/viva-snakes",
+    "description": "Process-bigraph bridge to SNAKES \u2014 Petri-net simulation (qualitative / concurrent systems)",
+    "tags": []
+  },
+  {
     "name": "viva-steps",
     "source": "https://github.com/vivarium-collective/viva-steps.git",
     "ref": "main",
