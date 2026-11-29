@@ -125,14 +125,15 @@ engines:
   viva-pyabc:          {formalism: [inverse, uq], space: [none], stoch: [stoch], scale: [network, cell]}
   viva-msprime:        {formalism: [popgen], space: [none], stoch: [stoch], scale: [population]}
   viva-arbor:          {formalism: [electrophysiology], space: [compartmental], stoch: [det], scale: [cell]}
+  viva-steps:          {formalism: [ssa], space: [none], stoch: [stoch], scale: [network, cell]}
 
 # Curated coverage gaps, three lenses. Severity: missing | thin | partial | opportunity.
 gaps:
   landscape:
     - name: "Mesoscopic spatial stochastic (RDME)"
-      severity: missing
-      note: "Particle-level reaction–diffusion is covered (Smoldyn, ReaDDy) but there is no lattice/mesoscopic reaction–diffusion master-equation engine — the efficient regime for spatial, low-copy stochastic signalling."
-      candidates: [STEPS, MesoRD, "Lattice Microbes", URDME]
+      severity: partial
+      note: "STEPS is now wrapped (viva-steps) for well-mixed SSA; its Tetexact lattice RDME solver (the efficient regime for spatial, low-copy stochastic signalling) is a follow-up on the same bridge. Particle-level RD is already covered (Smoldyn, ReaDDy)."
+      candidates: ["viva-steps Tetexact (follow-up)", MesoRD]
 
 
 
@@ -148,10 +149,7 @@ gaps:
       severity: partial
       note: "Tyssue is a real vertex-mechanics primitive but lives inside a workspace, and Mem3DG covers membranes, not epithelia. Promote tissue mechanics to a first-class engine."
       candidates: ["Tyssue (split out)", "Chaste vertex"]
-    - name: "Standalone SSA / tau-leaping"
-      severity: partial
-      note: "Gillespie-class stochastic kinetics is reachable inside Tellurium, COPASI and NFSim, but there is no dedicated well-mixed stochastic-simulation engine to compose directly."
-      candidates: [GillesPy2, StochKit, Cayenne]
+
     - name: "Executable qualitative / Petri-net networks"
       severity: partial
       note: "MaBoSS (Boolean) and the bigraphical reactive system cover part of the logical space; no Petri-net / SBGN-PD executable or multi-valued logical engine."
