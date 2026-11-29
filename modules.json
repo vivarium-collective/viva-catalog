@@ -663,6 +663,15 @@
     "tags": []
   },
   {
+    "name": "viva-pkpdsim",
+    "source": "https://github.com/vivarium-collective/viva-pkpdsim.git",
+    "ref": "main",
+    "package": "viva_pkpdsim",
+    "homepage": "https://github.com/vivarium-collective/viva-pkpdsim",
+    "description": "Process-bigraph bridge to pbpk-lite \u2014 whole-body PBPK / PK-PD simulation",
+    "tags": []
+  },
+  {
     "name": "viva-pyabc",
     "source": "https://github.com/vivarium-collective/viva-pyabc.git",
     "ref": "main",
