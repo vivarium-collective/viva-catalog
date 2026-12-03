@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:42:03+00:00",
+  "generated_at": "2026-12-03T05:53:32+00:00",
   "n_repos": 95,
   "n_cloned": 95,
   "method_axes": {
@@ -7780,6 +7780,10 @@
         {
           "name": "s1-survival-validation",
           "description": "Phase A: run Calzone's network alone, NF-kB intact and knocked out, (a) with the protective genes' induction speed swept far past MaBoSS's example, and (b) at the composite's own settings for each death clock, as the like-for-like comparator. Phase B: run the composite at six death clocks, NF-kB intact and knocked out, on Study 0's 200 seeds, and measure how many cells NF-kB itself saves.\n"
+        },
+        {
+          "name": "s3-distance",
+          "description": "Run Study 1's population (Study 0's builder: one Lipniacki model shared by the fate networks, absorbing death, coupling every 30 s, 24 h) driven by the TNF each ring of a 6 mm field records after a bolus of 1, 10 or 100 uM um^2 (decisions 39, 51 and 59), at 30, 60 and 120 min per unit, NF-kB intact and knocked out: 54 points of 1,890 cells each (7 batches of 270, seeds 1,891 to 3,780), every TNF node off at t = 0; score each point against its matched fading bath from the dose study.\n"
         }
       ],
       "investigations": [
@@ -7792,7 +7796,7 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 3,
+        "studies": 4,
         "investigations": 1
       },
       "kind": "workspace",
