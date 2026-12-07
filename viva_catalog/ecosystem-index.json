@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T14:52:39+00:00",
+  "generated_at": "2026-12-07T17:51:37+00:00",
   "n_repos": 95,
   "n_cloned": 95,
   "method_axes": {
@@ -4101,6 +4101,10 @@
           "description": "Morphomechanics"
         },
         {
+          "name": "s12-physiological-transport",
+          "description": "Emergence of physiological transport"
+        },
+        {
           "name": "s4-compartmental-energetic-coupling",
           "description": "S4 \u2014 Compartmental energetic coupling: does internalization pay for itself?"
         },
@@ -4111,6 +4115,10 @@
         {
           "name": "og-nutrient-bottlenecks",
           "description": "Nutrient Bottlenecks: Are Nitrogen and Phosphorus Available with Carbon?"
+        },
+        {
+          "name": "s14-diversification",
+          "description": "Ecological diversification after multicellularity"
         },
         {
           "name": "og-reproduction",
@@ -4127,6 +4135,10 @@
         {
           "name": "mw-s3-emergent-capability-vs-additive-benefit",
           "description": "Does the partnership create a capability neither free-living partner sustains alone, or only an additive benefit?"
+        },
+        {
+          "name": "s10-cooperation",
+          "description": "Metabolic cooperation and cellular conflict"
         },
         {
           "name": "s06-individuality",
@@ -4165,8 +4177,16 @@
           "description": "Vent Specificity: Are the Gates Vent-Specific or Generic?"
         },
         {
+          "name": "s13-individuality-conflict",
+          "description": "Evolutionary individuality under conflict"
+        },
+        {
           "name": "og-evolvable-lineages",
           "description": "Evolvable Lineages: Can a Granted Individual Evolve?"
+        },
+        {
+          "name": "s11-developmental-regulation",
+          "description": "Emergence of developmental regulation"
         },
         {
           "name": "og-heredity",
@@ -4183,6 +4203,10 @@
         {
           "name": "s2-ecology-to-proximity",
           "description": "S2 \u2014 Ecology to proximity: when does cross-feeding select for persistent contact?"
+        },
+        {
+          "name": "s09-metabolic-scales",
+          "description": "Metabolic transitions across scales"
         },
         {
           "name": "study-spatial-exchange-proximity",
@@ -4217,6 +4241,10 @@
           "description": "Does obligate bidirectional syntrophy add a constraint beyond proximity?"
         },
         {
+          "name": "s07-life-cycle",
+          "description": "Emergence of a multicellular life cycle"
+        },
+        {
           "name": "s1-metabolic-partnership",
           "description": "S1 \u2014 Metabolic partnership: can an archaeal-bacterial pair gain fitness from exchange?"
         },
@@ -4227,6 +4255,10 @@
         {
           "name": "og-independence",
           "description": "Independence from the Vent: Can a Lineage Escape Its Cradle?"
+        },
+        {
+          "name": "s08-architecture",
+          "description": "Evolution of multicellular architecture"
         }
       ],
       "investigations": [
@@ -4247,7 +4279,7 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 41,
+        "studies": 49,
         "investigations": 3
       },
       "kind": "workspace",
@@ -4258,6 +4290,10 @@
         {
           "repo": "viva-genesis-sim",
           "ref": "0.1.5"
+        },
+        {
+          "repo": "viva-genesis-sim",
+          "ref": "0.1.7"
         }
       ]
     },
@@ -4297,6 +4333,11 @@
           "description": "Two reciprocal screened fields (A host->symbiont, B symbiont->host), Liebig-coupled."
         },
         {
+          "name": "MulticellularLifeCycleProcess",
+          "kind": "process",
+          "description": "Emergent multicellular life cycle over a persistent-ID group lineage."
+        },
+        {
           "name": "ConservationLedgerProcess",
           "kind": "process",
           "description": "Integrate published source rates and audit them against the accumulated pools."
@@ -4332,6 +4373,11 @@
           "description": "Element ledger ACROSS agents and fields (Phase 8)."
         },
         {
+          "name": "PublicGoodCooperationProcess",
+          "kind": "process",
+          "description": "Producer vs cheater replicator under a locally-retained invertase public good (no size selection)."
+        },
+        {
           "name": "MultisolutePoreSurrogateProcess",
           "kind": "process",
           "description": "Reduced multisolute pore-network surrogate (uv ``.venv``, no dolfinx)."
@@ -4355,6 +4401,11 @@
           "name": "GroupSelectionProcess",
           "kind": "process",
           "description": ""
+        },
+        {
+          "name": "ArchitectureEvolutionProcess",
+          "kind": "process",
+          "description": "Trait evolution of body architecture under selection for toughness, with the"
         },
         {
           "name": "VerticalTransmissionProcess",
@@ -4387,9 +4438,34 @@
           "description": "A second boundary class on the ``boundary`` face: a thioester/aminothiol"
         },
         {
+          "name": "Yeast9MetabolicScalesProcess",
+          "kind": "process",
+          "description": "Accessible body size under respiration (real Yeast9 FBA growth law) vs O2-independent"
+        },
+        {
+          "name": "FateRegulationProcess",
+          "kind": "process",
+          "description": "Evolving a soma-fate reaction-norm across environments, vs no-fate / random / imposed controls."
+        },
+        {
           "name": "MembraneEnclosureProcess",
           "kind": "process",
           "description": "Coarse-grained protrusion-to-enclosure mechanics (area + bending-energy budget)."
+        },
+        {
+          "name": "MultilevelSelectionProcess",
+          "kind": "process",
+          "description": "Group-structured selection on a costly cooperative trait, with an explicit Price decomposition."
+        },
+        {
+          "name": "TransportMechanismsProcess",
+          "kind": "process",
+          "description": "Nutrient penetration + viable biomass of a growing body under diffusion / facilitation /"
+        },
+        {
+          "name": "ClusterDiversificationProcess",
+          "kind": "process",
+          "description": "Two cluster strategies under frequency-dependent competition: coexistence vs exclusion."
         },
         {
           "name": "MembraneWrappingProcess",
@@ -5254,6 +5330,10 @@
           "description": "Multicellularity first-cycle model: mean-field unicell/group population under adhesion, size-dependent predation/settling ecology, and oxygen-limited growth."
         },
         {
+          "name": "multicellularity_individuality",
+          "description": ""
+        },
+        {
           "name": "cross_feeding_metacommunity",
           "description": "A reusable cross-feeding metacommunity module (Module L). N connected compartments, each a coarse-grained capability vector over a protometabolic function set, evolving under cross-feeding (byproduct of one feeds the next capability in a neighbour), horizontal transfer, and parasite/cooperator roles. Connected heterogeneous populations develop capability redundancy (robustness) and a collective repertoire single compartments do not; the emergent set's overlap with the anaerobic H2/CO2/FeS LUCA reconstruction is reported as a far-end boundary, not a target. Coarse-grained, deterministic reproduction (not wrapped ALife)."
         },
@@ -5306,6 +5386,10 @@
           "description": "Multicellularity S06 (individuality). Each update is one group generation: founder groups grow on the CPM engine, are scored by cohesion (toughness), and offspring groups are seeded from the selected groups with mutation. Arms: clonality (clonal|mixed) x selection (on|off). Emits mean_adhesion, among/within-group Price terms, delta_adhesion, mean_toughness and heritability per generation."
         },
         {
+          "name": "multicellularity_architecture",
+          "description": ""
+        },
+        {
           "name": "metabolite_exchange_community",
           "description": "og-07's metacommunity rebuilt on real chemistry (Phase 8): N protocells in the agents map, each running the Phase-3 rule-generated reaction universe (libRoadRunner, eQuilibrator dG') masked to its lineage's catalyst repertoire (fixer: CO2 reduction + carboxylations; reducer: hydrogenations; condenser: aldol / formose; generalist: all), pointed at fixed cells of a pore whose background the Phase-4 localization class shapes species by species. A SpatialCouplingStep fires the exchange rules of a bigraphical reactive system every tick (uptake / secretion through size- and charge-dependent permeabilities, pore diffusion, feed / washout) and counts the firings; an EcologyReducerStep recomputes og-07's gate readouts from the agents (present vs produced functions); an EcologyElementLedgerProcess audits C / N / P over agents + field. coupling=private is the isolated counterfactual; model_proto_ecology=null_network the rewired control."
         },
@@ -5350,8 +5434,20 @@
           "description": "og-00 vent reactor transport behind the swappable spatial_transport face. The live, default solver is a genuine 2-D FiPy finite-volume advection-diffusion FVM (model_spatial_transport='fipy', backs every canonical run); the face swaps in the MERGED dolfinx FEM advection-diffusion solver (model_spatial_transport='fenics') \u2014 a real high-fidelity cross-check run on demand under viva-fenics's pixi env (dolfinx conda-only, so 'fenics' raises 'run under pixi' in the uv venv). The FiPy\u2194FEniCS head-to-head on this vent agrees to within 0.30% outlet T (identical pH, flux conserved ~1e-15), so the habitability result is solver-robust. Prescribed serpentinization drivers (H2/alkalinity/heat) isolate the transport solver; assert_face enforced at build. Same world, FiPy grades and FEniCS cross-checks (plan 4.5)."
         },
         {
+          "name": "multicellularity_life_cycle",
+          "description": ""
+        },
+        {
+          "name": "multicellularity_development",
+          "description": ""
+        },
+        {
           "name": "thermophoretic_concentration",
           "description": "A reusable thermophoretic-concentration module for the Baaske thermal trap. Module F = genuine FiPy finite-volume accumulation column (needs fipy): thermophoresis (Soret) + buoyant convection concentrate a dilute feed, enrichment exponential in pore length (>10^8 favorable, ~1 in controls). flow_velocity=0 / porosity=1 give the no-trap controls."
+        },
+        {
+          "name": "multicellularity_transport",
+          "description": ""
         },
         {
           "name": "competing_heredity",
@@ -5418,12 +5514,24 @@
           "description": "Eukaryogenesis S3 (protrusions to enclosure), SPATIAL campaign composite B. A host and a symbiont on the real Rust CPM engine with actual boundaries; sweeping host-symbiont adhesion j_hs across j_sM - j_hM moves the system through the wrapping transition (stable enclosure -> transient -> partial cup -> free symbiont). Emits enc/enclosure_fraction (1 = fully enclosed) and enc/enclosed. Enclosure is emergent, not an imposed threshold."
         },
         {
+          "name": "multicellularity_metabolism",
+          "description": ""
+        },
+        {
           "name": "protrusion_enclosure_membrane",
           "description": "Active-protrusion membrane-wrapping mechanics (eukaryogenesis S3, continuum energetics). Tests whether an actin-driven host protrusion supplies enough work to carry a lipid membrane over the Helfrich bending barrier to a stable fully wrapped state around a bacterial partner, given adhesion, membrane tension, and a finite protrusion-area reservoir. Emits enclosure PROBABILITY over a partner-radius ensemble and the share of enclosures that require the active force \u2014 the mechanism the question is about, not passive differential adhesion. Validated against the classic wrapping threshold (reduced adhesion = 2). The next fidelity rung is a triangulated-mesh run (pbg-mem3dg)."
         },
         {
+          "name": "multicellularity_cooperation",
+          "description": ""
+        },
+        {
           "name": "reduced_nitrogen_reactor",
           "description": "A reusable FeS-mediated reduced-nitrogen module. The real ReducedNitrogenProductionProcess reduces NO3-/NO2- to NH4+ on an Fe/Ni/S catalyst (H2-dependent, temperature-windowed), adds a minor abiotic N2-fixation source, and draws ammonium into amino-acid precursors by reductive amination at a rate set by the carbon-fixation demand. Tracks the C:N supply ratio (carbon demand / reduced-N production) to test whether reduced nitrogen keeps pace with reduced carbon. fes_activity=0 / h2=0 are the no-mineral / no-reductant controls."
+        },
+        {
+          "name": "multicellularity_diversification",
+          "description": ""
         },
         {
           "name": "integrated_autonomy_world",
@@ -5493,9 +5601,9 @@
       "studies": [],
       "investigations": [],
       "counts": {
-        "processes": 73,
+        "processes": 81,
         "steps": 121,
-        "composites": 61,
+        "composites": 69,
         "studies": 0,
         "investigations": 0
       },
