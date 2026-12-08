@@ -73,9 +73,6 @@ non_engines:
   - viva-core
   - viva-basic-processes
   - viva-simularium
-  - viva-genesis-sim
-  - viva-island-biogeography-sim
-  - viva-lumenoid-sim
   - viva-multicell-blueprint-sim
   - mosaic-compose-sim
 
