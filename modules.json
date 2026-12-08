@@ -363,15 +363,6 @@
     "tags": []
   },
   {
-    "name": "viva-genesis-sim",
-    "source": "https://github.com/vivarium-collective/viva-genesis-sim.git",
-    "ref": "main",
-    "package": "viva_genesis",
-    "homepage": "https://github.com/vivarium-collective/viva-genesis-sim",
-    "description": "Simulator for the viva-genesis research program \u2014 process-bigraph composites, processes, and genuine-engine bridges (origin of life, eukaryogenesis, multicellularity). Extracted from viva-genesis; installs as the viva_genesis package.",
-    "tags": []
-  },
-  {
     "name": "viva-grammar",
     "source": "https://github.com/vivarium-collective/viva-grammar.git",
     "ref": "main",
@@ -426,15 +417,6 @@
     "tags": []
   },
   {
-    "name": "viva-island-biogeography-sim",
-    "source": "https://github.com/vivarium-collective/viva-island-biogeography-sim.git",
-    "ref": "main",
-    "package": "viva_island_biogeography",
-    "homepage": "https://github.com/vivarium-collective/viva-island-biogeography-sim",
-    "description": "Simulator for the viva-island-biogeography research program \u2014 processes, composites, and evaluators extracted from viva-island-biogeography; installs as the viva_island_biogeography package.",
-    "tags": []
-  },
-  {
     "name": "viva-julia-diffeqs",
     "source": "https://github.com/vivarium-collective/viva-julia-diffeqs.git",
     "ref": "main",
@@ -477,15 +459,6 @@
     "package": "viva_lumenoid",
     "homepage": "https://github.com/vivarium-collective/viva-lumenoid",
     "description": "collagen IV basement-membrane network (AICS Lumenoids v1)",
-    "tags": []
-  },
-  {
-    "name": "viva-lumenoid-sim",
-    "source": "https://github.com/vivarium-collective/viva-lumenoid-sim.git",
-    "ref": "main",
-    "package": "viva_lumenoid",
-    "homepage": "https://github.com/vivarium-collective/viva-lumenoid-sim",
-    "description": "Simulator for viva-lumenoid \u2014 collagen IV basement-membrane mechanics + Tyssue vertex coupling; extracted from viva-lumenoid, installs as the viva_lumenoid package.",
     "tags": []
   },
   {
