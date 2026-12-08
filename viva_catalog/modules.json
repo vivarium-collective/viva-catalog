@@ -50,7 +50,7 @@
     "ref": "main",
     "package": "mosaic_compose",
     "homepage": "https://github.com/vivarium-collective/mosaic-compose",
-    "description": "MOSAIC — composition layer coupling metabolic, microbiome-community, PKPD, and agent-based models through hormone homeostasis (BV + MASLD)",
+    "description": "MOSAIC \u2014 composition layer coupling metabolic, microbiome-community, PKPD, and agent-based models through hormone homeostasis (BV + MASLD)",
     "tags": []
   },
   {
@@ -59,7 +59,7 @@
     "ref": "main",
     "package": "mosaic_compose",
     "homepage": "https://github.com/vivarium-collective/mosaic-compose-sim",
-    "description": "Simulator (composition layer) for MOSAIC — couples dFBA/gLV/PKPD/ABM models; extracted from mosaic-compose, installs as the mosaic_compose package.",
+    "description": "Simulator (composition layer) for MOSAIC \u2014 couples dFBA/gLV/PKPD/ABM models; extracted from mosaic-compose, installs as the mosaic_compose package.",
     "tags": []
   },
   {
@@ -77,7 +77,7 @@
     "ref": "main",
     "package": "spatio_flux_studies",
     "homepage": "https://github.com/vivarium-collective/spatio-flux-studies",
-    "description": "Studies and investigations for spatio-flux — the scientific workspace pinning the spatio-flux simulator package (inverted sim/studies split, mirrors viva-munk-studies).",
+    "description": "Studies and investigations for spatio-flux \u2014 the scientific workspace pinning the spatio-flux simulator package (inverted sim/studies split, mirrors viva-munk-studies).",
     "tags": []
   },
   {
@@ -95,7 +95,7 @@
     "ref": "main",
     "package": "viva_arbor",
     "homepage": "https://github.com/vivarium-collective/viva-arbor",
-    "description": "Process-bigraph bridge to Arbor — cable-neuron electrophysiology simulation",
+    "description": "Process-bigraph bridge to Arbor \u2014 cable-neuron electrophysiology simulation",
     "tags": []
   },
   {
@@ -158,7 +158,7 @@
     "ref": "main",
     "package": "viva_biomodels",
     "homepage": "https://github.com/vivarium-collective/viva-biomodels",
-    "description": "BIOMODELS regression — drives investigations against the BioModels corpus",
+    "description": "BIOMODELS regression \u2014 drives investigations against the BioModels corpus",
     "tags": []
   },
   {
@@ -275,7 +275,7 @@
     "ref": "main",
     "package": "viva_cpm",
     "homepage": "https://github.com/vivarium-collective/viva-cpm",
-    "description": "Vivarium-native Cellular Potts Model framework — with a fast Rust core",
+    "description": "Vivarium-native Cellular Potts Model framework \u2014 with a fast Rust core",
     "tags": []
   },
   {
@@ -359,7 +359,16 @@
     "ref": "main",
     "package": "viva_genesis",
     "homepage": "https://github.com/vivarium-collective/viva-genesis",
-    "description": "Origins-of-life / eukaryogenesis / multicellularity — hybrid repo: the viva_genesis composition package (composites/processes over the separate real-engine repos: PHREEQC, FiPy, FEniCS, Tellurium, eQuilibrator, OpenMM, CPM) and its investigation workspace of studies. Composition core as default install; framework behind [workspace].",
+    "description": "Origins-of-life simulation campaigns in Vivarium",
+    "tags": []
+  },
+  {
+    "name": "viva-genesis-sim",
+    "source": "https://github.com/vivarium-collective/viva-genesis-sim.git",
+    "ref": "main",
+    "package": "viva_genesis",
+    "homepage": "https://github.com/vivarium-collective/viva-genesis-sim",
+    "description": "Simulator for the viva-genesis research program \u2014 process-bigraph composites, processes, and genuine-engine bridges (origin of life, eukaryogenesis, multicellularity). Extracted from viva-genesis; installs as the viva_genesis package.",
     "tags": []
   },
   {
@@ -413,7 +422,16 @@
     "ref": "main",
     "package": "viva_island_biogeography",
     "homepage": "https://github.com/vivarium-collective/viva-island-biogeography",
-    "description": "Island-biogeography metacommunity simulator (Lotka-Volterra islands + distance-stochastic migration, neutral theory, GDM, rescue effect) — hybrid repo: the viva_island_biogeography simulator and its investigation workspace. Simulator-only default install; framework behind [workspace].",
+    "description": "Process-bigraph port of the island-biogeography Lotka-Volterra metacommunity model",
+    "tags": []
+  },
+  {
+    "name": "viva-island-biogeography-sim",
+    "source": "https://github.com/vivarium-collective/viva-island-biogeography-sim.git",
+    "ref": "main",
+    "package": "viva_island_biogeography",
+    "homepage": "https://github.com/vivarium-collective/viva-island-biogeography-sim",
+    "description": "Simulator for the viva-island-biogeography research program \u2014 processes, composites, and evaluators extracted from viva-island-biogeography; installs as the viva_island_biogeography package.",
     "tags": []
   },
   {
@@ -422,7 +440,7 @@
     "ref": "main",
     "package": "viva_julia_diffeqs",
     "homepage": "https://github.com/vivarium-collective/viva-julia-diffeqs",
-    "description": "Process-bigraph wrapper for Julia's DifferentialEquations.jl SBML simulation — the Julia counterpart to viva-tellurium and viva-copasi",
+    "description": "Process-bigraph wrapper for Julia's DifferentialEquations.jl SBML simulation \u2014 the Julia counterpart to viva-tellurium and viva-copasi",
     "tags": []
   },
   {
@@ -449,7 +467,7 @@
     "ref": "main",
     "package": "viva_lbmpy",
     "homepage": "https://github.com/vivarium-collective/viva-lbmpy",
-    "description": "Process-bigraph bridge to lbmpy — lattice-Boltzmann fluid dynamics (CFD)",
+    "description": "Process-bigraph bridge to lbmpy \u2014 lattice-Boltzmann fluid dynamics (CFD)",
     "tags": []
   },
   {
@@ -458,7 +476,16 @@
     "ref": "main",
     "package": "viva_lumenoid",
     "homepage": "https://github.com/vivarium-collective/viva-lumenoid",
-    "description": "Collagen IV basement-membrane network (AICS Lumenoids v1) — hybrid repo: the viva_lumenoid simulator (coarse-grained mechanics + Tyssue vertex coupling) and its investigation workspace. Simulator-only default install; framework behind the [workspace] extra.",
+    "description": "collagen IV basement-membrane network (AICS Lumenoids v1)",
+    "tags": []
+  },
+  {
+    "name": "viva-lumenoid-sim",
+    "source": "https://github.com/vivarium-collective/viva-lumenoid-sim.git",
+    "ref": "main",
+    "package": "viva_lumenoid",
+    "homepage": "https://github.com/vivarium-collective/viva-lumenoid-sim",
+    "description": "Simulator for viva-lumenoid \u2014 collagen IV basement-membrane mechanics + Tyssue vertex coupling; extracted from viva-lumenoid, installs as the viva_lumenoid package.",
     "tags": []
   },
   {
@@ -479,7 +506,7 @@
     "ref": "main",
     "package": "pbg_martini",
     "homepage": "https://github.com/vivarium-collective/viva-martini",
-    "description": "Process-bigraph wrapper for the Martini coarse-grained force field — membrane systems, micelles, protein-lipid complexes, and vesicles",
+    "description": "Process-bigraph wrapper for the Martini coarse-grained force field \u2014 membrane systems, micelles, protein-lipid complexes, and vesicles",
     "tags": []
   },
   {
@@ -524,7 +551,7 @@
     "ref": "main",
     "package": "viva_msprime",
     "homepage": "https://github.com/vivarium-collective/viva-msprime",
-    "description": "Process-bigraph bridge to msprime — coalescent population-genetic simulation",
+    "description": "Process-bigraph bridge to msprime \u2014 coalescent population-genetic simulation",
     "tags": []
   },
   {
@@ -542,7 +569,7 @@
     "ref": "main",
     "package": "viva_multicell_blueprint",
     "homepage": "https://github.com/vivarium-collective/viva-multicell-blueprint-sim",
-    "description": "Simulator for the viva-multicell-blueprint research program — backend-neutral multicellular blueprint engine (CPM / vertex / center-based / particle / subcellular ODE + Boolean). Extracted from viva-multicell-blueprint; installs as the viva_multicell_blueprint package.",
+    "description": "Simulator for the viva-multicell-blueprint research program \u2014 backend-neutral multicellular blueprint engine (CPM / vertex / center-based / particle / subcellular ODE + Boolean). Extracted from viva-multicell-blueprint; installs as the viva_multicell_blueprint package.",
     "tags": []
   },
   {
@@ -587,7 +614,7 @@
     "ref": "main",
     "package": "viva_opencor",
     "homepage": "https://github.com/vivarium-collective/viva-opencor",
-    "description": "Process-bigraph wrappers for OpenCOR / CellML (Physiome models) via libOpenCOR — the CellML counterpart to viva-copasi / viva-tellurium",
+    "description": "Process-bigraph wrappers for OpenCOR / CellML (Physiome models) via libOpenCOR \u2014 the CellML counterpart to viva-copasi / viva-tellurium",
     "tags": []
   },
   {
@@ -605,7 +632,7 @@
     "ref": "main",
     "package": "pbg_oxidizeme",
     "homepage": "https://github.com/vivarium-collective/viva-oxidizeme",
-    "description": "Process-bigraph wrapper for OxidizeME — a genome-scale ME-model of E. coli with ROS damage/repair (Yang et al. 2019 PNAS / Palsson lab)",
+    "description": "Process-bigraph wrapper for OxidizeME \u2014 a genome-scale ME-model of E. coli with ROS damage/repair (Yang et al. 2019 PNAS / Palsson lab)",
     "tags": []
   },
   {
@@ -659,7 +686,7 @@
     "ref": "main",
     "package": "viva_pkpdsim",
     "homepage": "https://github.com/vivarium-collective/viva-pkpdsim",
-    "description": "Process-bigraph bridge to pbpk-lite — whole-body PBPK / PK-PD simulation",
+    "description": "Process-bigraph bridge to pbpk-lite \u2014 whole-body PBPK / PK-PD simulation",
     "tags": []
   },
   {
@@ -668,7 +695,7 @@
     "ref": "main",
     "package": "viva_pyabc",
     "homepage": "https://github.com/vivarium-collective/viva-pyabc",
-    "description": "Process-bigraph bridge to pyABC — approximate Bayesian computation (ABC-SMC) for likelihood-free calibration",
+    "description": "Process-bigraph bridge to pyABC \u2014 approximate Bayesian computation (ABC-SMC) for likelihood-free calibration",
     "tags": []
   },
   {
@@ -704,7 +731,7 @@
     "ref": "main",
     "package": "viva_sbml_decomposition",
     "homepage": "https://github.com/vivarium-collective/viva-sbml-decomposition",
-    "description": "Methods investigation: SBML in Tellurium vs process-bigraph decomposition — speed x accuracy x composability tradeoffs",
+    "description": "Methods investigation: SBML in Tellurium vs process-bigraph decomposition \u2014 speed x accuracy x composability tradeoffs",
     "tags": []
   },
   {
@@ -713,7 +740,7 @@
     "ref": "main",
     "package": "viva_showcase",
     "homepage": "https://github.com/vivarium-collective/viva-showcase",
-    "description": "Showcase of the viva ecosystem's simulators — one investigation per simulator demonstrating basic functionality.",
+    "description": "Showcase of the viva ecosystem's simulators \u2014 one investigation per simulator demonstrating basic functionality.",
     "tags": []
   },
   {
@@ -722,7 +749,7 @@
     "ref": "main",
     "package": "viva_simbio",
     "homepage": "https://github.com/vivarium-collective/viva-simbio",
-    "description": "Process-bigraph wrapper for simbio (Chemical Reaction Network simulation) — load models from Antimony, simulate with simbio",
+    "description": "Process-bigraph wrapper for simbio (Chemical Reaction Network simulation) \u2014 load models from Antimony, simulate with simbio",
     "tags": []
   },
   {
@@ -740,7 +767,7 @@
     "ref": "main",
     "package": "viva_slim",
     "homepage": "https://github.com/vivarium-collective/viva-slim",
-    "description": "Process-bigraph bridge to SLiM — forward-time population-genetic simulation (selection)",
+    "description": "Process-bigraph bridge to SLiM \u2014 forward-time population-genetic simulation (selection)",
     "tags": []
   },
   {
@@ -758,7 +785,7 @@
     "ref": "main",
     "package": "viva_snakes",
     "homepage": "https://github.com/vivarium-collective/viva-snakes",
-    "description": "Process-bigraph bridge to SNAKES — Petri-net simulation (qualitative / concurrent systems)",
+    "description": "Process-bigraph bridge to SNAKES \u2014 Petri-net simulation (qualitative / concurrent systems)",
     "tags": []
   },
   {
@@ -767,7 +794,7 @@
     "ref": "main",
     "package": "viva_steps",
     "homepage": "https://github.com/vivarium-collective/viva-steps",
-    "description": "Process-bigraph bridge to STEPS — stochastic reaction simulation (SSA; RDME-capable)",
+    "description": "Process-bigraph bridge to STEPS \u2014 stochastic reaction simulation (SSA; RDME-capable)",
     "tags": []
   },
   {
@@ -785,7 +812,7 @@
     "ref": "main",
     "package": "viva_torch",
     "homepage": "https://github.com/vivarium-collective/viva-torch",
-    "description": "Neural-network surrogate Processes for process-bigraph — learn a drop-in approximation of any Process/Composite",
+    "description": "Neural-network surrogate Processes for process-bigraph \u2014 learn a drop-in approximation of any Process/Composite",
     "tags": []
   },
   {
@@ -812,7 +839,7 @@
     "ref": "main",
     "package": "pbg_vcell_fvsolver",
     "homepage": "https://github.com/vivarium-collective/viva-vcell-fvsolver",
-    "description": "process-bigraph wrapper around pyvcell / pyvcell-fvsolver — VCell's finite-volume 3D reaction-diffusion PDE solver as a PBG Process",
+    "description": "process-bigraph wrapper around pyvcell / pyvcell-fvsolver \u2014 VCell's finite-volume 3D reaction-diffusion PDE solver as a PBG Process",
     "tags": []
   },
   {
