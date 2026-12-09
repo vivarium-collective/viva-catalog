@@ -1,8 +1,9 @@
 name: Build ecosystem index
 
 # Rebuilds ecosystem-index.json by harvesting every repo's published workbench
-# dashboard, commits it back to main, and publishes modules.json + the index to
-# gh-pages so any published workbench can fetch them same-origin.
+# dashboard, commits it back to main, and publishes modules.json + plugins.json +
+# the index to gh-pages so any published workbench or docs site can fetch them
+# same-origin.
 on:
   workflow_dispatch:
   schedule:
@@ -11,6 +12,7 @@ on:
     branches: [main]
     paths:
       - "viva_catalog/modules.json"
+      - "viva_catalog/plugins.json"
       - "scripts/build_ecosystem_index.py"
 
 permissions:
@@ -51,10 +53,11 @@ jobs:
             echo "registry + index unchanged"
           fi
 
-      - name: Assemble the public ledger (modules + index)
+      - name: Assemble the public ledger (modules + plugins + index)
         run: |
           mkdir -p public
           cp viva_catalog/modules.json public/modules.json
+          cp viva_catalog/plugins.json public/plugins.json
           cp viva_catalog/ecosystem-index.json public/ecosystem-index.json
 
       - name: Publish ledger to gh-pages
