@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:26:26+00:00",
+  "generated_at": "2026-12-09T19:39:27+00:00",
   "n_repos": 92,
   "n_cloned": 92,
   "method_axes": {
@@ -173,9 +173,6 @@
     "viva-core",
     "viva-basic-processes",
     "viva-simularium",
-    "viva-genesis-sim",
-    "viva-island-biogeography-sim",
-    "viva-lumenoid-sim",
     "viva-multicell-blueprint-sim",
     "mosaic-compose-sim"
   ],
@@ -1234,6 +1231,7 @@
       "kind": "workspace",
       "reuses": [
         "viva-cobra",
+        "viva-emitters",
         "viva-munk"
       ],
       "simulator_refs": []
