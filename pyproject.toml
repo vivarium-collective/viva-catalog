@@ -19,7 +19,8 @@ Homepage = "https://github.com/vivarium-collective/viva-catalog"
 packages = ["viva_catalog", "viva_marketplace"]
 
 # Ship the ledger data files inside the wheel so consumers can read them via
-# viva_catalog.load_modules() / load_ecosystem_index().
+# viva_catalog.load_modules() / load_plugins() / load_ecosystem_index().
 [tool.hatch.build.targets.wheel.force-include]
 "viva_catalog/modules.json" = "viva_catalog/modules.json"
+"viva_catalog/plugins.json" = "viva_catalog/plugins.json"
 "viva_catalog/ecosystem-index.json" = "viva_catalog/ecosystem-index.json"
