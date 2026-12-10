@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:42:00+00:00",
+  "generated_at": "2026-12-10T04:10:52+00:00",
   "n_repos": 92,
   "n_cloned": 92,
   "method_axes": {
@@ -231,6 +231,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -297,6 +300,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-cobra"
       ],
@@ -378,6 +384,9 @@
         "investigations": 4
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "spatio-flux"
       ],
@@ -422,6 +431,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -567,6 +579,9 @@
         "investigations": 2
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-amici",
         "viva-biogears",
@@ -641,6 +656,9 @@
         "investigations": 2
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "mosaic-compose-sim",
         "viva-cobra",
@@ -769,6 +787,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-cobra",
         "viva-munk",
@@ -934,7 +955,7 @@
         {
           "name": "DiffusionAdvection",
           "kind": "process",
-          "description": "Explicit finite-difference diffusion\u2013advection in 2D (ny, nx grid)."
+          "description": "Finite-volume diffusion\u2013advection in 2D (ny, nx grid), delegated to viva-fipy."
         },
         {
           "name": "PymunkParticleMovement",
@@ -1229,9 +1250,13 @@
         "investigations": 2
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-cobra",
         "viva-emitters",
+        "viva-fipy",
         "viva-munk"
       ],
       "simulator_refs": []
@@ -1388,6 +1413,9 @@
         "investigations": 2
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "spatio-flux"
       ],
@@ -1455,6 +1483,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "engine-core"
       ],
@@ -1502,6 +1533,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -1573,6 +1607,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -1640,6 +1677,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -1795,6 +1835,9 @@
         "investigations": 5
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -1887,6 +1930,9 @@
         "investigations": 3
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-emitters"
       ],
@@ -2017,6 +2063,11 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "tested",
+      "hosted_built": true,
+      "registry_envs": [
+        "viva-biogears"
+      ],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -2103,6 +2154,9 @@
         "investigations": 3
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-biogears"
       ],
@@ -2237,6 +2291,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "engine-core",
         "viva-amici",
@@ -2319,6 +2376,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -2382,6 +2442,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-bioreactordesign"
       ],
@@ -2440,6 +2503,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -2535,6 +2601,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -2600,6 +2669,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-chaste"
       ],
@@ -2649,6 +2721,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -2719,6 +2794,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -2793,6 +2871,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -2851,6 +2932,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -2913,6 +2997,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-compucell3d"
       ],
@@ -2990,6 +3077,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "engine-core"
       ],
@@ -3129,6 +3219,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -3180,6 +3273,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-tellurium"
       ],
@@ -3450,6 +3546,9 @@
         "investigations": 5
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-cpm"
       ],
@@ -3629,6 +3728,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-copasi"
       ],
@@ -3682,6 +3784,9 @@
         "investigations": 0
       },
       "kind": "other",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -3718,6 +3823,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -3786,6 +3894,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-biomodels",
         "viva-tellurium"
@@ -3824,13 +3935,16 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-expressions"
       ],
       "simulator_refs": [
         {
           "repo": "viva-expressions",
-          "ref": "0.1.0"
+          "ref": "0.4.0"
         }
       ]
     },
@@ -4009,6 +4123,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -4055,6 +4172,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -5594,6 +5714,9 @@
         "investigations": 3
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-basic-processes",
         "viva-cpm",
@@ -5649,6 +5772,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -5972,6 +6098,9 @@
         "investigations": 4
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-biomodels",
         "viva-copasi",
@@ -6034,6 +6163,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -6096,6 +6228,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -6166,6 +6301,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -6308,6 +6446,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -6345,6 +6486,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -6409,6 +6553,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -6493,6 +6640,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -6539,6 +6689,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -6740,6 +6893,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-lammps",
         "viva-simularium",
@@ -6783,6 +6939,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -6863,6 +7022,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -6928,6 +7090,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -7007,6 +7172,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -7179,6 +7347,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-mem3dg",
         "viva-readdy"
@@ -7432,6 +7603,9 @@
         "investigations": 2
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-parsimony"
       ],
@@ -7465,6 +7639,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -7590,6 +7767,9 @@
         "investigations": 2
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-cpm",
         "viva-multicell-blueprint-sim",
@@ -7774,6 +7954,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-cpm",
         "viva-grammar",
@@ -7828,6 +8011,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-basic-processes",
         "viva-maboss",
@@ -7972,6 +8158,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-emitters"
       ],
@@ -8056,6 +8245,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-munk"
       ],
@@ -8114,6 +8306,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -8184,6 +8379,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -8237,6 +8435,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -8288,6 +8489,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -8343,6 +8547,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -8573,6 +8780,11 @@
         "investigations": 3
       },
       "kind": "workspace",
+      "registry_level": "tested",
+      "hosted_built": true,
+      "registry_envs": [
+        "viva-pde-particle"
+      ],
       "reuses": [
         "viva-fenics",
         "viva-smoldyn"
@@ -8624,6 +8836,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -8736,6 +8951,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -8767,6 +8985,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "engine-core"
       ],
@@ -8816,6 +9037,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -8861,6 +9085,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -8924,6 +9151,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "engine-core"
       ],
@@ -8992,6 +9222,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -9053,6 +9286,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -9387,6 +9623,9 @@
         "investigations": 2
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-tellurium"
       ],
@@ -9616,6 +9855,9 @@
         "investigations": 17
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-amici",
         "viva-artistoo",
@@ -9768,6 +10010,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -9813,6 +10058,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": []
     },
@@ -9844,6 +10092,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -9939,6 +10190,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-emitters"
       ],
@@ -9988,6 +10242,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -10038,6 +10295,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -10124,6 +10384,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "engine-core"
       ],
@@ -10172,6 +10435,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -10223,6 +10489,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-cpm"
       ],
@@ -10361,6 +10630,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-munk"
       ],
@@ -10439,6 +10711,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [],
       "simulator_refs": [],
       "methods": {
@@ -10601,6 +10876,9 @@
         "investigations": 0
       },
       "kind": "simulator",
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-biomodels",
         "viva-copasi",
@@ -10656,6 +10934,9 @@
         "investigations": 1
       },
       "kind": "workspace",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
       "reuses": [
         "viva-biomodels",
         "viva-copasi",
