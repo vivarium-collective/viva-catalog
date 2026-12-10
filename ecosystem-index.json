@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T04:10:52+00:00",
+  "generated_at": "2026-12-10T21:37:02+00:00",
   "n_repos": 92,
   "n_cloned": 92,
   "method_axes": {
@@ -7805,6 +7805,11 @@
           "description": "Process contract both CPMBackend and VertexBackend satisfy."
         },
         {
+          "name": "ParticleConfinementProcess",
+          "kind": "process",
+          "description": "A Smoldyn A+B<->C sim confined inside each consensus cell (vertex boundary)."
+        },
+        {
           "name": "RulesProcess",
           "kind": "process",
           "description": ""
@@ -7815,24 +7820,9 @@
           "description": "Dividing tyssue + per-cell confined particles + per-cell ODE\u2192MaBoSS fate that"
         },
         {
-          "name": "ParticleConsensusProcess",
-          "kind": "process",
-          "description": "Tri-coupled consensus tissue + a Smoldyn sim confined inside each consensus cell."
-        },
-        {
           "name": "SubcellularProcess",
           "kind": "process",
           "description": ""
-        },
-        {
-          "name": "FatefulConsensusProcess",
-          "kind": "process",
-          "description": "Tri-coupled consensus tissue + a per-cell metabolism\u2192fate chain driven by cell area."
-        },
-        {
-          "name": "TriCoupledProcess",
-          "kind": "process",
-          "description": "Three coupled mechanics paradigms on one shared cell set (see module docstring)."
         },
         {
           "name": "FieldProcess",
@@ -7845,12 +7835,22 @@
           "description": "Turns ``recruit_drivers`` inflow rates into spawn events."
         },
         {
-          "name": "BoundedParticlesProcess",
+          "name": "FateDynamicsProcess",
           "kind": "process",
-          "description": ""
+          "description": "Per-cell metabolism->fate driven by the CPM-owned area (see module docstring)."
         },
         {
-          "name": "DivergenceCompareProcess",
+          "name": "CPMShapeFollowerProcess",
+          "kind": "process",
+          "description": "CPM twin that follows the vertex shape and owns the area (see module docstring)."
+        },
+        {
+          "name": "FreeCPMFollowerProcess",
+          "kind": "process",
+          "description": "A standalone (uncoupled) CPM: a ``CPMShapeFollowerProcess`` that self-seeds from the"
+        },
+        {
+          "name": "BoundedParticlesProcess",
           "kind": "process",
           "description": ""
         },
@@ -7872,9 +7872,44 @@
           "description": "Config:"
         },
         {
+          "name": "TriConsensusStep",
+          "kind": "step",
+          "description": "Three-way munk-weighted position consensus \u2192 nudge + offsets (see module docstring)."
+        },
+        {
+          "name": "TriMetricsStep",
+          "kind": "step",
+          "description": "The tri-coupled composite's observables, from the three position maps:"
+        },
+        {
+          "name": "ParticleRenderStep",
+          "kind": "step",
+          "description": "Renders the particle-consensus overlay from the shared stores (module docstring)."
+        },
+        {
           "name": "CellCountStep",
           "kind": "step",
           "description": "Config: ``count_map`` {ODE input -> [cell types]}, ``healthy_types`` (types"
+        },
+        {
+          "name": "DivergenceMetricsStep",
+          "kind": "step",
+          "description": "CPM-alone vs CPM-coupled centroid drift + cell count."
+        },
+        {
+          "name": "DivergenceRenderStep",
+          "kind": "step",
+          "description": "Renders the 3x2 standalone-vs-coupled overlay HTML (module docstring)."
+        },
+        {
+          "name": "TriRenderStep",
+          "kind": "step",
+          "description": "Renders the tri-coupled overlay HTML from the shared geometry stores (module docstring)."
+        },
+        {
+          "name": "FateRenderStep",
+          "kind": "step",
+          "description": "The fate-coloured consensus overlay: each consensus polygon filled by its fate state."
         },
         {
           "name": "CellActuationMergeStep",
@@ -7889,7 +7924,7 @@
         },
         {
           "name": "particle_consensus",
-          "description": "Smoldyn particles confined inside a tri-coupled consensus tissue: each cell runs an A+B<->C particle sim bounded by a boundary three tissue simulators agree on (vertex shape, munk-consensus position, CPM area). Writes a flipbook to reports/assets/<overlay_out>.html."
+          "description": "Smoldyn particles confined inside a tri-coupled consensus tissue, as a real process-bigraph composite: the vertex/munk/CPM consensus nodes share stores with a ParticleConfinementProcess that runs an A+B<->C sim inside each cell, bounded by a boundary three simulators agree on (vertex shape, munk position, CPM area). Writes a flipbook to reports/assets/<overlay_out>.html."
         },
         {
           "name": "fateful_consensus",
@@ -7905,7 +7940,7 @@
         },
         {
           "name": "tri_coupled",
-          "description": "All three mechanics paradigms on one shared cell set, coupled into a consensus: CPM (voxel) owns area, vertex (polygon) owns shape, munk (center-based disc) owns position. Writes an overlay of all three per cell to reports/assets/<overlay_out>.html."
+          "description": "All three mechanics paradigms on one shared cell set, coupled into a consensus as a real process-bigraph composite: CPM (voxel) owns area, vertex (polygon) owns shape, munk (center-based disc) owns position \u2014 three mechanics Processes wired through consensus Steps and shared stores."
         },
         {
           "name": "blueprint_pipeline",
@@ -7929,7 +7964,7 @@
         },
         {
           "name": "divergence_compare",
-          "description": "One blueprint run four ways from the same init: CPM, vertex and center-based each ALONE (top row) vs the tri-coupled consensus (bottom row), as a 3x2 animation showing how the paradigms diverge. Writes a flipbook + GIF to reports/assets/<overlay_out>.html."
+          "description": "One blueprint run four ways from the same init, as a real process-bigraph composite: CPM, vertex and center-based each ALONE (top row) vs the tri-coupled consensus (bottom row), four sub-sims into namespaced stores + a 3x2 render showing how the paradigms diverge. Writes a flipbook + GIF to reports/assets/<overlay_out>.html."
         },
         {
           "name": "grammar_rules_demo",
@@ -7948,7 +7983,7 @@
       "investigations": [],
       "counts": {
         "processes": 14,
-        "steps": 3,
+        "steps": 10,
         "composites": 15,
         "studies": 0,
         "investigations": 0
