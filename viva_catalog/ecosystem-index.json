@@ -247,7 +247,10 @@
           "network",
           "population"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "CRM-FBA",
@@ -300,7 +303,10 @@
       "reuses": [
         "viva-cobra"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "discovery-showcase",
@@ -381,7 +387,10 @@
       "reuses": [
         "spatio-flux"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "engine-core",
@@ -423,7 +432,10 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "inflect-sim-core",
@@ -579,7 +591,10 @@
         "viva-tellurium",
         "viva-torch"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "mosaic-compose",
@@ -652,7 +667,10 @@
           "repo": "mosaic-compose-sim",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "mosaic-compose-sim",
@@ -774,7 +792,10 @@
         "viva-munk",
         "viva-tellurium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "spatio-flux",
@@ -1234,7 +1255,10 @@
         "viva-emitters",
         "viva-munk"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "spatio-flux-studies",
@@ -1396,7 +1420,10 @@
           "repo": "spatio-flux",
           "ref": "1.5.5"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-amici",
@@ -1472,7 +1499,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-arbor",
@@ -1517,7 +1547,10 @@
         "scale": [
           "cell"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-artistoo",
@@ -1589,7 +1622,10 @@
           "cell",
           "tissue"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-basic-processes",
@@ -1641,7 +1677,10 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-bbe-systems",
@@ -1796,7 +1835,10 @@
       },
       "kind": "workspace",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-biofilm",
@@ -1890,7 +1932,10 @@
       "reuses": [
         "viva-emitters"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-biogears",
@@ -2033,7 +2078,12 @@
           "physiological"
         ],
         "home": "workspace"
-      }
+      },
+      "registry_level": "tested",
+      "hosted_built": true,
+      "registry_envs": [
+        "viva-biogears"
+      ]
     },
     {
       "name": "viva-biogears-studies",
@@ -2111,7 +2161,10 @@
           "repo": "viva-biogears",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-biomodels",
@@ -2247,7 +2300,10 @@
         "viva-simbio",
         "viva-tellurium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-bioreactordesign",
@@ -2336,7 +2392,10 @@
           "physiological",
           "population"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-bioreactordesign-studies",
@@ -2390,7 +2449,10 @@
           "repo": "viva-bioreactordesign",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-caspule",
@@ -2455,7 +2517,10 @@
         "scale": [
           "molecular"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-chaste",
@@ -2554,7 +2619,10 @@
           "cell",
           "tissue"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-chaste-studies",
@@ -2608,7 +2676,10 @@
           "repo": "viva-chaste",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-cobra",
@@ -2664,7 +2735,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-comets",
@@ -2735,7 +2809,10 @@
           "network",
           "population"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-composite-nfsim-caspule",
@@ -2794,7 +2871,10 @@
       },
       "kind": "workspace",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-compucell3d",
@@ -2867,7 +2947,10 @@
           "cell",
           "tissue"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-compucell3d-studies",
@@ -2921,7 +3004,10 @@
           "repo": "viva-compucell3d",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-copasi",
@@ -3008,7 +3094,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-core",
@@ -3130,7 +3219,10 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-cpm",
@@ -3198,7 +3290,10 @@
           "cell",
           "tissue"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-cpm-studies",
@@ -3458,7 +3553,10 @@
           "repo": "viva-cpm",
           "ref": "0.1.3"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-dynamic-networks",
@@ -3632,7 +3730,10 @@
       "reuses": [
         "viva-copasi"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-emitters",
@@ -3683,7 +3784,10 @@
       },
       "kind": "other",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-equilibrator",
@@ -3733,7 +3837,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-expressions",
@@ -3790,7 +3897,10 @@
         "viva-biomodels",
         "viva-tellurium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-expressions-studies",
@@ -3832,7 +3942,10 @@
           "repo": "viva-expressions",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-fenics",
@@ -4025,7 +4138,10 @@
           "cell",
           "tissue"
         ]
-      }
+      },
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-fipy",
@@ -4071,7 +4187,10 @@
           "network",
           "cell"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-genesis",
@@ -5604,7 +5723,10 @@
         "viva-phreeqc",
         "viva-tellurium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-grammar",
@@ -5666,7 +5788,10 @@
           "cell",
           "tissue"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-human-atlas",
@@ -5977,7 +6102,10 @@
         "viva-copasi",
         "viva-tellurium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-hybrid",
@@ -6035,7 +6163,10 @@
       },
       "kind": "workspace",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-iirabm",
@@ -6097,7 +6228,10 @@
       },
       "kind": "workspace",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-impulse",
@@ -6182,7 +6316,10 @@
           "network",
           "cell"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-island-biogeography",
@@ -6309,7 +6446,10 @@
       },
       "kind": "workspace",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-julia-diffeqs",
@@ -6361,7 +6501,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-ketchup",
@@ -6424,7 +6567,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-lammps",
@@ -6509,7 +6655,10 @@
         "scale": [
           "molecular"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-lbmpy",
@@ -6555,7 +6704,10 @@
           "tissue",
           "physiological"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-lumenoid",
@@ -6745,7 +6897,10 @@
         "viva-simularium",
         "viva-smoldyn"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-maboss",
@@ -6799,7 +6954,10 @@
           "network",
           "cell"
         ]
-      }
+      },
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-martini",
@@ -6878,7 +7036,10 @@
         "scale": [
           "molecular"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-medyan",
@@ -6945,7 +7106,10 @@
           "molecular",
           "cell"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-mem3dg",
@@ -7023,7 +7187,10 @@
           "molecular",
           "cell"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-membrane-actin-composite",
@@ -7183,7 +7350,10 @@
         "viva-mem3dg",
         "viva-readdy"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-mgen",
@@ -7435,7 +7605,10 @@
       "reuses": [
         "viva-parsimony"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-msprime",
@@ -7480,7 +7653,10 @@
         "scale": [
           "population"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-multicell-blueprint",
@@ -7602,7 +7778,10 @@
           "repo": "viva-multicell-blueprint-sim",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-multicell-blueprint-sim",
@@ -7782,7 +7961,10 @@
         "viva-tellurium",
         "vivarium-tyssue"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-multiscale-nfkb",
@@ -7834,7 +8016,10 @@
         "viva-pde-particle",
         "viva-tellurium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-munk",
@@ -7990,7 +8175,10 @@
           "cell",
           "tissue"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-munk-studies",
@@ -8064,7 +8252,10 @@
           "repo": "viva-munk",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-nfsim",
@@ -8129,7 +8320,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-opencor",
@@ -8201,7 +8395,10 @@
           "network",
           "physiological"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-openmm",
@@ -8253,7 +8450,10 @@
         "scale": [
           "molecular"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-oxidizeme",
@@ -8303,7 +8503,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-parsimony",
@@ -8358,7 +8561,10 @@
         "scale": [
           "molecular"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-pde-particle",
@@ -8577,7 +8783,12 @@
         "viva-fenics",
         "viva-smoldyn"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "tested",
+      "hosted_built": true,
+      "registry_envs": [
+        "viva-pde-particle"
+      ]
     },
     {
       "name": "viva-pennylane-adversarial",
@@ -8639,7 +8850,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-pennylane-data-reuploading",
@@ -8737,7 +8951,10 @@
       },
       "kind": "workspace",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-phreeqc",
@@ -8786,7 +9003,10 @@
           "molecular",
           "network"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-pkpdsim",
@@ -8831,7 +9051,10 @@
         "scale": [
           "physiological"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-pyabc",
@@ -8878,7 +9101,10 @@
           "network",
           "cell"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-pysces",
@@ -8941,7 +9167,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-reactive-system",
@@ -9008,7 +9237,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-readdy",
@@ -9069,7 +9301,10 @@
           "molecular",
           "cell"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-sbml-decomposition",
@@ -9390,7 +9625,10 @@
       "reuses": [
         "viva-tellurium"
       ],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-showcase",
@@ -9704,7 +9942,10 @@
           "repo": "viva-comets",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-simbio",
@@ -9783,7 +10024,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-simularium",
@@ -9814,7 +10058,10 @@
       },
       "kind": "simulator",
       "reuses": [],
-      "simulator_refs": []
+      "simulator_refs": [],
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-slim",
@@ -9859,7 +10106,10 @@
         "scale": [
           "population"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-smoldyn",
@@ -9958,7 +10208,10 @@
           "cell"
         ],
         "home": "workspace"
-      }
+      },
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-snakes",
@@ -10003,7 +10256,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-steps",
@@ -10055,7 +10311,10 @@
           "network",
           "cell"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-tellurium",
@@ -10142,7 +10401,10 @@
         "scale": [
           "network"
         ]
-      }
+      },
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-torch",
@@ -10188,7 +10450,10 @@
           "network",
           "cell"
         ]
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-tstmd",
@@ -10243,7 +10508,10 @@
           "cell",
           "tissue"
         ]
-      }
+      },
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-tumor-tcell",
@@ -10380,7 +10648,10 @@
           "tissue"
         ],
         "home": "workspace"
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "viva-vcell-fvsolver",
@@ -10455,7 +10726,10 @@
           "cell"
         ],
         "home": "workspace"
-      }
+      },
+      "registry_level": "listed",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "vivarium-tyssue",
@@ -10622,7 +10896,10 @@
         "scale": [
           "tissue"
         ]
-      }
+      },
+      "registry_level": "tested",
+      "hosted_built": false,
+      "registry_envs": []
     },
     {
       "name": "vivarium-tyssue-studies",
@@ -10669,7 +10946,10 @@
           "repo": "vivarium-tyssue",
           "ref": "0.1.0"
         }
-      ]
+      ],
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": []
     }
   ]
 }
