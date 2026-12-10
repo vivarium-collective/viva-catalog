@@ -14,6 +14,12 @@ source** — no published dashboard required. What we extract:
 - **studies** — ``**/studies/*/study.yaml`` (name + objective/title).
 - **investigations** — ``**/investigations/*/investigation.yaml`` (name + title).
 
+Each entry also records its **compose-api registry status** (Claude-Science
+hosted simulation plane): ``registry_level`` (listed/tested/installable or null),
+``hosted_built`` (has a real per-package env image) and ``registry_envs``, fetched
+once from ``compose.cam.uchc.edu/registry/entries`` (best-effort: left empty if
+unreachable).
+
 This gives complete coverage across the ecosystem regardless of whether a repo
 publishes a workbench dashboard. Repos that can't be cloned are still listed
 (empty artifacts, ``cloned: false``).
@@ -416,7 +422,73 @@ def _scan_study_sim_refs(root: Path) -> list:
     return out
 
 
-def harvest_repo(module: dict, timeout: float) -> dict:
+REGISTRY_URL = "https://compose.cam.uchc.edu/registry/entries"
+
+
+def fetch_registry_status(url: str = REGISTRY_URL, timeout: float = 20.0) -> dict:
+    """Map each compose-api registry package to its Claude-Science hosting status.
+
+    The compose-api registry (``compose.cam.uchc.edu``) is the Claude-Science
+    hosted simulation plane: it lists every package it knows, each at a ``level``
+    of ``listed`` / ``tested`` / ``installable`` and with zero or more built
+    environment images. We fetch ``GET /registry/entries`` (a JSON list) and
+    return ``{canon(package): {registry_level, hosted_built, registry_envs}}`` so
+    each catalog repo can record whether it is registered AND whether it can
+    actually RUN hosted.
+
+    ``hosted_built`` is True when the entry has a real per-package environment
+    image — an ``environments`` entry whose ``name`` is NOT the shared base
+    ``registry_env`` and does NOT start with ``mash-`` (those are the shared
+    base / builder images, not a package's own runnable env).
+
+    Keys are PEP 503-canonicalized (``_canon``) so a registry ``viva-biogears``
+    matches a catalog package ``viva_biogears``. Resilient by design: on ANY
+    network / parse error it logs a warning and returns ``{}`` so the index build
+    still succeeds offline (registry unreachability never hard-fails the build).
+    """
+    import urllib.request
+
+    try:
+        req = urllib.request.Request(
+            url, headers={"Accept": "application/json", "User-Agent": "viva-catalog-index"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            entries = json.loads(resp.read())
+    except Exception as e:  # noqa: BLE001
+        print(f"WARNING: compose-api registry unreachable ({e}); "
+              f"registry_level/hosted_built/registry_envs left empty", file=sys.stderr)
+        return {}
+    out: dict = {}
+    for e in entries if isinstance(entries, list) else []:
+        if not isinstance(e, dict):
+            continue
+        pkg = e.get("package")
+        if not pkg:
+            continue
+        envs = [env.get("name") for env in (e.get("environments") or [])
+                if isinstance(env, dict) and env.get("name")]
+        hosted = any(n != "registry_env" and not str(n).startswith("mash-") for n in envs)
+        out[_canon(str(pkg))] = {
+            "registry_level": e.get("level"),
+            "hosted_built": bool(hosted),
+            "registry_envs": envs,
+        }
+    return out
+
+
+def _attach_registry_status(entry: dict, registry_status: dict | None) -> None:
+    """Attach ``registry_level`` / ``hosted_built`` / ``registry_envs`` to a repo
+    entry by looking up its ``package`` (falling back to its repo ``name``) in the
+    compose-api registry map. Repos absent from the registry get
+    ``registry_level: None, hosted_built: False, registry_envs: []``."""
+    rs = registry_status or {}
+    reg = (rs.get(_canon(entry.get("package") or ""))
+           or rs.get(_canon(entry.get("name") or "")) or {})
+    entry["registry_level"] = reg.get("registry_level")
+    entry["hosted_built"] = bool(reg.get("hosted_built", False))
+    entry["registry_envs"] = list(reg.get("registry_envs", []) or [])
+
+
+def harvest_repo(module: dict, timeout: float, registry_status: dict | None = None) -> dict:
     name = module.get("name") or module.get("package") or ""
     source = module.get("source") or module.get("homepage") or ""
     ref = module.get("ref") or ""
@@ -451,6 +523,7 @@ def harvest_repo(module: dict, timeout: float) -> dict:
     entry["counts"] = {k: len(entry[k]) for k in
                        ("processes", "steps", "composites", "studies", "investigations")}
     entry["kind"] = derive_kind(entry["counts"], entry.get("steps"))
+    _attach_registry_status(entry, registry_status)
     return entry
 
 
@@ -501,13 +574,21 @@ def main(argv=None) -> int:
         modules = modules.get("modules") or []
     only = set(args.only.split(",")) if args.only else None
 
+    # Fetch the compose-api registry once (Claude-Science hosting status). On any
+    # error this returns {} and the build proceeds with the fields left empty.
+    registry_status = fetch_registry_status(timeout=min(args.timeout, 20.0))
+    if registry_status:
+        n_hosted = sum(1 for v in registry_status.values() if v.get("hosted_built"))
+        print(f"compose-api registry: {len(registry_status)} package(s), "
+              f"{n_hosted} with a built hosted env", file=sys.stderr)
+
     repos = []
     for m in modules:
         if not isinstance(m, dict):
             continue
         if only and m.get("name") not in only:
             continue
-        entry = harvest_repo(m, args.timeout)
+        entry = harvest_repo(m, args.timeout, registry_status)
         c = entry["counts"]
         print(f"  {entry['name']:24} cloned={str(entry['cloned']):5} "
               f"proc={c['processes']} step={c['steps']} comp={c['composites']} "
