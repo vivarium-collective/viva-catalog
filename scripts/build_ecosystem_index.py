@@ -61,23 +61,28 @@ _EDGE_KIND = (("Process", "process"), ("Step", "step"), ("Emitter", "emitter"),
 # A repo "publishes to the marketplace" by adding this GitHub topic. Membership
 # is discovered from the orgs below (no hand-maintained list) — see
 # discover_modules.
-MARKETPLACE_TOPIC = "viva-marketplace"
+# The GitHub topic a repo carries to join the ecosystem. ``viva`` is canonical; the
+# legacy ``viva-marketplace`` is still discovered during the transition so nothing drops
+# before repos re-tag. Discovery is the UNION across these — searched separately, since
+# GitHub topic search ANDs multiple ``topic:`` qualifiers within one query.
+DISCOVERY_TOPICS = ("viva", "viva-marketplace")
+MARKETPLACE_TOPIC = DISCOVERY_TOPICS[0]  # canonical ("viva"); name kept for back-compat
 # Orgs scanned for the marketplace topic. The ecosystem spans more than one
 # GitHub org: ``vivarium-collective`` is the core, and downstream orgs (e.g.
 # ``INFLECT-Praenora``) host workspaces that pin viva engines. A repo in ANY
-# listed org joins the map by adding the ``viva-marketplace`` topic. Extend this
+# listed org joins the map by adding the ``viva`` topic. Extend this
 # tuple to onboard another org — no per-repo list to maintain.
 ORGS = ("vivarium-collective", "INFLECT-Praenora")
 ORG = ORGS[0]  # back-compat default for _org_repo() fallback
 
 
-def _search_org_topic(org: str, token: str | None, timeout: float) -> list[dict]:
+def _search_org_topic(org: str, topic: str, token: str | None, timeout: float) -> list[dict]:
     """Return registry entries for every PUBLIC, non-archived repo in ``org``
-    carrying the ``viva-marketplace`` topic (paginated GitHub search)."""
+    carrying ``topic`` (paginated GitHub search)."""
     import urllib.parse
     import urllib.request
 
-    q = f"org:{org} topic:{MARKETPLACE_TOPIC} archived:false"
+    q = f"org:{org} topic:{topic} archived:false"
     out: list[dict] = []
     page = 1
     while True:
@@ -101,7 +106,7 @@ def _search_org_topic(org: str, token: str | None, timeout: float) -> list[dict]
                 "homepage": it.get("html_url"),
                 "description": it.get("description") or "",
                 "tags": sorted(t for t in (it.get("topics") or [])
-                               if t != MARKETPLACE_TOPIC),
+                               if t not in DISCOVERY_TOPICS),
             })
         total = int(data.get("total_count") or 0)
         if len(items) < 100 or len(out) >= total:
@@ -111,27 +116,28 @@ def _search_org_topic(org: str, token: str | None, timeout: float) -> list[dict]
 
 
 def discover_modules(timeout: float = 60.0) -> list[dict]:
-    """Discover the marketplace registry from GitHub: every PUBLIC, non-archived
-    repo across ``ORGS`` carrying the ``viva-marketplace`` topic.
+    """Discover the ecosystem registry from GitHub: every PUBLIC, non-archived repo
+    across ``ORGS`` carrying any ``DISCOVERY_TOPICS`` topic (the canonical ``viva`` or,
+    transitionally, the legacy ``viva-marketplace``).
 
-    This replaces the hand-maintained ``modules.json`` membership list — a repo
-    joins the marketplace by adding the topic (``gh repo edit --add-topic
-    viva-marketplace``), and the daily index build picks it up automatically.
-    Repos are de-duplicated by their homepage URL (so a transfer/fork that
-    surfaces in two orgs is counted once). Returns registry entries in the same
-    shape modules.json used (name/source/ref/package/homepage/description/tags),
-    sorted by name.
+    This replaces the hand-maintained ``modules.json`` membership list — a repo joins
+    by adding the topic (``gh repo edit --add-topic viva``), and the daily index build
+    picks it up automatically. Repos are de-duplicated by their homepage URL (so one
+    repo carrying both topics, or surfacing in two orgs, is counted once). Returns
+    registry entries in the same shape modules.json used
+    (name/source/ref/package/homepage/description/tags), sorted by name.
     """
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     modules: list[dict] = []
     seen: set[str] = set()
     for org in ORGS:
-        for m in _search_org_topic(org, token, timeout):
-            key = m.get("homepage") or f"{org}/{m['name']}"
-            if key in seen:
-                continue
-            seen.add(key)
-            modules.append(m)
+        for topic in DISCOVERY_TOPICS:
+            for m in _search_org_topic(org, topic, token, timeout):
+                key = m.get("homepage") or f"{org}/{m['name']}"
+                if key in seen:
+                    continue
+                seen.add(key)
+                modules.append(m)
     modules.sort(key=lambda m: m["name"].lower())
     return modules
 
@@ -583,7 +589,8 @@ def main(argv=None) -> int:
                          "(offline / no token)")
     args = ap.parse_args(argv)
 
-    # Discover the registry from the `viva-marketplace` GitHub topic and refresh
+    # Discover the registry from the `viva` GitHub topic (+ legacy `viva-marketplace`)
+    # and refresh
     # the committed modules.json (the generated cache). Fall back to the committed
     # list if discovery fails (offline / API error) so the build never breaks.
     if not args.no_discover:
