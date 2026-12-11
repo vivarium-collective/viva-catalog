@@ -273,8 +273,10 @@ def derive_kind(counts: dict, steps: list | None = None) -> str:
     """Classify a repo from its scanned artifacts, so consumers can group the
     ledger without re-deriving it:
 
-      - ``workspace``  — carries its own studies / investigations (a research
-        program: a simulator, or a pinned one, plus the questions asked of it).
+      - ``workspace``  — carries its own studies / investigations but no
+        simulation code of its own (a research program over a pinned simulator).
+      - ``hybrid``     — carries BOTH its own studies / investigations AND its own
+        non-infra simulation code (processes / steps / composites).
       - ``simulator``  — ships simulation processes / steps / composites but no
         studies (a simulator wrapped as Processes, or a reusable composite).
       - ``other``      — general tools / infrastructure with no simulation
@@ -287,13 +289,13 @@ def derive_kind(counts: dict, steps: list | None = None) -> str:
     than ``simulator``. Without it, behaviour is the count-only heuristic.
     """
     studies = (counts.get("studies", 0) or 0) + (counts.get("investigations", 0) or 0)
-    if studies > 0:
-        return "workspace"
     n_steps = counts.get("steps", 0) or 0
     if steps is not None:
         n_steps = sum(1 for s in steps
                       if (s.get("kind") or "step") not in _INFRA_EDGE_KINDS)
     sim = (counts.get("processes", 0) or 0) + n_steps + (counts.get("composites", 0) or 0)
+    if studies > 0:
+        return "hybrid" if sim > 0 else "workspace"
     if sim > 0:
         return "simulator"
     return "other"
@@ -552,10 +554,10 @@ def harvest_repo(module: dict, timeout: float, registry_status: dict | None = No
                        ("processes", "steps", "composites", "studies", "investigations")}
     entry["kind"] = derive_kind(entry["counts"], entry.get("steps"))
     # Resolve the published bundle URL for workspaces (the vivaworkbench.org directory
-    # reads this as its `data`). Only for workspaces, to bound the probe traffic.
+    # reads this as its `data`). Only for workspaces and hybrids, to bound the probe traffic.
     entry["dashboard_url"] = (
         _resolve_dashboard_url(org, repo, min(timeout, 10.0))
-        if entry["kind"] == "workspace" else ""
+        if entry["kind"] in ("workspace", "hybrid") else ""
     )
     _attach_registry_status(entry, registry_status)
     return entry
