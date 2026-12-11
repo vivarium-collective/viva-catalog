@@ -12,6 +12,8 @@ on:
       - "scripts/validate_plugins.py"
       - "viva_catalog/method_tags.yaml"
       - "scripts/validate_method_tags.py"
+      - "scripts/build_ecosystem_index.py"
+      - "tests/test_derive_kind.py"
 
 jobs:
   validate:
@@ -29,3 +31,5 @@ jobs:
         run: python scripts/validate_plugins.py
       - name: Validate method_tags.yaml
         run: python scripts/validate_method_tags.py
+      - name: derive_kind
+        run: python tests/test_derive_kind.py
