@@ -488,6 +488,28 @@ def _attach_registry_status(entry: dict, registry_status: dict | None) -> None:
     entry["registry_envs"] = list(reg.get("registry_envs", []) or [])
 
 
+def _resolve_dashboard_url(org: str, repo: str, timeout: float) -> str:
+    """Base URL of the repo's published read-only workbench bundle, or "" if none is
+    reachable. The ecosystem publishes to a few layouts — a custom-domain gh-pages root
+    (``<repo>.vivaworkbench.org``), the github.io ``/workbench`` subpath, or the github.io
+    root — so probe them in order and return the first whose ``api/workspace.json``
+    resolves. This is what lets the vivaworkbench.org directory read ``data`` straight from
+    the ledger instead of guessing a URL pattern per repo."""
+    import urllib.request
+    for base in (f"https://{repo}.vivaworkbench.org",
+                 f"https://{org}.github.io/{repo}/workbench",
+                 f"https://{org}.github.io/{repo}"):
+        try:
+            req = urllib.request.Request(base + "/api/workspace.json",
+                                         headers={"User-Agent": "viva-catalog-index"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if resp.status == 200:
+                    return base
+        except Exception:
+            continue
+    return ""
+
+
 def harvest_repo(module: dict, timeout: float, registry_status: dict | None = None) -> dict:
     name = module.get("name") or module.get("package") or ""
     source = module.get("source") or module.get("homepage") or ""
@@ -523,6 +545,12 @@ def harvest_repo(module: dict, timeout: float, registry_status: dict | None = No
     entry["counts"] = {k: len(entry[k]) for k in
                        ("processes", "steps", "composites", "studies", "investigations")}
     entry["kind"] = derive_kind(entry["counts"], entry.get("steps"))
+    # Resolve the published bundle URL for workspaces (the vivaworkbench.org directory
+    # reads this as its `data`). Only for workspaces, to bound the probe traffic.
+    entry["dashboard_url"] = (
+        _resolve_dashboard_url(org, repo, min(timeout, 10.0))
+        if entry["kind"] == "workspace" else ""
+    )
     _attach_registry_status(entry, registry_status)
     return entry
 
