@@ -10,11 +10,15 @@ workbench. Both files are now **machine-generated** — you don't hand-edit them
 
 ## Publish your repository to the marketplace
 
-**Add the `viva-marketplace` GitHub topic to your repo.** That's the whole step:
+**Add the `viva` GitHub topic to your repo.** That's the whole step:
 
 ```bash
-gh repo edit vivarium-collective/<your-repo> --add-topic viva-marketplace
+gh repo edit vivarium-collective/<your-repo> --add-topic viva
 ```
+
+> The topic was renamed from `viva-marketplace` → **`viva`**. The legacy topic is
+> still discovered during the transition, so already-tagged repos keep working; new
+> repos should use `viva`.
 
 (Or add it via the repo's GitHub page → About → ⚙ → Topics.) Your repo must be
 **public** and not archived.
@@ -40,16 +44,16 @@ index refreshes from your repo's source, so just keep your source current.
 
 ## Remove your repository
 
-Remove the `viva-marketplace` topic (or archive / make the repo private) — it
+Remove the `viva` topic (or archive / make the repo private) — it
 drops out of the registry on the next build:
 
 ```bash
-gh repo edit vivarium-collective/<your-repo> --remove-topic viva-marketplace
+gh repo edit vivarium-collective/<your-repo> --remove-topic viva
 ```
 
 ## Ground rules
 
-- **Membership = the `viva-marketplace` topic on a public, non-archived repo.**
+- **Membership = the `viva` topic on a public, non-archived repo.**
   No hand-maintained list to drift.
 - Both `modules.json` and `ecosystem-index.json` are generated — don't hand-edit
   them (changes are overwritten on the next build).
