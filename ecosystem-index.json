@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T22:39:53+00:00",
+  "generated_at": "2026-12-12T21:15:26+00:00",
   "n_repos": 92,
   "n_cloned": 92,
   "method_axes": {
@@ -1749,7 +1749,7 @@
         },
         {
           "name": "forager",
-          "description": "Agmon & Beer 2014 action-switching forager: ChemotaxisEnv+Metabolism -> ForagerBodyProcess -> CTRNNProcess, from the committed M2 seed. Shuttles between two resources to keep both nutrients alive."
+          "description": "Agmon & Beer 2014 action-switching forager: ChemotaxisEnv+Metabolism -> ForagerBodyProcess -> CTRNNProcess, from the committed M1 seed (two side stalks + internal nutrient sensors). Shuttles between two resources, state-dependently, to keep both nutrients alive."
         },
         {
           "name": "relational",
