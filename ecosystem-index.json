@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T01:59:19+00:00",
+  "generated_at": "2026-12-14T23:52:37+00:00",
   "n_repos": 93,
   "n_cloned": 93,
   "method_axes": {
@@ -1420,7 +1420,7 @@
         "investigations": 2
       },
       "kind": "workspace",
-      "dashboard_url": "https://vivarium-collective.github.io/spatio-flux-studies/workbench",
+      "dashboard_url": "https://spatio-flux-studies.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
@@ -1781,8 +1781,16 @@
           "description": "Three Morphologies' Sensing"
         },
         {
+          "name": "as-timescale-and-capability",
+          "description": "Why the Forager Is Open-Loop \u2014 Timescale Is the Binding Constraint"
+        },
+        {
           "name": "as-forage-and-survival",
-          "description": ""
+          "description": "Forage Both & Outlive a Non-Mover"
+        },
+        {
+          "name": "as-sustained-switching-wall",
+          "description": "The Residual Wall Is Sustained Switching, Not the First Override"
         },
         {
           "name": "cat-catch-and-avoid",
@@ -1843,7 +1851,7 @@
         "processes": 6,
         "steps": 0,
         "composites": 5,
-        "studies": 14,
+        "studies": 16,
         "investigations": 5
       },
       "kind": "hybrid",
@@ -2460,7 +2468,7 @@
         "investigations": 1
       },
       "kind": "workspace",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-bioreactordesign-studies/workbench",
+      "dashboard_url": "https://viva-bioreactordesign-studies.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
@@ -3023,7 +3031,7 @@
         "investigations": 1
       },
       "kind": "workspace",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-compucell3d-studies/workbench",
+      "dashboard_url": "https://viva-compucell3d-studies.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
@@ -7619,12 +7627,20 @@
           "description": "Particles in a consensus tissue: Smoldyn molecules bounded by a boundary three tissue simulators agree on"
         },
         {
+          "name": "actor-atlas-2-innate",
+          "description": "Study 2 - Epithelium + innate: phagocytes added"
+        },
+        {
           "name": "bounded-particles-cpm",
           "description": "Smoldyn particles bounded by Cellular Potts (CPM) voxel cells: confinement, conservation across division, reaction equilibrium"
         },
         {
           "name": "tri-coupled-consensus",
           "description": "Tri-coupled consensus: CPM, vertex and center-based mechanics on one shared cell set"
+        },
+        {
+          "name": "actor-atlas-0-library",
+          "description": "Study 0 - The actor library: cell-type actors and how they compose"
         },
         {
           "name": "fateful-consensus",
@@ -7647,6 +7663,10 @@
           "description": "Does the pluggable per-cell subcellular (tellurium ODE) layer grow AND divide cells uniformly across cpm, vertex and munk through `blueprint_pipeline`?\n"
         },
         {
+          "name": "actor-atlas-3-adaptive",
+          "description": "Study 3 - Epithelium + innate + adaptive: CD8 added"
+        },
+        {
           "name": "blueprint-pipeline-fidelity",
           "description": "Can one versioned, backend-neutral blueprint be compiled by `blueprint_pipeline` and materialized faithfully on CPM, vertex and center-based, with the biological specification kept separate from backend and run parameters?\n"
         },
@@ -7657,6 +7677,10 @@
         {
           "name": "fateful-tissue",
           "description": "Fateful tissue: a dividing tyssue whose divisions are decided by each cell's own metabolism\u2192fate chain"
+        },
+        {
+          "name": "actor-atlas-1-epithelium",
+          "description": "Study 1 - Epithelium only: the base infection model"
         },
         {
           "name": "scene-model-mixed-formalism",
@@ -7693,6 +7717,10 @@
       ],
       "investigations": [
         {
+          "name": "actor-library-atlas",
+          "description": "The actor library: building and running models by composing a shared cast of cell-type actors"
+        },
+        {
           "name": "influenza-crossparadigm",
           "description": "Blueprint to pipeline to three substrates: one backend-neutral blueprint, run faithfully on CPM, vertex and center-based, with a pluggable subcellular layer"
         },
@@ -7705,8 +7733,8 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 19,
-        "investigations": 2
+        "studies": 23,
+        "investigations": 3
       },
       "kind": "workspace",
       "dashboard_url": "https://viva-multicell-blueprint.vivaworkbench.org",
@@ -8226,7 +8254,7 @@
         "investigations": 1
       },
       "kind": "workspace",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-munk-studies/workbench",
+      "dashboard_url": "https://viva-munk-studies.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
@@ -10317,7 +10345,7 @@
         "investigations": 1
       },
       "kind": "hybrid",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-smoldyn",
+      "dashboard_url": "https://viva-smoldyn.vivaworkbench.org",
       "registry_level": "tested",
       "hosted_built": false,
       "registry_envs": [],
@@ -10546,7 +10574,7 @@
         "investigations": 4
       },
       "kind": "hybrid",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
+      "dashboard_url": "https://viva-tb-multiscale.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
@@ -11182,7 +11210,7 @@
         "investigations": 1
       },
       "kind": "workspace",
-      "dashboard_url": "https://vivarium-collective.github.io/vivarium-tyssue-studies",
+      "dashboard_url": "https://vivarium-tyssue-studies.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
