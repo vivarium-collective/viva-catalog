@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T20:37:13+00:00",
+  "generated_at": "2026-12-14T01:56:43+00:00",
   "n_repos": 92,
   "n_cloned": 92,
   "method_axes": {
@@ -591,7 +591,6 @@
         "viva-amici",
         "viva-biogears",
         "viva-copasi",
-        "viva-core",
         "viva-emitters",
         "viva-impulse",
         "viva-julia-diffeqs",
@@ -1783,7 +1782,7 @@
         },
         {
           "name": "as-forage-and-survival",
-          "description": "Forage Both & Outlive a Non-Mover"
+          "description": ""
         },
         {
           "name": "cat-catch-and-avoid",
@@ -1848,7 +1847,7 @@
         "investigations": 5
       },
       "kind": "hybrid",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-bbe-systems/workbench",
+      "dashboard_url": "https://viva-bbe-systems.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
@@ -3130,132 +3129,6 @@
       }
     },
     {
-      "name": "viva-core",
-      "repo": "viva-core",
-      "source": "https://github.com/vivarium-collective/viva-core",
-      "homepage": "https://github.com/vivarium-collective/viva-core",
-      "description": "General-purpose Rust engine for bigraph-schema + process-bigraph, byte-compatible with the JSON contract; bidirectional Python<->Rust interchangeability",
-      "tags": [],
-      "package": "viva_core",
-      "cloned": true,
-      "processes": [
-        {
-          "name": "RustGrow",
-          "kind": "process",
-          "description": ""
-        },
-        {
-          "name": "BenchScalarProcess",
-          "kind": "process",
-          "description": "A fixed-timestep SCALAR evolver for the benchmark: no structured array"
-        },
-        {
-          "name": "TickTrigger",
-          "kind": "process",
-          "description": "Fixed-timestep driver that re-writes `timestep` (same value) every tick,"
-        },
-        {
-          "name": "BenchBulkProcess",
-          "kind": "process",
-          "description": "A fixed-timestep bulk evolver for the day-one benchmark: it runs EVERY"
-        },
-        {
-          "name": "BenchUniqueProcess",
-          "kind": "process",
-          "description": "A fixed-timestep UNIQUE evolver for the M2 Task-2 benchmark: it runs"
-        },
-        {
-          "name": "BulkProcess",
-          "kind": "process",
-          "description": "A v2ecoli-shaped *Process* (evolver) that reads `bulk[\"count\"]` across the"
-        },
-        {
-          "name": "SubArrayUpdater",
-          "kind": "process",
-          "description": "Drives the two unique stores that carry per-row SUB-ARRAY fields \u2014"
-        },
-        {
-          "name": "ViewProbeProcess",
-          "kind": "process",
-          "description": "Records, each tick, whether the bulk view it receives is the SAME memory"
-        },
-        {
-          "name": "SubArrayViewProbe",
-          "kind": "process",
-          "description": "Sub-array realloc-safety probe. Tick 0: STASH the view handed to it and a"
-        },
-        {
-          "name": "UniqueViewProbe",
-          "kind": "process",
-          "description": "Records, each tick, facts about the UNIQUE view it is handed: whether it"
-        },
-        {
-          "name": "UniqueReallocProbe",
-          "kind": "process",
-          "description": "Realloc-safety probe. Tick 0: STASH the view handed to it and a copy of"
-        },
-        {
-          "name": "QuantityCycler",
-          "kind": "process",
-          "description": "Fixed-timestep process that each tick READS four quantity stores (as an"
-        }
-      ],
-      "steps": [
-        {
-          "name": "BulkStepper",
-          "kind": "step",
-          "description": "Reads `bulk[\"count\"]` across the boundary and returns a vectorized"
-        },
-        {
-          "name": "BulkScalarStepper",
-          "kind": "step",
-          "description": "Same intent as :class:`BulkStepper` but emits a *list of scalar*"
-        },
-        {
-          "name": "IntAccumulator",
-          "kind": "step",
-          "description": "Minimal integer-delta step (exercises `apply(integer)` across the"
-        },
-        {
-          "name": "FloatAccumulator",
-          "kind": "step",
-          "description": "Minimal float-delta step (exercises `apply(float)` across the boundary):"
-        },
-        {
-          "name": "HandleRequester",
-          "kind": "step",
-          "description": "Layer-0 step (fired by `global_time`). Reads the live `process` object,"
-        },
-        {
-          "name": "HandleAllocator",
-          "kind": "step",
-          "description": "Layer-1 step (after the Requester via the `request` store). Reads the live"
-        },
-        {
-          "name": "HandleEvolver",
-          "kind": "step",
-          "description": "Layer-2 step (after the Allocator via the `allocate` store). Reads the"
-        }
-      ],
-      "composites": [],
-      "studies": [],
-      "investigations": [],
-      "counts": {
-        "processes": 12,
-        "steps": 7,
-        "composites": 0,
-        "studies": 0,
-        "investigations": 0
-      },
-      "kind": "simulator",
-      "dashboard_url": "",
-      "registry_level": null,
-      "hosted_built": false,
-      "registry_envs": [],
-      "reuses": [],
-      "simulator_refs": []
-    },
-    {
       "name": "viva-cpm",
       "repo": "viva-cpm",
       "source": "https://github.com/vivarium-collective/viva-cpm",
@@ -3771,7 +3644,7 @@
         "investigations": 1
       },
       "kind": "hybrid",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-dynamic-networks/workbench",
+      "dashboard_url": "https://viva-dynamic-networks.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
@@ -8117,7 +7990,7 @@
         "investigations": 1
       },
       "kind": "workspace",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-multiscale-nfkb/workbench",
+      "dashboard_url": "https://viva-multiscale-nfkb.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
@@ -8894,7 +8767,7 @@
         "investigations": 3
       },
       "kind": "hybrid",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-pde-particle/workbench",
+      "dashboard_url": "https://viva-pde-particle.vivaworkbench.org",
       "registry_level": "tested",
       "hosted_built": true,
       "registry_envs": [
@@ -9431,6 +9304,132 @@
       }
     },
     {
+      "name": "viva-rust-core",
+      "repo": "viva-rust-core",
+      "source": "https://github.com/vivarium-collective/viva-rust-core",
+      "homepage": "https://github.com/vivarium-collective/viva-rust-core",
+      "description": "General-purpose Rust engine for bigraph-schema + process-bigraph, byte-compatible with the JSON contract; bidirectional Python<->Rust interchangeability",
+      "tags": [],
+      "package": "viva_rust_core",
+      "cloned": true,
+      "processes": [
+        {
+          "name": "RustGrow",
+          "kind": "process",
+          "description": ""
+        },
+        {
+          "name": "BenchScalarProcess",
+          "kind": "process",
+          "description": "A fixed-timestep SCALAR evolver for the benchmark: no structured array"
+        },
+        {
+          "name": "TickTrigger",
+          "kind": "process",
+          "description": "Fixed-timestep driver that re-writes `timestep` (same value) every tick,"
+        },
+        {
+          "name": "BenchBulkProcess",
+          "kind": "process",
+          "description": "A fixed-timestep bulk evolver for the day-one benchmark: it runs EVERY"
+        },
+        {
+          "name": "BenchUniqueProcess",
+          "kind": "process",
+          "description": "A fixed-timestep UNIQUE evolver for the M2 Task-2 benchmark: it runs"
+        },
+        {
+          "name": "BulkProcess",
+          "kind": "process",
+          "description": "A v2ecoli-shaped *Process* (evolver) that reads `bulk[\"count\"]` across the"
+        },
+        {
+          "name": "SubArrayUpdater",
+          "kind": "process",
+          "description": "Drives the two unique stores that carry per-row SUB-ARRAY fields \u2014"
+        },
+        {
+          "name": "ViewProbeProcess",
+          "kind": "process",
+          "description": "Records, each tick, whether the bulk view it receives is the SAME memory"
+        },
+        {
+          "name": "SubArrayViewProbe",
+          "kind": "process",
+          "description": "Sub-array realloc-safety probe. Tick 0: STASH the view handed to it and a"
+        },
+        {
+          "name": "UniqueViewProbe",
+          "kind": "process",
+          "description": "Records, each tick, facts about the UNIQUE view it is handed: whether it"
+        },
+        {
+          "name": "UniqueReallocProbe",
+          "kind": "process",
+          "description": "Realloc-safety probe. Tick 0: STASH the view handed to it and a copy of"
+        },
+        {
+          "name": "QuantityCycler",
+          "kind": "process",
+          "description": "Fixed-timestep process that each tick READS four quantity stores (as an"
+        }
+      ],
+      "steps": [
+        {
+          "name": "BulkStepper",
+          "kind": "step",
+          "description": "Reads `bulk[\"count\"]` across the boundary and returns a vectorized"
+        },
+        {
+          "name": "BulkScalarStepper",
+          "kind": "step",
+          "description": "Same intent as :class:`BulkStepper` but emits a *list of scalar*"
+        },
+        {
+          "name": "IntAccumulator",
+          "kind": "step",
+          "description": "Minimal integer-delta step (exercises `apply(integer)` across the"
+        },
+        {
+          "name": "FloatAccumulator",
+          "kind": "step",
+          "description": "Minimal float-delta step (exercises `apply(float)` across the boundary):"
+        },
+        {
+          "name": "HandleRequester",
+          "kind": "step",
+          "description": "Layer-0 step (fired by `global_time`). Reads the live `process` object,"
+        },
+        {
+          "name": "HandleAllocator",
+          "kind": "step",
+          "description": "Layer-1 step (after the Requester via the `request` store). Reads the live"
+        },
+        {
+          "name": "HandleEvolver",
+          "kind": "step",
+          "description": "Layer-2 step (after the Allocator via the `allocate` store). Reads the"
+        }
+      ],
+      "composites": [],
+      "studies": [],
+      "investigations": [],
+      "counts": {
+        "processes": 12,
+        "steps": 7,
+        "composites": 0,
+        "studies": 0,
+        "investigations": 0
+      },
+      "kind": "simulator",
+      "dashboard_url": "",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
+      "reuses": [],
+      "simulator_refs": []
+    },
+    {
       "name": "viva-sbml-decomposition",
       "repo": "viva-sbml-decomposition",
       "source": "https://github.com/vivarium-collective/viva-sbml-decomposition",
@@ -9746,7 +9745,7 @@
         "investigations": 2
       },
       "kind": "hybrid",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-sbml-decomposition/workbench",
+      "dashboard_url": "https://viva-sbml-decomposition.vivaworkbench.org",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
@@ -11075,7 +11074,7 @@
         "investigations": 1
       },
       "kind": "workspace",
-      "dashboard_url": "",
+      "dashboard_url": "https://vivarium-collective.github.io/vivarium-tyssue-studies",
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],

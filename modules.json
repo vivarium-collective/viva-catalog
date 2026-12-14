@@ -261,15 +261,6 @@
     "tags": []
   },
   {
-    "name": "viva-core",
-    "source": "https://github.com/vivarium-collective/viva-core.git",
-    "ref": "main",
-    "package": "viva_core",
-    "homepage": "https://github.com/vivarium-collective/viva-core",
-    "description": "General-purpose Rust engine for bigraph-schema + process-bigraph, byte-compatible with the JSON contract; bidirectional Python<->Rust interchangeability",
-    "tags": []
-  },
-  {
     "name": "viva-cpm",
     "source": "https://github.com/vivarium-collective/viva-cpm.git",
     "ref": "main",
@@ -696,6 +687,15 @@
     "package": "pbg_readdy",
     "homepage": "https://github.com/vivarium-collective/viva-readdy",
     "description": "Process-bigraph wrapper for the ReaDDy particle-based reaction-diffusion simulator",
+    "tags": []
+  },
+  {
+    "name": "viva-rust-core",
+    "source": "https://github.com/vivarium-collective/viva-rust-core.git",
+    "ref": "main",
+    "package": "viva_rust_core",
+    "homepage": "https://github.com/vivarium-collective/viva-rust-core",
+    "description": "General-purpose Rust engine for bigraph-schema + process-bigraph, byte-compatible with the JSON contract; bidirectional Python<->Rust interchangeability",
     "tags": []
   },
   {
