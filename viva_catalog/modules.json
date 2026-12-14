@@ -771,6 +771,15 @@
     "tags": []
   },
   {
+    "name": "viva-tb-multiscale",
+    "source": "https://github.com/vivarium-collective/viva-tb-multiscale.git",
+    "ref": "main",
+    "package": "viva_tb_multiscale",
+    "homepage": "https://github.com/vivarium-collective/viva-tb-multiscale",
+    "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
+    "tags": []
+  },
+  {
     "name": "viva-tellurium",
     "source": "https://github.com/vivarium-collective/viva-tellurium.git",
     "ref": "main",
