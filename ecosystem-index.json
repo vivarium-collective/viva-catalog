@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-14T01:56:43+00:00",
-  "n_repos": 92,
-  "n_cloned": 92,
+  "generated_at": "2026-12-14T01:59:19+00:00",
+  "n_repos": 93,
+  "n_cloned": 93,
   "method_axes": {
     "formalism": {
       "order": [
@@ -10446,6 +10446,114 @@
           "cell"
         ]
       }
+    },
+    {
+      "name": "viva-tb-multiscale",
+      "repo": "viva-tb-multiscale",
+      "source": "https://github.com/vivarium-collective/viva-tb-multiscale",
+      "homepage": "https://github.com/vivarium-collective/viva-tb-multiscale",
+      "description": "Multiscale reproductions of May & Kirschner TB granuloma models (Marino 2015 polarization, Pienaar 2016 sterilization, Sershen 2016 hypoxia, Wertheim 2021 CD4+ T) on vivarium-workbench, reusing viva-gransim.",
+      "tags": [],
+      "package": "viva_tb_multiscale",
+      "cloned": true,
+      "processes": [],
+      "steps": [
+        {
+          "name": "NfkbActivationStep",
+          "kind": "step",
+          "description": "Map nuclear NF-\u03baB concentration \u2192 a 0..1 macrophage-activation signal."
+        }
+      ],
+      "composites": [
+        {
+          "name": "nfkb_signaling",
+          "description": "Reused Lipniacki 2004 NF-kB signaling (viva-tellurium) driven by TNF: nuclear NF-kB activation dynamics underlying Marino 2015 Fig 7 (NF-kB signal activation interval -> granuloma outcome). Reuse-only; no new module."
+        },
+        {
+          "name": "multiscale_granuloma",
+          "description": "Marino 2015 Fig 7 ACROSS SCALES: Lipniacki NF-\u03baB signaling (viva-tellurium) \u2192 activation adapter \u2192 GranSim granuloma ABM (viva-gransim). TNF drives NF-\u03baB activation, which tips M1/M2 polarization and decides containment vs dissemination. Reuse-only coupling; no new simulator."
+        }
+      ],
+      "studies": [
+        {
+          "name": "tnf-driven-nfkb-crossover",
+          "description": "Turn on viva-gransim's tnf_driven_nfkb (local TNF raises the effective NF-\u03baB per compartment toward 1 \u2014 nfkb_eff = nfkb + (1-nfkb)\u00b7TNF/(TNF+k), k = the model's existing high-TNF scale 3.0, neutral and not fit to a curve \u2014 so nfkb_activation is a baseline/floor the lesion's own TNF modulates), together with il10_feedback and caseation, on the same Fig 4A sweep as the two base studies (NF-\u03baB 0.3\u20130.7 \u00d7 12 seeds, carrying_capacity=220, 60 granulomas). Classify by final load (contained <100, disseminating \u2265100), average R_GP(t) and effective-NF-\u03baB(t) per class, and test honestly for the resolution and the crossover (contained < disseminating late). Provided-mechanisms-only \u2014 parameters are neutral defaults; whatever the ensemble gives is the result."
+        },
+        {
+          "name": "macro-carrying-capacity-containment",
+          "description": "Run the capstone TNF on-vs-off contrast at carrying_capacity \u2208 {0 (off, reproduces the capstone), 220 (the GranSim value)}, 40 seeds/arm, and measure (1) the escape tail (maxima, escapes) and (2) the signal\u2192containment rank test at each cap level. The carrying capacity is a PROVIDED mechanism (published GranSim rule), so adding it respects provided-mechanisms-only."
+        },
+        {
+          "name": "macro-nfkb-signal-interval",
+          "description": "Run the reuse-only nfkb_signaling composite with TNF on vs off and show that nuclear NF-\u03baB activates (rises and oscillates) only under TNF, establishing the signaling building block before the granuloma-scale lattice ABM is added."
+        },
+        {
+          "name": "macro-rgp-dynamics",
+          "description": "Add a faithful R_GP readout to the GranSim ABM (the mean over polarized M1+M2 macrophages of R_MP = pro-inflammatory drive / anti-inflammatory drive, this model's analog of Marino's (STAT1+NF\u03baB)/(2\u00b7STAT3)), sweep the NF-\u03baB signal (nfkb_activation 0.3\u20130.7, the analog of Marino's varied signal-activation interval \u03b4) \u00d7 12 seeds at carrying_capacity=220, classify each granuloma by final load (contained <100, disseminating \u2265100), and compare the averaged R_GP(t) trajectories. R_GP is a measurement of existing state \u2014 it adds no mechanism (provided-mechanisms-only). Model time is uncalibrated, so the comparison is qualitative (ordering, shape), as in the paper's own in-silico validation."
+        },
+        {
+          "name": "macro-clearance-containment",
+          "description": "Run the multiscale_granuloma composite TNF-on vs TNF-off at a sweep of ext_clearance levels (0, 0.01, 0.02, 0.03, 0.05 per tick), 24 seeds/arm, and map how the escape tail and the signal\u2192containment contrast trade off against clearance strength. The mechanism was explicitly approved by the expert; the pre-registered test level is 0.05 (\u22482.5\u00d7 the 0.02/tick free-growth rate), chosen a priori, not swept to a target."
+        },
+        {
+          "name": "macro-fixed-count-killing-coupling",
+          "description": "Run the capstone TNF on-vs-off contrast at carrying_capacity=220 with fixed_count_killing \u2208 {off (fractional, reproduces the carrying-cap baseline), on}, 40 seeds/arm, and measure whether fixed-count killing pushes the signal\u2192containment rank test below p=0.05. Fixed-count killing is a PROVIDED mechanism (published GranSim rule), so adding it respects provided-mechanisms-only."
+        },
+        {
+          "name": "macro-multiscale-granuloma-outcome",
+          "description": "Run the multiscale_granuloma composite (Lipniacki NF-\u03baB via viva-tellurium \u2192 activation adapter \u2192 GranSim granuloma ABM via viva-gransim) with TNF on vs off, and show that only the TNF-driven NF-\u03baB signal produces M1-dominant polarization and contains the infection, while its absence yields an M2-skewed, disseminating lesion."
+        },
+        {
+          "name": "macro-rgp-crossover",
+          "description": "Turn on viva-gransim''s il10_feedback (M2\u2192IL-10\u2192STAT3 raises the anti-inflammatory drive and suppresses TNF) and caseation (sustained high TNF + bursting turns a compartment caseous/necrotic \u2192 no killing \u2192 Mtb reservoir), both at NEUTRAL non-tuned parameters (provided-mechanisms-only), on the same Fig 4A sweep as the base study (NF-\u03baB 0.3\u20130.7 \u00d7 12 seeds, carrying_capacity=220, 60 granulomas). Classify by final load (contained <100, disseminating \u2265100), average R_GP(t) per class, and test for the resolution (contained R_GP falls over time) and the crossover (contained < disseminating late)."
+        },
+        {
+          "name": "load-driven-tnf-reversible-polarization",
+          "description": "Turn on viva-gransim's load_driven_tnf (tnf_prod *= 1 + intra/ref, ref = the chronic-burden scale 10, so a failing high-load lesion inflames more) and reversible_polarization (an already-polarized macrophage re-evaluates the local m1/m2 drives each tick and can flip M2\u2194M1 at rate repol_prob = activate_prob \u2014 documented macrophage plasticity), together with tnf_driven_nfkb + il10_feedback + caseation, on the same Fig 4A sweep as the three base studies (NF-\u03baB 0.3\u20130.7 \u00d7 12 seeds, carrying_capacity=220, 60 granulomas). All five mechanisms at NEUTRAL non-tuned parameters (provided-mechanisms-only). Classify by final load (contained <100, disseminating \u2265100), average R_GP(t), M1 fraction and effective-NF-\u03baB(t) per class, count disseminating lesions that are over-inflamed (late R_GP > 1), and test honestly for the resolution and the crossover (contained < disseminating late). Whatever the ensemble gives is the result."
+        },
+        {
+          "name": "continuous-polarization-crossover",
+          "description": "Turn on viva-gransim's continuous_polarization (each macrophage's R_MP relaxes toward r_target = 1 + (r_drive-1)\u00b7s, where s = antigen/(antigen+polar_stim_k) is the local bacterial stimulus that WITHDRAWS on clearance, and r_drive is the same pro/anti drive ratio the model uses; the discrete M1/M2 label is thresholded from the continuous state with a small rest band so resolved cells count as unpolarized, and R_GP is the mean of the continuous state over polarized macrophages), with load_driven_tnf + il10_feedback + caseation also on (NOT tnf_driven_nfkb, which double-couples TNF and saturates the ratio). All parameters neutral (polar_stim_k = one-infected-macrophage scale; polar_relax ~ few-tick memory; rest band 0.1) \u2014 NOT fit to the crossover. Same Fig 4A sweep as the four base studies (NF-\u03baB 0.3\u20130.7 \u00d7 12 seeds, carrying_capacity=220, 60 granulomas). Classify by final load (contained <100, disseminating \u2265100), average R_GP(t) per class, and test for the early association (contained above), the late ordering (disseminating above), and the full crossover (both). Whatever the ensemble gives is the result."
+        },
+        {
+          "name": "continuous-polarization-calibration",
+          "description": "This is DELIBERATELY a calibration FIT, not a provided-mechanisms-only study \u2014 declared as such, with a pre-registered target, a parameter grid, and held-out validation. Add a hysteresis knob to viva-gransim's continuous polarization (polar_decay_frac: downward/resolving relaxation = polar_relax * this, <1 = sticky; 1.0 = symmetric/un-fit), then sweep the principled calibration grid polar_relax {0.2,0.3,0.5} \u00d7 polar_stim_k {0.5,2.0,5.0} \u00d7 polar_decay_frac {1.0,0.3,0.1} (27 cells), each over the Fig 4A sweep (NF-\u03baB 0.3\u20130.7 \u00d7 12 seeds = 60 granulomas). Score each cell's ensemble against a four-part target declared BEFORE the grid ran: (1) early association (contained R_GP > disseminating early), (2) late flip (disseminating > contained late), (3) an interior crossover (not at tick ~2), (4) recovered containment (> the un-fit 10/60). Select the best cell on TRAIN seeds 1\u20136 only; validate it on HELD-OUT seeds 7\u201312. Report whatever the grid gives \u2014 including, honestly, that no cell passes. The absolute crossover DAY is not a target (model time is uncalibrated), so only the ordering shape is graded, and the knobs are the principled response-rate / stimulus-scale / hysteresis, never outcome-conditional or per-figure hand-tuning."
+        }
+      ],
+      "investigations": [
+        {
+          "name": "repro-mtb-sterilization",
+          "description": "Reproducing Pienaar et al. 2016 \u2014 metabolite/gene perturbations to granuloma sterilization"
+        },
+        {
+          "name": "repro-macrophage-polarization",
+          "description": "Reproducing Marino et al. 2015 \u2014 macrophage polarization drives granuloma outcome"
+        },
+        {
+          "name": "repro-granuloma-hypoxia",
+          "description": "Reproducing Sershen et al. 2016 \u2014 oxygen modulates granuloma host response (ABM-PHYS)"
+        },
+        {
+          "name": "repro-cd4-tcell-platform",
+          "description": "Reproducing Wertheim et al. 2021 \u2014 multi-approach CD4+ T-cell platform"
+        }
+      ],
+      "counts": {
+        "processes": 0,
+        "steps": 1,
+        "composites": 2,
+        "studies": 11,
+        "investigations": 4
+      },
+      "kind": "hybrid",
+      "dashboard_url": "https://vivarium-collective.github.io/viva-tb-multiscale/workbench",
+      "registry_level": null,
+      "hosted_built": false,
+      "registry_envs": [],
+      "reuses": [
+        "viva-tellurium"
+      ],
+      "simulator_refs": []
     },
     {
       "name": "viva-tellurium",
