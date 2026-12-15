@@ -825,6 +825,15 @@
     "tags": []
   },
   {
+    "name": "viva-wholecell-explorer",
+    "source": "https://github.com/vivarium-collective/viva-wholecell-explorer.git",
+    "ref": "main",
+    "package": "viva_wholecell_explorer",
+    "homepage": "https://github.com/vivarium-collective/viva-wholecell-explorer",
+    "description": "Interactive browser for whole-cell models built with Vivarium and process-bigraph, and for their simulation output. Each model is read by its own code. Currently supports v2ecoli and vEcoli (E. coli) and viva-mgen (M. genitalium).",
+    "tags": []
+  },
+  {
     "name": "vivarium-tyssue",
     "source": "https://github.com/vivarium-collective/vivarium-tyssue.git",
     "ref": "master",
