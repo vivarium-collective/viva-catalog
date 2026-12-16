@@ -13,17 +13,17 @@
     "tags": ["knowledge"]
   },
   {
-    "name": "v2ecoli",
-    "display_name": "v2ecoli Explorer",
-    "description": "Read-only v2ecoli Explorer API surfaced to the workbench chat (runs, focus, signals, compare, source, checks).",
-    "repo": "https://github.com/vivarium-collective/v2ecoli",
-    "package": "v2ecoli",
-    "pip": "v2ecoli",
-    "entry_point": "v2ecoli.workbench_plugin:V2ecoliPlugin",
-    "adds": ["v2ecoli Explorer API routes (chat tools)"],
+    "name": "viva-wholecell-explorer",
+    "display_name": "Whole-Cell Explorer",
+    "description": "Interactive browser for whole-cell models built with Vivarium / process-bigraph and their simulation output, surfaced read-only to the workbench (model browser + Explorer chat tools).",
+    "repo": "https://github.com/vivarium-collective/viva-wholecell-explorer",
+    "package": "viva_wholecell_explorer",
+    "pip": "viva-wholecell-explorer",
+    "entry_point": "viva_wholecell_explorer.workbench_plugin:ExplorerPlugin",
+    "adds": ["Whole-Cell model browser + Explorer API routes (chat tools)"],
     "requires": [],
     "status": "active",
-    "tags": ["ecoli", "explorer"]
+    "tags": ["wholecell", "ecoli", "explorer"]
   },
   {
     "name": "blueprint-studio",
