@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:00:54+00:00",
+  "generated_at": "2026-12-16T00:13:05+00:00",
   "n_repos": 94,
   "n_cloned": 94,
   "method_axes": {
@@ -588,13 +588,13 @@
       "hosted_built": false,
       "registry_envs": [],
       "reuses": [
-        "viva-amici",
         "viva-biogears",
         "viva-copasi",
         "viva-emitters",
         "viva-impulse",
         "viva-julia-diffeqs",
         "viva-pysces",
+        "viva-rust-core",
         "viva-tellurium",
         "viva-torch"
       ],
@@ -1667,6 +1667,16 @@
       ],
       "steps": [
         {
+          "name": "CellRunStep",
+          "kind": "step",
+          "description": "Run one ensemble cell (a generator built with ``params``) and emit its"
+        },
+        {
+          "name": "EnsembleGatherStep",
+          "kind": "step",
+          "description": "Collect the per-cell results map into one grid: a list of cells (each"
+        },
+        {
           "name": "MathExpressionStep",
           "kind": "step",
           "description": "Evaluate a set of user-configured mathematical expressions as a single Step."
@@ -1682,7 +1692,7 @@
       "investigations": [],
       "counts": {
         "processes": 3,
-        "steps": 2,
+        "steps": 4,
         "composites": 0,
         "studies": 0,
         "investigations": 0
@@ -9932,15 +9942,15 @@
       "investigations": [
         {
           "name": "mem3dg",
-          "description": "Showcase: viva-mem3dg \u2014 membrane mechanics"
+          "description": "viva-mem3dg \u2014 membrane mechanics"
         },
         {
           "name": "amici",
-          "description": "Showcase: viva-amici \u2014 AMICI/CVODES compiled ODE integration as a pluggable engine"
+          "description": "viva-amici \u2014 AMICI/CVODES compiled ODE integration as a pluggable engine"
         },
         {
           "name": "maboss",
-          "description": "Showcase: viva-maboss \u2014 MaBoSS stochastic Boolean networks as a pluggable engine"
+          "description": "viva-maboss \u2014 MaBoSS stochastic Boolean networks as a pluggable engine"
         },
         {
           "name": "reactive-system",
@@ -9960,27 +9970,27 @@
         },
         {
           "name": "tellurium",
-          "description": "Showcase: viva-tellurium \u2014 SBML / RoadRunner ODE simulation"
+          "description": "viva-tellurium \u2014 SBML / RoadRunner ODE simulation"
         },
         {
           "name": "simbio",
-          "description": "Showcase: viva-simbio \u2014 simbio CRN/ODE integration as a pluggable engine"
+          "description": "viva-simbio \u2014 simbio CRN/ODE integration as a pluggable engine"
         },
         {
           "name": "lammps",
-          "description": "Showcase: viva-lammps \u2014 Lennard-Jones molecular dynamics"
+          "description": "viva-lammps \u2014 Lennard-Jones molecular dynamics"
         },
         {
           "name": "comets",
-          "description": "Showcase: viva-comets \u2014 COMETS dynamic FBA"
+          "description": "viva-comets \u2014 COMETS dynamic FBA"
         },
         {
           "name": "copasi",
-          "description": "Showcase: viva-copasi \u2014 COPASI/basico as a pluggable ODE + steady-state engine"
+          "description": "viva-copasi \u2014 COPASI/basico as a pluggable ODE + steady-state engine"
         },
         {
           "name": "readdy",
-          "description": "Showcase: viva-readdy \u2014 particle reaction\u2013diffusion"
+          "description": "viva-readdy \u2014 particle reaction\u2013diffusion"
         },
         {
           "name": "tstmd",
@@ -9992,11 +10002,11 @@
         },
         {
           "name": "equilibrator",
-          "description": "Showcase: viva-equilibrator \u2014 eQuilibrator \u0394G' as a pluggable thermodynamics engine"
+          "description": "viva-equilibrator \u2014 eQuilibrator \u0394G' as a pluggable thermodynamics engine"
         },
         {
           "name": "medyan",
-          "description": "Showcase: viva-medyan \u2014 MEDYAN cytoskeletal-network mechanics"
+          "description": "viva-medyan \u2014 MEDYAN cytoskeletal-network mechanics"
         }
       ],
       "counts": {
@@ -11222,11 +11232,31 @@
       "composites": [],
       "studies": [
         {
+          "name": "anisotropic-tension",
+          "description": "Run T. Rahman's anisotropic composite (a flat square sheet with an AnisotropicTension step that sets different line tensions along x and y) and show, with top-view sheet animations and snapshots, that the tissue deforms anisotropically rather than relaxing isotropically."
+        },
+        {
+          "name": "jamming-transition",
+          "description": "Run T. Rahman's jamming composite (a stochastically-fluctuating sheet with a scheduled CellJamming event) past its trigger time and test, with the cell shape-index order parameter, whether the sheet actually crosses the fluid\u2192rigid threshold \u2014 and show the sheet dynamics with animations and snapshots."
+        },
+        {
           "name": "lumen-liftoff",
           "description": "Build the 3D monolayer lift-off composite (a flat sheet extruded into a polyhedral monolayer with an apical-edge \"purse-string\" line tension) and demonstrate, through 3D animation, a side profile, and morphology time-series, that the apical surface deforms out of plane against cell-volume elasticity."
+        },
+        {
+          "name": "gradient-perimeter",
+          "description": "Run T. Rahman's gradient composite (a flat square sheet with stochastic line tension plus a ParameterGradient step that varies the preferred perimeter linearly along x) and show, with sheet animations and snapshots, that cell shape \u2014 the cell perimeter at roughly fixed area \u2014 varies smoothly across the tissue in step with the imposed gradient."
+        },
+        {
+          "name": "stochastic-tension",
+          "description": "Run T. Rahman's stochastic composite (a flat square sheet whose every edge carries an OU line-tension fluctuation) and show, with sheet animations and snapshots, that cell shapes keep rearranging over the whole run instead of freezing."
         }
       ],
       "investigations": [
+        {
+          "name": "tissue-mechanics",
+          "description": "Epithelial tissue mechanics \u2014 demonstrations from T. Rahman's experiments"
+        },
         {
           "name": "monolayer-liftoff",
           "description": "3D monolayer lift-off \u2014 apical tension drives epithelial folding"
@@ -11236,8 +11266,8 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 1,
-        "investigations": 1
+        "studies": 5,
+        "investigations": 2
       },
       "kind": "workspace",
       "dashboard_url": "https://vivarium-tyssue-studies.vivaworkbench.org",
