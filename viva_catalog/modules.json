@@ -291,6 +291,15 @@
     "tags": []
   },
   {
+    "name": "viva-ecoli-studies",
+    "source": "https://github.com/vivarium-collective/viva-ecoli-studies.git",
+    "ref": "main",
+    "package": "viva_ecoli_studies",
+    "homepage": "https://github.com/vivarium-collective/viva-ecoli-studies",
+    "description": "Investigations and studies for the v2ecoli whole-cell E. coli model (simulator lives in the private vivarium-collective/v2ecoli).",
+    "tags": []
+  },
+  {
     "name": "viva-emitters",
     "source": "https://github.com/vivarium-collective/viva-emitters.git",
     "ref": "main",
