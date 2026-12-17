@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T16:29:26+00:00",
+  "generated_at": "2026-12-17T12:04:19+00:00",
   "n_repos": 95,
   "n_cloned": 95,
   "method_axes": {
@@ -3696,7 +3696,7 @@
       "studies": [
         {
           "name": "with_aa",
-          "description": "v2ecoli reproduces vEcoli on with_aa"
+          "description": "Amino-acid-rich growth matches vEcoli"
         },
         {
           "name": "mcs-08-rna-protein-composition",
@@ -3704,15 +3704,11 @@
         },
         {
           "name": "acetate",
-          "description": "v2ecoli reproduces vEcoli on acetate"
+          "description": "Acetate growth matches vEcoli"
         },
         {
           "name": "colonies-05-mother-machine",
           "description": "Do the core emergent single-cell phenotypes \u2014 size-at-division,\ninter-division time, added length, the adder size-homeostasis relation, and\ngrowth rate \u2014 stay measurable when simple viva-munk agents run in the\ncanonical mother-machine device geometry?\n"
-        },
-        {
-          "name": "vecoli-cmp-05-process-swap",
-          "description": "Turn vecoli-cmp-04's correlational attribution into a causal claim by a controlled swap of the\nsingle implicated process, holding everything else fixed.\n"
         },
         {
           "name": "colonies-02-parallel-multigen-perf",
@@ -3720,19 +3716,15 @@
         },
         {
           "name": "s02-packing-method-bakeoff",
-          "description": "Packing-method bake-off \u2014 which method fits the census like a real cell"
+          "description": "Which packing method fits the census like a real cell"
         },
         {
           "name": "mcs-06-stochastic-heterogeneity",
           "description": "Land the smallest principled change (a stochastic D-period in chromosome_replication) behind a default-off knob; run a seed ensemble with the noise OFF (baseline) and ON, and re-measure the interdivision-time CV (target 0.10-0.30) with the mean generation time held out."
         },
         {
-          "name": "pdmp-05-causal-discovery",
-          "description": "Implement the marginal-likelihood estimator (Russian Roulette / doubly-intractable) on the Phase 3\naccumulator and Phase 4 compiled runtime, build the active causal-inference loop (propose intervention,\npredict outcomes under candidate mechanisms, score by expected information gain), and curate a benchmark\nset of E. coli genes with established functions. Measure posterior recovery rate, credible-interval\nwidth vs. sample size, and compute cost per annotation, and produce a resource estimate for genome-wide\nscaling.\n"
-        },
-        {
           "name": "s06-structure-diffusion-bridge",
-          "description": "Structure -> diffusion bridge"
+          "description": "From 3D structure to molecular diffusion"
         },
         {
           "name": "pdmp-00-characterization",
@@ -3744,7 +3736,7 @@
         },
         {
           "name": "metabolism_redux_succinate",
-          "description": "v2ecoli reproduces vEcoli with MetabolismRedux (succinate)"
+          "description": "Succinate matches vEcoli (MetabolismRedux)"
         },
         {
           "name": "mcs-01-ppgpp-replication-coupling",
@@ -3752,55 +3744,43 @@
         },
         {
           "name": "metabolism_redux_no_oxygen",
-          "description": "v2ecoli reproduces vEcoli with MetabolismRedux (no_oxygen)"
+          "description": "Anaerobic matches vEcoli (MetabolismRedux)"
         },
         {
           "name": "perf-01-scheduler-multirate",
-          "description": "Multi-rate scheduler \u2014 superlinear, but not for v2ecoli"
+          "description": "Multi-rate scheduling: superlinear in theory, not here"
         },
         {
           "name": "mcs-03-single-cell-heterogeneity",
           "description": "Run an ecoli_baseline seed ensemble and measure the division_time distribution, its CV, and the added-size vs birth-size relationship to characterize how molecular noise becomes population-level heterogeneity."
         },
         {
-          "name": "showcase-5-next-direction-decide",
-          "description": "Which direction next \u2014 deepen the strongest perturbation contrast (reviewers to choose)"
-        },
-        {
           "name": "showcase-4-variant-comparison",
-          "description": "Five-variant perturbation sweep \u2014 which perturbation most clearly moves v2ecoli off baseline"
-        },
-        {
-          "name": "mcs-09-ppgpp-decoupling-control",
-          "description": "Run the native baseline and a RelA-knockdown variant (--perturbation on the relA transcription unit) at matched conditions; measure ppGpp, ribosome content, origins-per-cell and growth; compare the cross-condition coordination (the coupling slope / response magnitude) between ppGpp-competent and ppGpp-suppressed cells. This is the falsification control for H1."
+          "description": "Five perturbations: which moves the cell farthest off baseline"
         },
         {
           "name": "s04-nucleoid-ribosome-organization",
-          "description": "Emergent nucleoid-ribosome exclusion"
+          "description": "Nucleoid\u2013ribosome exclusion emerges"
         },
         {
           "name": "s03-crowding-clash-validation",
-          "description": "Crowding & ultrastructure validation \u2014 is the pack like a real cell?"
-        },
-        {
-          "name": "vecoli-cmp-06-correct-verify",
-          "description": "Implement the correction for the confirmed source and verify it closes the origin-cycling gap\nto statistical parity with vEcoli, leaving the shared-calibration findings intact.\n"
+          "description": "Is the crowding and ultrastructure like a real cell?"
         },
         {
           "name": "no_oxygen",
-          "description": "v2ecoli reproduces vEcoli on no_oxygen"
+          "description": "Anaerobic growth matches vEcoli"
         },
         {
           "name": "metabolism_redux_basal",
-          "description": "v2ecoli reproduces vEcoli with MetabolismRedux (basal)"
+          "description": "Basal medium matches vEcoli (MetabolismRedux)"
         },
         {
           "name": "showcase-2-baseline-figures",
-          "description": "Wild-type baseline single-cell\u2192division ensemble reproduces E. coli properties"
+          "description": "The wild-type cell reproduces measured physiology"
         },
         {
           "name": "colonies-09-wcm-mother-machine",
-          "description": "Whole-cell baseline (v2ecoli) in a mother machine \u2014 device run"
+          "description": "Whole-cell agents in a mother machine"
         },
         {
           "name": "mcs-04-capstone-downshift",
@@ -3812,11 +3792,7 @@
         },
         {
           "name": "showcase-1-parca",
-          "description": "Rebuild the ParCa in full from the ecoli-sources flat files"
-        },
-        {
-          "name": "colonies-04-device-phenotype-harness",
-          "description": "Does the shared harness \u2014 cell-tier factory, geometry builders, and\ntier-agnostic phenotype extractor \u2014 recover a correct, uniform single-cell\nphenotype panel (growth rate, size-at-division, added length, inter-division\ntime, adder size-homeostasis) across the three device geometries, validated\nfirst with cheap simple viva-munk agents before spending WCM compute?\n"
+          "description": "Build the cell's parameters from raw E. coli data"
         },
         {
           "name": "pdmp-01-metabolism-ode",
@@ -3824,11 +3800,11 @@
         },
         {
           "name": "statistical",
-          "description": "Statistical equivalence \u2014 v2ecoli baseline vs vEcoli (basal, 4 seeds)"
+          "description": "Statistical equivalence to vEcoli (basal, 4 seeds)"
         },
         {
           "name": "basal",
-          "description": "v2ecoli reproduces vEcoli on basal"
+          "description": "Basal-medium growth matches vEcoli"
         },
         {
           "name": "mcs-05-etc-stoichiometry-fix",
@@ -3836,7 +3812,7 @@
         },
         {
           "name": "perf-02-simulator-binding",
-          "description": "Simulator binding & FBA solver \u2014 regime-specific, cold-start only"
+          "description": "Simulator binding and the FBA solver: cold-start costs"
         },
         {
           "name": "pdmp-02-jump-processes",
@@ -3844,7 +3820,7 @@
         },
         {
           "name": "metabolism_redux_with_aa",
-          "description": "v2ecoli reproduces vEcoli with MetabolismRedux (with_aa)"
+          "description": "Amino-acid-rich matches vEcoli (MetabolismRedux)"
         },
         {
           "name": "pdmp-04-compilation",
@@ -3852,7 +3828,7 @@
         },
         {
           "name": "s01-birth-and-division",
-          "description": ""
+          "description": "Pack the cell in 3D at birth and before division"
         },
         {
           "name": "pdmp-03-inference",
@@ -3860,19 +3836,19 @@
         },
         {
           "name": "metabolism_redux_acetate",
-          "description": "v2ecoli reproduces vEcoli with MetabolismRedux (acetate)"
+          "description": "Acetate matches vEcoli (MetabolismRedux)"
         },
         {
           "name": "succinate",
-          "description": "v2ecoli reproduces vEcoli on succinate"
+          "description": "Succinate growth matches vEcoli"
         },
         {
           "name": "parca",
-          "description": "ParCa initial-state agreement \u2014 v2ecoli vs vEcoli"
+          "description": "Initial state matches vEcoli (ParCa)"
         },
         {
           "name": "perf-03-intra-tick-parallelism",
-          "description": "Intra-tick parallelism \u2014 bit-identical kernels, serialized as wired"
+          "description": "Intra-tick parallelism: identical kernels, serialized as wired"
         },
         {
           "name": "mcs-02-metabolism-energy-balance",
@@ -3888,15 +3864,11 @@
         },
         {
           "name": "s05-envelope-surface-budget",
-          "description": "Envelope surface budget + landmark localization"
+          "description": "Envelope surface budget and landmark localization"
         },
         {
           "name": "colonies-08-wcm-daughter-machine",
-          "description": "Whole-cell baseline (v2ecoli) in a daughter machine \u2014 device run"
-        },
-        {
-          "name": "showcase-3-variant-decide",
-          "description": "Which perturbation best demonstrates v2ecoli's response \u2014 reviewers to choose"
+          "description": "Whole-cell agents in a daughter machine"
         },
         {
           "name": "vecoli-cmp-03-trigger-instrumentation",
@@ -3911,65 +3883,57 @@
           "description": "Do the core emergent single-cell phenotypes \u2014 size-at-division,\ninter-division time, added length, the adder size-homeostasis relation, and\ngrowth rate \u2014 stay measurable when simple viva-munk agents run in the\ncanonical daughter-machine device geometry?\n"
         },
         {
-          "name": "vecoli-cmp-02-seed-count",
-          "description": "At a seed count large enough to estimate an effect size, does v2ecoli still run slower than\nvEcoli and still cycle origins worse, and by how much?\n"
-        },
-        {
           "name": "perf-00-runtime-breakdown",
-          "description": "Runtime breakdown \u2014 where a doubling spends its time"
+          "description": "Where a doubling spends its compute"
         },
         {
           "name": "showcase-6-equivalence-large",
-          "description": "v1\u2194v2 equivalence at scale: a large (16\u00d716) baseline ensemble graded against vEcoli"
+          "description": "Large-ensemble equivalence to vEcoli (16\u00d716)"
         },
         {
           "name": "mcs-10-multiseed-robustness",
           "description": "Run a seed ensemble (>=6 seeds) at both Arc-1 conditions (minimal/basal and rich/with_aa), multi-generation, and re-report origins-per-cell, ppGpp, growth rate, ribosome content and interdivision-time CV as mean +/- CI. Replace the single-seed point estimates in mcs-01, mcs-03 and the capstone with these bands; state which effects survive and which do not."
-        },
-        {
-          "name": "vecoli-cmp-04-first-divergence",
-          "description": "Localize the source of the origin-cycling divergence to a single mechanism (or ranked few) by\nfinding the first-divergence point in the trigger's inputs and outputs.\n"
         }
       ],
       "investigations": [
         {
           "name": "multiscale-complexity-showcase",
-          "description": "Multiscale Complexity in a Whole-Cell E. coli"
+          "description": "Emergent complexity across scales: signaling, metabolism, and noise"
         },
         {
           "name": "colonies",
-          "description": "Colony & Microfluidic Phenotype Quantification"
+          "description": "From single cell to colony and microfluidic device"
         },
         {
           "name": "whole-cell-model-comparison",
-          "description": "Whole-Cell Model Comparison"
+          "description": "Matching vEcoli across growth media"
         },
         {
           "name": "vecoli-v2ecoli-comparison",
-          "description": "vEcoli / v2ecoli multi-generation calibration comparison"
+          "description": "Matching vEcoli over generations: doubling time and origin cycling"
         },
         {
           "name": "performance",
-          "description": "Performance \u2014 where does v2ecoli's runtime go, and what actually speeds it up?"
+          "description": "Runtime performance: where the compute goes, and what speeds it up"
         },
         {
           "name": "v2ecoli-pdmp",
-          "description": "v2ecoli \u2192 PDMP Whole-Cell Model Reformulation"
+          "description": "Reformulating the whole cell as a continuous-time stochastic model"
         },
         {
           "name": "structural-ecoli",
-          "description": "Structural E. coli \u2014 does the simulated cell physically fit?"
+          "description": "The cell in 3D: does the molecular census physically fit?"
         },
         {
           "name": "v2ecoli-baseline-showcase",
-          "description": "v2ecoli Baseline Showcase: from ecoli-sources to a calibrated whole cell"
+          "description": "Building a wild-type whole cell that reproduces E. coli physiology"
         }
       ],
       "counts": {
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 59,
+        "studies": 50,
         "investigations": 8
       },
       "kind": "workspace",
