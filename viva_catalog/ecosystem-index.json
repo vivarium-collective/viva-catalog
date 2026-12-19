@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:46:49+00:00",
+  "generated_at": "2026-12-19T11:14:13+00:00",
   "n_repos": 95,
   "n_cloned": 95,
   "method_axes": {
@@ -1500,9 +1500,7 @@
       "registry_level": "listed",
       "hosted_built": false,
       "registry_envs": [],
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "methods": {
         "formalism": [
@@ -2335,7 +2333,6 @@
       "hosted_built": false,
       "registry_envs": [],
       "reuses": [
-        "engine-core",
         "viva-amici",
         "viva-basic-processes",
         "viva-copasi",
@@ -3136,9 +3133,7 @@
       "registry_level": "tested",
       "hosted_built": false,
       "registry_envs": [],
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "methods": {
         "formalism": [
@@ -9301,9 +9296,7 @@
       "registry_level": null,
       "hosted_built": false,
       "registry_envs": [],
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "methods": {
         "formalism": [
@@ -9470,9 +9463,7 @@
       "registry_level": "listed",
       "hosted_built": false,
       "registry_envs": [],
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "methods": {
         "formalism": [
@@ -10957,9 +10948,7 @@
       "registry_level": "tested",
       "hosted_built": false,
       "registry_envs": [],
-      "reuses": [
-        "engine-core"
-      ],
+      "reuses": [],
       "simulator_refs": [],
       "methods": {
         "formalism": [
