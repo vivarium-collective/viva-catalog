@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T13:48:00+00:00",
+  "generated_at": "2026-12-22T13:10:58+00:00",
   "n_repos": 95,
   "n_cloned": 95,
   "method_axes": {
@@ -3205,7 +3205,7 @@
       },
       "kind": "simulator",
       "dashboard_url": "",
-      "registry_level": "listed",
+      "registry_level": "tested",
       "hosted_built": false,
       "registry_envs": [],
       "reuses": [
@@ -5993,7 +5993,7 @@
       },
       "kind": "simulator",
       "dashboard_url": "",
-      "registry_level": null,
+      "registry_level": "tested",
       "hosted_built": false,
       "registry_envs": [],
       "reuses": [],
@@ -7940,6 +7940,10 @@
           "description": "Smoldyn particles bounded by tyssue (vertex) polygons: confinement, conservation across division, reaction equilibrium"
         },
         {
+          "name": "actor-atlas-4-backends",
+          "description": "Study 4 - One actor blueprint, three mechanics backends"
+        },
+        {
           "name": "scene-model-mixed-formalism",
           "description": "Model-definition format: one scene, three cell types, three formalisms (ODE, Smoldyn particles, MaBoSS) sharing an extracellular field"
         },
@@ -8022,7 +8026,7 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 23,
+        "studies": 24,
         "investigations": 3
       },
       "kind": "workspace",
@@ -8250,7 +8254,7 @@
       },
       "kind": "simulator",
       "dashboard_url": "",
-      "registry_level": null,
+      "registry_level": "tested",
       "hosted_built": false,
       "registry_envs": [],
       "reuses": [
@@ -8456,7 +8460,7 @@
       },
       "kind": "simulator",
       "dashboard_url": "",
-      "registry_level": "listed",
+      "registry_level": "tested",
       "hosted_built": false,
       "registry_envs": [],
       "reuses": [
