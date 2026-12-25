@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T12:57:25+00:00",
+  "generated_at": "2026-12-25T12:50:28+00:00",
   "n_repos": 95,
   "n_cloned": 95,
   "method_axes": {
@@ -2915,7 +2915,7 @@
         "investigations": 1
       },
       "kind": "hybrid",
-      "dashboard_url": "",
+      "dashboard_url": "https://vivarium-collective.github.io/viva-composite-nfsim-caspule/workbench",
       "registry_level": "listed",
       "hosted_built": false,
       "registry_envs": [],
