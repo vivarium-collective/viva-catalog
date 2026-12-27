@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T12:06:59+00:00",
+  "generated_at": "2026-12-27T12:20:53+00:00",
   "n_repos": 95,
   "n_cloned": 95,
   "method_axes": {
@@ -6552,7 +6552,7 @@
       "repo": "viva-island-biogeography",
       "source": "https://github.com/vivarium-collective/viva-island-biogeography",
       "homepage": "https://github.com/vivarium-collective/viva-island-biogeography",
-      "description": "Process-bigraph port of the island-biogeography Lotka-Volterra metacommunity model",
+      "description": "island biogeography metacommunity model",
       "tags": [],
       "package": "viva_island_biogeography",
       "cloned": true,
@@ -6561,6 +6561,11 @@
           "name": "GeneralDynamicModelProcess",
           "kind": "process",
           "description": "One oceanic island under the General Dynamic Model (Whittaker et al. 2008)."
+        },
+        {
+          "name": "WashoutIslandProcess",
+          "kind": "process",
+          "description": "One gut location as a flow reactor under peristaltic washout."
         },
         {
           "name": "IslandProcess",
@@ -6581,6 +6586,11 @@
           "name": "RescueEffectProcess",
           "kind": "process",
           "description": "One island under the MacArthur-Wilson model *with* the rescue effect."
+        },
+        {
+          "name": "MucosalRefugiumProcess",
+          "kind": "process",
+          "description": "One gut site as coupled lumen + crypt/mucus refugium under a washout pulse."
         },
         {
           "name": "NeutralMetacommunityProcess",
@@ -6613,6 +6623,14 @@
         {
           "name": "island_archipelago",
           "description": "Lotka-Volterra island biogeography: a mainland + smaller distant islands, each with discrete LV population dynamics, coupled by distance-stochastic inter-island migration and random species introduction."
+        },
+        {
+          "name": "washout_island",
+          "description": "The gut lumen as a chemostat archipelago: independent gut positions spanning a dilution-rate (1/transit) gradient, each a flow reactor where a taxon is retained only while it out-grows the flow (survival iff mu_i > D; Cremer 2017). One run yields the washout cliff (species-retention law) and the flow -> metabolic-guild zonation (Tropini 2017). Immigration is held fixed; washout, not area, sets extinction."
+        },
+        {
+          "name": "refugium_rescue",
+          "description": "One gut site as a coupled lumen + crypt/mucus refugium under a washout pulse: the sheltered refugium survives the pulse and reseeds the lumen (colonization resistance; Lee 2013, Tropini 2017). A non-protective refugium is the matched control. Builds on the lumen washout model."
         },
         {
           "name": "island_food_web",
@@ -6664,9 +6682,9 @@
         }
       ],
       "counts": {
-        "processes": 6,
+        "processes": 8,
         "steps": 0,
-        "composites": 7,
+        "composites": 9,
         "studies": 9,
         "investigations": 1
       },
