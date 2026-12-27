@@ -171,15 +171,6 @@
     "tags": []
   },
   {
-    "name": "viva-bioreactordesign-studies",
-    "source": "https://github.com/vivarium-collective/viva-bioreactordesign-studies.git",
-    "ref": "main",
-    "package": "viva_bioreactordesign_studies",
-    "homepage": "https://github.com/vivarium-collective/viva-bioreactordesign-studies",
-    "description": "Studies and investigations for viva-bioreactordesign (BiRD bioreactor engine); the simulator is the pinned viva-bioreactordesign package. bird-transport: cell-engine coupling for v2ecoli mbp.",
-    "tags": []
-  },
-  {
     "name": "viva-caspule",
     "source": "https://github.com/vivarium-collective/viva-caspule.git",
     "ref": "main",
@@ -195,15 +186,6 @@
     "package": "pbg_chaste",
     "homepage": "https://github.com/vivarium-collective/viva-chaste",
     "description": "Process-bigraph wrapper for the Chaste cell-based simulator, run via the chaste/pychaste Docker image.",
-    "tags": []
-  },
-  {
-    "name": "viva-chaste-studies",
-    "source": "https://github.com/vivarium-collective/viva-chaste-studies.git",
-    "ref": "main",
-    "package": "viva_chaste_studies",
-    "homepage": "https://github.com/vivarium-collective/viva-chaste-studies",
-    "description": "Studies and investigations for viva-chaste (Chaste cell-based engine); the simulator is the pinned pbg-chaste package. Osborne-2017 cell-based-comparison reproduction.",
     "tags": []
   },
   {
@@ -240,15 +222,6 @@
     "package": "pbg_compucell3d",
     "homepage": "https://github.com/vivarium-collective/viva-compucell3d",
     "description": "Process-bigraph wrapper for the CompuCell3D multicellular simulation environment",
-    "tags": []
-  },
-  {
-    "name": "viva-compucell3d-studies",
-    "source": "https://github.com/vivarium-collective/viva-compucell3d-studies.git",
-    "ref": "main",
-    "package": "viva_compucell3d_studies",
-    "homepage": "https://github.com/vivarium-collective/viva-compucell3d-studies",
-    "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
     "tags": []
   },
   {
@@ -324,15 +297,6 @@
     "package": "viva_expressions",
     "homepage": "https://github.com/vivarium-collective/viva-expressions",
     "description": "Assemble process-bigraph models of dynamical systems from expected outputs and behavior",
-    "tags": []
-  },
-  {
-    "name": "viva-expressions-studies",
-    "source": "https://github.com/vivarium-collective/viva-expressions-studies.git",
-    "ref": "main",
-    "package": "viva_expressions_studies",
-    "homepage": "https://github.com/vivarium-collective/viva-expressions-studies",
-    "description": "Studies and investigations for viva-expressions (expression-defined process-bigraph ODE models); the simulator is pinned per study for reproducibility.",
     "tags": []
   },
   {

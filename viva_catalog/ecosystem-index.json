@@ -2437,64 +2437,6 @@
       }
     },
     {
-      "name": "viva-bioreactordesign-studies",
-      "repo": "viva-bioreactordesign-studies",
-      "source": "https://github.com/vivarium-collective/viva-bioreactordesign-studies",
-      "homepage": "https://github.com/vivarium-collective/viva-bioreactordesign-studies",
-      "description": "Studies and investigations for viva-bioreactordesign (BiRD bioreactor engine); the simulator is the pinned viva-bioreactordesign package. bird-transport: cell-engine coupling for v2ecoli mbp.",
-      "tags": [],
-      "package": "viva_bioreactordesign_studies",
-      "cloned": true,
-      "processes": [],
-      "steps": [],
-      "composites": [],
-      "studies": [
-        {
-          "name": "bird-04-reactor-geometry",
-          "description": "Add a selectable stirred-tank kLa correlation and measure kLa against the\npublished correlation to determine the model can be parameterized to a\nspecific vessel.\n"
-        },
-        {
-          "name": "bird-01-transport-process",
-          "description": "Extract the transport physics into a shared module, factor the internal\nMonod term into a MonodCellProcess, and build BiRDTransportProcess; then\nmeasure emitted deltas, contract conformance, and the standalone reactor's\ntrajectories to determine that responsibilities are cleanly split and\nstandalone behavior is preserved.\n"
-        },
-        {
-          "name": "bird-03-coupling-interval",
-          "description": "Expose the coupling interval as a parameter and measure the dissolved-O2\ntrajectory across interval values to determine convergence behavior.\n"
-        },
-        {
-          "name": "bird-02-closed-loop-liveness",
-          "description": "Compose BiRDTransportProcess with MonodCellProcess at a constant high\nbiomass density and measure dissolved O2 and the O2 balance to determine\nthat the closed loop is live, not merely wired.\n"
-        }
-      ],
-      "investigations": [
-        {
-          "name": "bird-transport",
-          "description": "BiRD reactor transport refactor for cell-engine coupling"
-        }
-      ],
-      "counts": {
-        "processes": 0,
-        "steps": 0,
-        "composites": 0,
-        "studies": 4,
-        "investigations": 1
-      },
-      "kind": "workspace",
-      "dashboard_url": "https://viva-bioreactordesign-studies.vivaworkbench.org",
-      "registry_level": null,
-      "hosted_built": false,
-      "registry_envs": [],
-      "reuses": [
-        "viva-bioreactordesign"
-      ],
-      "simulator_refs": [
-        {
-          "repo": "viva-bioreactordesign",
-          "ref": "0.1.0"
-        }
-      ]
-    },
-    {
       "name": "viva-caspule",
       "repo": "viva-caspule",
       "source": "https://github.com/vivarium-collective/viva-caspule",
@@ -2665,64 +2607,6 @@
           "tissue"
         ]
       }
-    },
-    {
-      "name": "viva-chaste-studies",
-      "repo": "viva-chaste-studies",
-      "source": "https://github.com/vivarium-collective/viva-chaste-studies",
-      "homepage": "https://github.com/vivarium-collective/viva-chaste-studies",
-      "description": "Studies and investigations for viva-chaste (Chaste cell-based engine); the simulator is the pinned pbg-chaste package. Osborne-2017 cell-based-comparison reproduction.",
-      "tags": [],
-      "package": "viva_chaste_studies",
-      "cloned": true,
-      "processes": [],
-      "steps": [],
-      "composites": [],
-      "studies": [
-        {
-          "name": "cbc-02-onlattice-wrapper-extension",
-          "description": "Extend the wrapper to dispatch OnLatticeSimulation alongside OffLatticeSimulation, add Potts\nand ghost-node populations, two-cell-type labelling, the differential-adhesion forces and\nupdate rules, and surface heterotypic boundary length on an output port.\n"
-        },
-        {
-          "name": "cbc-04-cell-sorting-reproduction",
-          "description": "Run the paper's sorting protocol across CP, OS, VT and VM at k_pert = 1 over 10 seeds, reduce\nheterotypicboundary.dat to fractional boundary length, and diff against the cbc-01 C++ baseline\nper model per timepoint.\n"
-        },
-        {
-          "name": "cbc-03-random-motion-equivalence",
-          "description": "Compare the two forces analytically and numerically \u2014 against the C++ reference from cbc-01,\nwhich can instantiate the real RandomMotionForce \u2014 and either sanction DiffusionForce as the\nsubstitute with an explicit configuration recipe, or refute it and escalate.\n"
-        },
-        {
-          "name": "cbc-01-cxx-reference-baseline",
-          "description": "Build Chaste + CellBasedComparison2017, restore the paper parameters that the repo ships\ncommented out, run TestCellSortingLiteratePaper for all five models across 10 seeds, and\narchive the resulting heterotypicboundary.dat files as the investigation's reference dataset.\n"
-        }
-      ],
-      "investigations": [
-        {
-          "name": "cellbased-comparison-2017",
-          "description": "Reproducing Osborne et al. 2017 cell-based model comparison"
-        }
-      ],
-      "counts": {
-        "processes": 0,
-        "steps": 0,
-        "composites": 0,
-        "studies": 4,
-        "investigations": 1
-      },
-      "kind": "workspace",
-      "dashboard_url": "https://vivarium-collective.github.io/viva-chaste-studies/workbench",
-      "registry_level": null,
-      "hosted_built": false,
-      "registry_envs": [],
-      "reuses": [
-        "viva-chaste"
-      ],
-      "simulator_refs": [
-        {
-          "repo": "viva-chaste",
-          "ref": "0.1.0"
-        }
-      ]
     },
     {
       "name": "viva-cobra",
@@ -2998,64 +2882,6 @@
           "tissue"
         ]
       }
-    },
-    {
-      "name": "viva-compucell3d-studies",
-      "repo": "viva-compucell3d-studies",
-      "source": "https://github.com/vivarium-collective/viva-compucell3d-studies",
-      "homepage": "https://github.com/vivarium-collective/viva-compucell3d-studies",
-      "description": "Studies and investigations for viva-compucell3d (CompuCell3D cellular-Potts engine); the simulator is the pinned viva-compucell3d package. CPM demonstrations: sorting, chemotaxis, growth, invasion.",
-      "tags": [],
-      "package": "viva_compucell3d_studies",
-      "cloned": true,
-      "processes": [],
-      "steps": [],
-      "composites": [],
-      "studies": [
-        {
-          "name": "cell-sorting",
-          "description": "Initialise a mixed two-type blob on an 80x80 lattice, advance the real engine for\n3000 Monte-Carlo steps through `CompuCell3DProcess`, and read cell counts and\nmorphometry back through the wrapper's output ports.\n"
-        },
-        {
-          "name": "chemotaxis",
-          "description": "Run the secretion + diffusion + chemotaxis composite on an 80x80 lattice for 2000\nMonte-Carlo steps through `CompuCell3DProcess`, exposing the concentration field in\nthe animated scene and reading population back through the output ports.\n"
-        },
-        {
-          "name": "spheroid-invasion",
-          "description": "Seed 25 cells on a 150x150 lattice, advance 4000 Monte-Carlo steps through\n`CompuCell3DProcess`, and track population and mean surface through the output ports.\n"
-        },
-        {
-          "name": "growth-division",
-          "description": "Seed 25 cells on a 150x150 lattice, advance 3000 Monte-Carlo steps through\n`CompuCell3DProcess` with growth + mitosis enabled, and track population and mean\nvolume through the output ports.\n"
-        }
-      ],
-      "investigations": [
-        {
-          "name": "cpm-demonstrations",
-          "description": "CompuCell3D through process-bigraph \u2014 a capability demonstration"
-        }
-      ],
-      "counts": {
-        "processes": 0,
-        "steps": 0,
-        "composites": 0,
-        "studies": 4,
-        "investigations": 1
-      },
-      "kind": "workspace",
-      "dashboard_url": "https://viva-compucell3d-studies.vivaworkbench.org",
-      "registry_level": null,
-      "hosted_built": false,
-      "registry_envs": [],
-      "reuses": [
-        "viva-compucell3d"
-      ],
-      "simulator_refs": [
-        {
-          "repo": "viva-compucell3d",
-          "ref": "0.1.0"
-        }
-      ]
     },
     {
       "name": "viva-copasi",
@@ -4118,52 +3944,6 @@
         "viva-tellurium"
       ],
       "simulator_refs": []
-    },
-    {
-      "name": "viva-expressions-studies",
-      "repo": "viva-expressions-studies",
-      "source": "https://github.com/vivarium-collective/viva-expressions-studies",
-      "homepage": "https://github.com/vivarium-collective/viva-expressions-studies",
-      "description": "Studies and investigations for viva-expressions (expression-defined process-bigraph ODE models); the simulator is pinned per study for reproducibility.",
-      "tags": [],
-      "package": "viva_expressions_studies",
-      "cloned": true,
-      "processes": [],
-      "steps": [],
-      "composites": [],
-      "studies": [
-        {
-          "name": "expression-kinetics-analytic",
-          "description": ""
-        }
-      ],
-      "investigations": [
-        {
-          "name": "simulator-benchmarking",
-          "description": "simulator-benchmarking"
-        }
-      ],
-      "counts": {
-        "processes": 0,
-        "steps": 0,
-        "composites": 0,
-        "studies": 1,
-        "investigations": 1
-      },
-      "kind": "workspace",
-      "dashboard_url": "https://viva-expressions-studies.vivaworkbench.org",
-      "registry_level": null,
-      "hosted_built": false,
-      "registry_envs": [],
-      "reuses": [
-        "viva-expressions"
-      ],
-      "simulator_refs": [
-        {
-          "repo": "viva-expressions",
-          "ref": "0.4.0"
-        }
-      ]
     },
     {
       "name": "viva-fenics",
