@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T13:23:22+00:00",
+  "generated_at": "2026-12-31T13:40:37+00:00",
   "n_repos": 91,
   "n_cloned": 91,
   "method_axes": {
@@ -3800,16 +3800,16 @@
           "description": "Reformulating the whole cell as a continuous-time stochastic model"
         },
         {
-          "name": "v2ecoli-baseline-showcase",
-          "description": "Building a wild-type whole cell that reproduces E. coli physiology"
-        },
-        {
           "name": "structural-ecoli",
           "description": "The cell in 3D: does the molecular census physically fit?"
         },
         {
           "name": "performance",
           "description": "Runtime performance: where the compute goes, and what speeds it up"
+        },
+        {
+          "name": "wild-type-baseline",
+          "description": "Building a wild-type whole cell that reproduces E. coli physiology"
         },
         {
           "name": "whole-cell-model-comparison",
