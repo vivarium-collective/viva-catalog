@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T14:09:41+00:00",
+  "generated_at": "2027-01-02T12:48:13+00:00",
   "n_repos": 91,
   "n_cloned": 91,
   "method_axes": {
@@ -3602,6 +3602,10 @@
           "description": "The wild-type cell reproduces measured physiology"
         },
         {
+          "name": "m02-cg-patch-md-calibration",
+          "description": "Coarse-grained bilayer patch, MD calibration"
+        },
+        {
           "name": "metabolism_redux_succinate",
           "description": "Succinate matches vEcoli (MetabolismRedux)"
         },
@@ -3639,7 +3643,7 @@
         },
         {
           "name": "vecoli-cmp-03-trigger-instrumentation",
-          "description": "Expose, on both vEcoli and v2ecoli, the per-tick quantities that drive the shared initiation\nrule M_cell / n_oriC >= M_critical(tau), so the next study can find where they first diverge.\n"
+          "description": "Expose, on both vEcoli and viva-ecoli-core, the per-tick quantities that drive the shared initiation\nrule M_cell / n_oriC >= M_critical(tau), so the next study can find where they first diverge.\n"
         },
         {
           "name": "metabolism_redux_with_aa",
@@ -3652,6 +3656,10 @@
         {
           "name": "mcs-01-ppgpp-replication-coupling",
           "description": "Simulate ecoli_baseline across a poor and a rich nutrient condition and measure origins_per_cell, growth_rate, ppgpp_conc, and initiation mass to determine whether replication timing is slaved to growth via ppGpp."
+        },
+        {
+          "name": "m03-im-om-crowding",
+          "description": "IM/OM protein-area crowding"
         },
         {
           "name": "colonies-08-wcm-daughter-machine",
@@ -3668,6 +3676,10 @@
         {
           "name": "metabolism_redux_basal",
           "description": "Basal medium matches vEcoli (MetabolismRedux)"
+        },
+        {
+          "name": "m01-bilayer-geometry-lipid-census",
+          "description": "Bilayer geometry and lipid census"
         },
         {
           "name": "metabolism_redux_acetate",
@@ -3793,19 +3805,19 @@
         },
         {
           "name": "whole-cell-model-comparison",
-          "description": "Matching vEcoli across growth media"
+          "description": "viva-ecoli-core vs vEcoli: cross-media parity and multi-generation lineage timing"
         },
         {
           "name": "structural-ecoli",
           "description": "The cell in 3D: does the molecular census physically fit?"
         },
         {
-          "name": "wild-type-baseline",
-          "description": "Building a wild-type whole cell that reproduces E. coli physiology"
+          "name": "detailed-envelope",
+          "description": "The E. coli envelope in molecular detail: does the bilayer pack, crowd, and diffuse like a real membrane?"
         },
         {
-          "name": "vecoli-v2ecoli-comparison",
-          "description": "Matching vEcoli over generations: doubling time and origin cycling"
+          "name": "wild-type-baseline",
+          "description": "Building a wild-type whole cell that reproduces E. coli physiology"
         },
         {
           "name": "colonies",
@@ -3820,7 +3832,7 @@
         "processes": 0,
         "steps": 0,
         "composites": 0,
-        "studies": 50,
+        "studies": 53,
         "investigations": 8
       },
       "kind": "workspace",
